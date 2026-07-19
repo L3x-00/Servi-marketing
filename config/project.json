@@ -1,0 +1,26 @@
+{
+  "project": "servi-marketing",
+  "language": "es",
+  "market": "Junín, Perú",
+  "platforms": [
+    "Facebook",
+    "TikTok",
+    "Instagram",
+    "WhatsApp Estados"
+  ],
+  "objectives": [
+    "captar proveedores",
+    "conseguir clientes",
+    "reconocimiento de marca"
+  ],
+  "automation": {
+    "generate_and_organize": true,
+    "auto_publish": false,
+    "paid_generation_requires_authorization": true
+  },
+  "storage": {
+    "primary": "local",
+    "root": "D:\\servi-marketing\\storage",
+    "cloud_backup": "manual"
+  }
+}
