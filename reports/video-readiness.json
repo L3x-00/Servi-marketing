@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-02T08:57:21.479Z",
+  "blockers": 0,
+  "warnings": 0,
+  "messages": [
+    {
+      "level": "PASS",
+      "text": "Node 24.14.0 cumple el rango de Remotion."
+    },
+    {
+      "level": "PASS",
+      "text": "Remotion instalado 4.0.548 coincide con package.json."
+    },
+    {
+      "level": "PASS",
+      "text": "ws 8.23.1 incluye la corrección de GHSA-37g9-w4hg-h9qr."
+    },
+    {
+      "level": "PASS",
+      "text": "Override declarado en remotion/package.json: ws 8.23.1."
+    },
+    {
+      "level": "PASS",
+      "text": "ffmpeg: ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers\r"
+    },
+    {
+      "level": "PASS",
+      "text": "ffprobe: ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers\r"
+    },
+    {
+      "level": "PASS",
+      "text": "18 recursos oficiales sincronizados y verificados por SHA-256."
+    },
+    {
+      "level": "PASS",
+      "text": "22 skills oficiales de Remotion disponibles."
+    },
+    {
+      "level": "PASS",
+      "text": "config/remotion.yaml presente."
+    },
+    {
+      "level": "PASS",
+      "text": "Registro de composiciones encontrado en remotion/src/Root.tsx."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "cc0-quaternius-house-interior",
+  "name": "Quaternius House Interior Pack",
+  "kind": "environment",
+  "status": "approved",
+  "source": {
+    "platform": "Quaternius",
+    "url": "https://quaternius.com/packs/houseinterior.html",
+    "author": "Quaternius",
+    "project": "House Interior",
+    "downloaded_at": "2026-12-04"
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": false,
+    "share_alike": false,
+    "credit": "Quaternius (CC0)",
+    "notes": "License.txt del ZIP: CC0 1.0 Universal. Uso comercial y modificacion permitidos sin atribucion."
+  },
+  "files": {
+    "source": "quaternius/house-interior/Blends/Couch_Large1.blend",
+    "sha256": "8d2001c2acc7d55b871a665344503b24010c542c3e514abcebe032a6be70cd1f",
+    "bytes": 568416,
+    "format": "blend (123 piezas en la carpeta)"
+  },
+  "technical": {
+    "tris": null,
+    "materials": null,
+    "textures": 0,
+    "bones": 0,
+    "shape_keys": 0,
+    "rigged": false,
+    "pieces": 123,
+    "engine": "Blender 5.x / glTF / FBX"
+  },
+  "previews": "quaternius-house-interior",
+  "use": {
+    "roles": [
+      "set",
+      "sala",
+      "muebles",
+      "decoracion",
+      "lampara",
+      "ventana",
+      "planta"
+    ],
+    "campaigns": [
+      "p2-cartoon-electricista"
+    ]
+  },
+  "notes": "Piezas sueltas de interior domestico: sofas, mesas, alfombras, estanterias, camas, cocina, banos, plantas, ventanas, puertas y 20 luminarias. Se importan a escala 0.5 (ESC) y se recolorean materiales para la paleta calida del piloto. Cada pieza es un .blend independiente de ~0.5 MB. La pieza de referencia (Couch_Large1) tiene 1460 triángulos y 2 materiales."
+}

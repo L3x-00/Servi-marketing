@@ -1,0 +1,86 @@
+tool: Remotion
+role: motor_de_render_local
+version_engine: 4.0.548
+version_node: "^20.19.0 || ^22.13.0 || >=24"
+project_root: remotion/
+language: TypeScript + React
+render: local
+cloud_rendering: prohibited
+
+licencia:
+  modalidad: free_license
+  alcance: "individuos y empresas de hasta 3 personas"
+  uso_comercial: permitido
+  costo: 0.00
+  requisito_futuro: "si Servi supera 3 personas, revisar licence/pricing antes de seguir renderizando"
+  clave_de_render: free-license
+  referencia: https://www.remotion.dev/docs/license/pricing
+  verificado: 2026-12-01
+
+dependencias:
+  motor: remotion@4.0.548
+  cli: "@remotion/cli@4.0.548"
+  react: 19.3.1
+  overrides:
+    ws: 8.23.1
+  motivo_override: "GHSA-37g9-w4hg-h9qr (DoS por pong sin límite) en ws < 8.23.0; @remotion/renderer fija 8.21.0"
+  npm_audit_force: prohibited
+
+ffmpeg:
+  require: ["ffmpeg", "ffprobe"]
+  version_instalada: "9.1-full_build (gyan.dev)"
+  uso: ["validacion_tecnica", "extraccion_de_fotogramas", "sondeo_de_duracion"]
+
+formatos:
+  vertical:
+    id: 9x16
+    size: 1080x1920
+    fps: 30
+    uso: [Reel, TikTok, Shorts, WhatsApp Estados]
+  cuadrado:
+    id: 1x1
+    size: 1080x1080
+    fps: 30
+    uso: [feed]
+  horizontal:
+    id: 16x9
+    size: 1920x1080
+    fps: 30
+    uso: [YouTube, presentaciones]
+  feed_4x5:
+    id: 4x5
+    size: 1080x1350
+    fps: 30
+    exportado: false
+    uso: [feed vertical]
+
+composiciones:
+  prueba_tecnica: Servi-Prueba-{Vertical|Cuadrada|Horizontal}
+  escenas: Servi-Intro-Marca, Servi-Titular, Servi-App, Servi-Cierre
+  plantilla_de_campana: Servi-Reel-9x16
+
+recursos:
+  origen: storage/assets/
+  copia_de_trabajo: remotion/public/
+  sincronizacion: npm run video:assets
+  verificacion: sha256
+  regla: "nunca se modifica el original; las copias quedan fuera de Git"
+
+exportacion:
+  destino: storage/exports/{YYYY}/{MM}/{campana}/
+  registro: reports/RENDER_LOG.md
+  sobrescribir: true
+  nota: "cada render se identifica por composición y formato"
+
+reglas:
+  - "no generar imágenes, videos ni audio con IA desde Remotion"
+  - "el logo oficial se inserta como asset original; no se redibuja ni recolorea"
+  - "las capturas de la app son reales; no se inventan pantallas"
+  - "los textos provienen de brand/approved-messages.md y facts.md de la campaña"
+  - "la música y los efectos requieren licencia y registro en assets.csv"
+  - "la publicación sigue siendo manual"
+
+coexistencia:
+  higgsfield: configurado, sin cambios
+  flovia_minimax: configurado, sin cambios
+  remotion: no reemplaza generación de video; la integra y compone

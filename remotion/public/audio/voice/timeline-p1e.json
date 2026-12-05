@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-02T06:45:38.363Z",
+  "composition": "Servi-P1-E-Talento-Pro",
+  "voice": "es_MX-claude-high",
+  "engine": "piper 1.8.0 (local)",
+  "language": "es-MX",
+  "lexicon": "config/locucion-lexicon.json",
+  "normalization": "Cada línea a -16 LUFS / TP -1.5 dB, 48 kHz estéreo.",
+  "totalEnd": 24.67,
+  "lines": [
+    {
+      "id": "gancho",
+      "text": "¿Tienes un oficio, una profesión o un negocio?",
+      "ttsText": "¿Tienes un oficio, una profesión o un negocio?",
+      "intent": "Pregunta directa que segmenta al espectador en el primer segundo.",
+      "at": 0.35,
+      "end": 3.28,
+      "duration": 2.93,
+      "file": "audio/voice/p1e-gancho.wav"
+    },
+    {
+      "id": "talento",
+      "text": "Dale visibilidad a tu talento.",
+      "ttsText": "Dale visibilidad a tu talento.",
+      "intent": "Promesa de marca: visibilidad, no clientes ni ingresos.",
+      "at": 4,
+      "end": 6.03,
+      "duration": 2.03,
+      "file": "audio/voice/p1e-talento.wav"
+    },
+    {
+      "id": "servi",
+      "text": "Presenta tus servicios en Servi.",
+      "ttsText": "Presenta tus servicios en Servi.",
+      "intent": "Afirmación segura del listado de facts.",
+      "at": 8.55,
+      "end": 10.44,
+      "duration": 1.89,
+      "file": "audio/voice/p1e-servi.wav"
+    },
+    {
+      "id": "perfil",
+      "text": "Tu perfil también podría aparecer aquí.",
+      "ttsText": "Tu perfil también, podría aparecer aquí.",
+      "intent": "Hipótesis visual sobre un perfil real ya existente; no promete aparición.",
+      "at": 13.15,
+      "end": 16.3,
+      "duration": 3.15,
+      "file": "audio/voice/p1e-perfil.wav"
+    },
+    {
+      "id": "panel",
+      "text": "Gestiona tus servicios desde tu panel.",
+      "ttsText": "Gestiona tus servicios desde tu panel.",
+      "intent": "Describe el panel real del proveedor mostrado en la captura.",
+      "at": 17.55,
+      "end": 19.77,
+      "duration": 2.22,
+      "file": "audio/voice/p1e-panel.wav"
+    },
+    {
+      "id": "cierre",
+      "text": "Regístrate hoy en Servi. Únete gratis.",
+      "ttsText": "Regístrate hoy en Servi. Únete gratis.",
+      "intent": "CTA aprobado. No afirma que todo el producto sea gratuito.",
+      "at": 21.85,
+      "end": 24.67,
+      "duration": 2.82,
+      "file": "audio/voice/p1e-cierre.wav"
+    }
+  ]
+}

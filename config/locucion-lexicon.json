@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "note": "Normalización de entrada para el motor de voz. NO se aplica a los textos visibles: la ortografía en pantalla no cambia. Cada regla está justificada por la transcripción IPA que devuelve espeak-ng, verificable con `node scripts/pronunciation-audit.mjs`.",
+  "voice": "es-419",
+  "rules": [
+    {
+      "id": "conjuncion-y-e",
+      "description": "En español, «y» se pronuncia «e» ante palabra que empieza con sonido /i/ (i-, hi-). espeak-ng deja [iʲ] y el oído percibe «y hijos» en lugar de «e hijos».",
+      "pattern": "\\by (?=(?:[ií]|hi|hí))",
+      "replace": "e ",
+      "example": "padres y hijos → padres e hijos"
+    },
+    {
+      "id": "tambien-coma",
+      "description": "«también» seguido de otra palabra produce [m] final en espeak-ng («tambiem»). Una coma fuerza [n] y agrega una micro-pausa que suena natural.",
+      "pattern": "\\btambién (?=\\S)",
+      "replace": "también, ",
+      "example": "también podría → también, podría"
+    }
+  ],
+  "words": [
+    {
+      "written": "Servi",
+      "spoken": "Servi",
+      "ipa": "sˈeɾβi",
+      "status": "correcto",
+      "note": "Grave llana: SÉR-vi. No lleva tilde y no debe llevarla."
+    },
+    {
+      "written": "Junín",
+      "spoken": "Junín",
+      "ipa": "xunˈin",
+      "status": "correcto",
+      "note": "Aguda con tilde. Sin tilde espeak-ng acentúa «JU-nin»."
+    },
+    {
+      "written": "profesión",
+      "spoken": "profesión",
+      "ipa": "pɾˌofesjˈon",
+      "status": "correcto",
+      "note": "Aguda con diptongo. Correcta con tilde."
+    },
+    {
+      "written": "gasfitería",
+      "spoken": "gasfitería",
+      "ipa": "ɡˌasfiteɾˈiʲa",
+      "status": "correcto",
+      "note": "Sin tilde se acentúa «gas-fi-TE-ria»."
+    },
+    {
+      "written": "mecánica",
+      "spoken": "mecánica",
+      "ipa": "mekˈanika",
+      "status": "correcto",
+      "note": "Esdrújula: ME-ca-ni-ca."
+    },
+    {
+      "written": "regístrate",
+      "spoken": "regístrate",
+      "ipa": "rexˈistɾate",
+      "status": "correcto",
+      "note": "Esdrújula: re-GÍS-tra-te. Sin tilde espeak-ng dice «re-gis-TRA-te»."
+    },
+    {
+      "written": "únete",
+      "spoken": "únete",
+      "ipa": "ˈunete",
+      "status": "correcto",
+      "note": "Esdrújula: Ú-ne-te."
+    },
+    {
+      "written": "visibilidad",
+      "spoken": "visibilidad",
+      "ipa": "bˌisiβˌiliðˈad",
+      "status": "correcto",
+      "note": "Aguda. La doble marca de acento secundario es de espeak-ng y no cambia la sílaba tónica."
+    }
+  ],
+  "knownIssues": [
+    {
+      "id": "tambien-final-m",
+      "description": "«también» ante pausa o seguido de palabra produce [m] final. Se corrige con la regla tambien-coma.",
+      "severity": "media"
+    },
+    {
+      "id": "conjuncion-y-ante-vocal",
+      "description": "Ante vocal, «y» se transcribe [iʲ] por coarticulación (deslizamiento hacia la vocal siguiente). Es esperable y no se corrige: forzar [i] suena artificial. La corrección ortográfica solo aplica ante /i/ (regla conjuncion-y-e).",
+      "severity": "informativa"
+    },
+    {
+      "id": "elle-larga",
+      "description": "«belleza» se transcribe [bejjˈesa] (palatal larga). Es yeísmo aceptable en es-MX; no se altera para no introducir una forma artificial.",
+      "severity": "informativa"
+    }
+  ]
+}

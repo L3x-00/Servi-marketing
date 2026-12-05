@@ -10,8 +10,13 @@
 - Los clientes pueden contactar directamente cuando la configuración del proveedor lo permite.
 - Existen planes GRATIS, ESTÁNDAR y PREMIUM.
 - Los planes pueden comprarse.
+- El asistente virtual Ofi está disponible dentro de la plataforma.
 - Servi opera inicialmente en Junín.
 - Existen proveedores reales activos, siempre que se usen datos comprobables.
+
+## Asistente virtual Ofi
+
+Puede comunicarse como “Ofi, el asistente virtual de Servi”. Antes de describir tareas específicas, disponibilidad, alcance o resultados, la campaña debe incluir la descripción operativa exacta aprobada y una captura real autorizada. No atribuirle funciones no confirmadas ni prometer respuesta inmediata o resolución garantizada.
 
 ## No comunicar
 

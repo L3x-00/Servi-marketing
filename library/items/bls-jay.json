@@ -1,0 +1,49 @@
+{
+  "id": "bls-jay",
+  "name": "Jay",
+  "kind": "character",
+  "status": "rejected",
+  "source": {
+    "platform": "Blender Studio",
+    "url": "https://studio.blender.org/characters/jay/v1/",
+    "author": "Blender Foundation / Blender Studio",
+    "project": "Sprite Fright",
+    "downloaded_at": "2026-12-03"
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": true,
+    "share_alike": false,
+    "credit": "Jay (CC-BY) Blender Foundation | studio.blender.org",
+    "notes": "Licencia valida; el descarte es artistico, no legal."
+  },
+  "files": {
+    "source": "characters/bls-jay/source/jay.blend",
+    "sha256": "18383a3d25d68c6a91208e4240f2e4dfe67592739078f18b21cf257be91a8458",
+    "bytes": 14231930,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 94538,
+    "materials": 38,
+    "textures": 5,
+    "bones": 1605,
+    "shape_keys": 25,
+    "height_m": 1.2572,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "engine": "CloudRig + shape keys"
+  },
+  "previews": "previews/bls-jay",
+  "use": {
+    "roles": [],
+    "campaigns": []
+  },
+  "notes": "Descartado como base: cuello desproporcionadamente largo, gafas de persiana y gorra de cubo. Es un personaje gag, no una anatomia reutilizable. Se conserva la ficha para no repetir la busqueda."
+}

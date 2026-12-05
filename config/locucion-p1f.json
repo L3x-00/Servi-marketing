@@ -1,0 +1,88 @@
+{
+  "campaign": "2026-07-19_captacion-general-proveedores-junin",
+  "composition": "Servi-P1-F-Huancayo-3D",
+  "voice": "es_MX-claude-high",
+  "lexicon": "config/locucion-lexicon.json",
+  "prefix": "p1f",
+  "outputDir": "remotion/public/audio/voice",
+  "timelineFile": "timeline-p1f.json",
+  "timelineTs": "remotion/src/p1f/voiceTimeline.ts",
+  "music": "remotion/public/audio/music/p1e-bed.wav",
+  "mixSeconds": 36,
+  "workDir": "storage/assets/audio/vo/p1f",
+  "note": "Sexto prototipo (fase 4.6). Narrativa local para Huancayo. La línea del perfil usa «puede» en lugar de «podría»: Piper pronunciaba «podrida». La locución es provisional; la definitiva se trabaja después de aprobar las escenas.",
+  "lines": [
+    {
+      "id": "huancayo",
+      "at": 0.3,
+      "text": "¿Eres de Huancayo y ofreces algún servicio?",
+      "intent": "Segmentación local en el primer segundo.",
+      "lengthScale": 0.94,
+      "sentenceSilence": 0.1
+    },
+    {
+      "id": "oficios",
+      "at": 2.95,
+      "text": "¿Eres gasfitero, cerrajero, electricista, profesional o tienes un negocio?",
+      "intent": "Lista de oficios de la ciudad; no excluye a nadie que ofrezca un servicio.",
+      "lengthScale": 0.95,
+      "sentenceSilence": 0.1
+    },
+    {
+      "id": "conocer",
+      "at": 7.6,
+      "text": "¿Quieres que más personas conozcan tu trabajo?",
+      "intent": "Pregunta de deseo; no promete clientes ni ingresos.",
+      "lengthScale": 0.94,
+      "sentenceSilence": 0.1
+    },
+    {
+      "id": "espacio",
+      "at": 12.7,
+      "text": "Con Servi tienes un espacio para mostrar tus servicios.",
+      "intent": "Describe la función real: un espacio de presentación.",
+      "lengthScale": 0.94,
+      "sentenceSilence": 0.1
+    },
+    {
+      "id": "perfil",
+      "at": 15.5,
+      "text": "Crea tu perfil, muestra fotos de tu trabajo y presenta tus especialidades.",
+      "intent": "Pasos reales del registro, sin prometer aprobación inmediata.",
+      "lengthScale": 0.95,
+      "sentenceSilence": 0.1
+    },
+    {
+      "id": "aparece",
+      "at": 19.3,
+      "text": "Tu perfil también puede aparecer aquí.",
+      "intent": "Hipótesis visual sobre un perfil ya existente. Corrige la pronunciación de «podría».",
+      "lengthScale": 0.94,
+      "sentenceSilence": 0.1
+    },
+    {
+      "id": "panel",
+      "at": 23.2,
+      "text": "Gestiona tus servicios y consulta la actividad de tu perfil desde tu panel.",
+      "intent": "Describe el panel real del proveedor. Las cifras son de demostración.",
+      "lengthScale": 0.95,
+      "sentenceSilence": 0.1
+    },
+    {
+      "id": "cierre",
+      "at": 29.2,
+      "text": "Huancayo, tu talento merece ser visto.",
+      "intent": "Cierre local con la frase de marca aprobada.",
+      "lengthScale": 0.93,
+      "sentenceSilence": 0.18
+    },
+    {
+      "id": "cta",
+      "at": 31.9,
+      "text": "Regístrate hoy en Servi.",
+      "intent": "CTA aprobado, sin promesas de resultados.",
+      "lengthScale": 0.93,
+      "sentenceSilence": 0.18
+    }
+  ]
+}

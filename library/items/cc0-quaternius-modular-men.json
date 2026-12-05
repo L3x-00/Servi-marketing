@@ -1,0 +1,58 @@
+{
+  "id": "cc0-quaternius-modular-men",
+  "name": "Quaternius Modular Men (Worker)",
+  "kind": "character",
+  "status": "approved",
+  "source": {
+    "platform": "Quaternius",
+    "url": "https://quaternius.com/packs/modularmen.html",
+    "author": "Quaternius",
+    "project": "Modular Men",
+    "downloaded_at": "2026-12-04"
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": false,
+    "share_alike": false,
+    "credit": "Quaternius (CC0)",
+    "notes": "License.txt del ZIP: CC0 1.0 Universal. El pack declara que puede usarse en proyectos comerciales sin atribucion. Se conserva el credito por cortesia."
+  },
+  "files": {
+    "source": "quaternius/modular-men/Individual Characters/Blends/Worker.blend",
+    "sha256": "accf9486379fc00c9159878649221beca20e6eacf2ed0dcc5c248a2bad6fa447",
+    "bytes": 5879404,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 3088,
+    "materials": 11,
+    "textures": 0,
+    "bones": 62,
+    "shape_keys": 0,
+    "height_m": 1.84,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "animations": 24,
+    "engine": "Blender 5.x / glTF / FBX"
+  },
+  "previews": "quaternius-modular-men",
+  "use": {
+    "roles": [
+      "personaje",
+      "electricista",
+      "gasfitero",
+      "tecnico",
+      "obrero"
+    ],
+    "campaigns": [
+      "p2-cartoon-electricista"
+    ]
+  },
+  "notes": "Personaje modular con casco y chaleco naranja. Rig de 62 huesos: piernas IK (LowerLeg.L/R -> Foot.L/R, pole PT.L/R), brazos FK con dedos, cadena Hips/Abdomen/Torso/Chest. Trae 23 clips (Idle, Walk, Interact, Wave...). En el piloto solo se recolorea ropa y se anade destornillador; no se modela anatomia, cara, pelo ni esqueleto."
+}

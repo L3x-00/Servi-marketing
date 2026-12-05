@@ -1,0 +1,49 @@
+{
+  "id": "bls-victoria",
+  "name": "Victoria",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "Blender Studio",
+    "url": "https://studio.blender.org/characters/victoria/v1/",
+    "author": "Demeter Dzadik / Blender Foundation",
+    "project": "Sprite Fright",
+    "downloaded_at": "2026-12-03"
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": true,
+    "share_alike": false,
+    "credit": "Victoria (CC-BY) Demeter Dzadik / Blender Foundation | studio.blender.org",
+    "notes": "Permite uso comercial y modificacion. Obliga a citar autoria e indicar cambios. No revender el archivo como asset."
+  },
+  "files": {
+    "source": "characters/bls-victoria/source/victoria.blend",
+    "sha256": "852dc7bea686db2d59302679609bd0c438ef88936f3684dd193a74b3b292cd6b",
+    "bytes": 11090748,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 59840,
+    "materials": 35,
+    "textures": 9,
+    "bones": 1618,
+    "shape_keys": 12,
+    "height_m": 1.6393,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "engine": "CloudRig + lattice facial rig"
+  },
+  "previews": "previews/bls-victoria",
+  "use": {
+    "roles": ["adolescente", "secundaria"],
+    "campaigns": []
+  },
+  "notes": "Personaje femenino adolescente de Sprite Fright. Rig facial por lattices y drivers; requiere CloudRig solo si se quiere editar el rig. Malla y texturas funcionan sin addons."
+}

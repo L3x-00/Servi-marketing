@@ -1,0 +1,104 @@
+id: 2026-07-19_captacion-general-proveedores-junin
+name: Captación general de proveedores en Junín
+status: AWAITING_ALEX_AUTHORIZATION
+objective: captar nuevos proveedores de diversas categorías para Servi
+priority: P1
+market: Junín, Perú
+coverage: Región Junín
+language: es
+family: captación de proveedores
+campaign_pattern: Tu trabajo merece visibilidad
+funnel_stage:
+  - descubrimiento
+  - acción
+narrative_structure: deseo -> oportunidad -> CTA
+main_message: "No importa cuál sea tu especialidad: en Servi puedes presentar tus servicios y conectar directamente con personas que buscan soluciones en Junín."
+audience: Personas independientes, profesionales, técnicos, especialistas, emprendedores y negocios locales que ofrecen servicios en toda la región Junín.
+included_profiles:
+  - oficios técnicos
+  - servicios profesionales
+  - servicios personales
+  - servicios para el hogar
+  - gastronomía
+  - transporte
+  - salud
+  - consultoría
+  - negocios locales
+primary_cta: Crea tu perfil en Servi
+secondary_cta: Únete gratis
+platforms:
+  - Facebook Reels
+  - TikTok
+  - Instagram Reels
+  - WhatsApp Estados
+formats:
+  - video_vertical_9_16
+output_format:
+  aspect_ratio: "9:16"
+  resolution: "1080x1920"
+  duration_seconds: 15
+planned_first_image_classification: SYNTHETIC
+planned_final_piece_classification: MIXED
+generation_tool_proposed: ChatGPT Images
+generation_tool_blocked:
+  - Higgsfield
+generation_type: primera imagen narrativa general
+generation_variants_planned: 1
+paid_generation_authorized: false
+authorization_status: AWAITING_ALEX_AUTHORIZATION
+generation_execution: prohibited_until_explicit_authorization
+generation_configuration_review_authorized: true
+generation_configuration_reviewed_at: 2026-07-29
+budget_limit_usd: 0
+publication: manual
+owner: Alex
+campaign_folder: campaigns/2026-07-19_captacion-general-proveedores-junin
+generation_output_folder: storage/generations/2026/07/2026-07-19_captacion-general-proveedores-junin
+final_export_folder: storage/exports/2026/07/2026-07-19_captacion-general-proveedores-junin
+created_at: 2026-07-19
+updated_at: 2026-12-01
+notes:
+  - Campaña general; no limitar a gasfiteros, mantenimiento, oficios manuales ni Huancayo.
+  - No se ejecuta generación sin autorización expresa de Alex.
+  - El logo oficial se agrega únicamente en edición posterior.
+  - La primera imagen no debe usar a David Lázaro como imagen principal.
+  - La configuración documental puede revisarse; la generación sigue prohibida hasta una autorización explícita separada.
+
+# Proveedores de generación (2026-12-01)
+generation_providers:
+  flovia_minimax:
+    status: CONFIGURED_PENDING_AUTHORIZATION
+    role: primary_video
+    plan: production-plan-flovia.md
+    prompts: prompts-minimax.md
+    budget_usd: 0.00
+    free_allowance_only: true
+    paid_generation_authorized: false
+    clips_planned: 3
+    clips_optional_not_authorized: 1
+    first_test_clip: S2
+    first_test_operation_id: c72e5d18-4a9b-4f60-b3d7-8e15a2c90642
+    clip_b_status: REJECTED_CREATIVE_TEST
+    clip_b_generation_id: 79fcbc68-ea2b-4e6f-96d2-5694de6f33fe
+    clip_b_output: storage/generations/flovia/2026-07-19_captacion-general-proveedores-junin/s02/mm_h3video_20261202-001738_s02_v1.mp4
+    generation_paused: true
+    pause_note: "Clip B descartado como prueba creativa. No se generan más clips hasta autorización de Alex."
+  higgsfield:
+    status: BLOCKED
+    note: Se mantiene configurado; no se usa en este reel.
+  chatgpt_images:
+    status: SUPERSEDED_FOR_THIS_REEL
+    note: Se conserva como referencia histórica de la primera imagen narrativa.
+reel_generation_authorized: false
+reel_generation_pending: true
+
+# Fase activa (2026-12-02): sistema de edición y renderizado local.
+editing_pipeline:
+  engine: remotion
+  status: INTEGRATED
+  docs: docs/produccion/REMOTION.md
+  generation_required: false
+  notes:
+    - Trabaja solo con logo oficial, capturas reales y textos aprobados.
+    - Exporta vertical 9:16, cuadrado 1:1 y horizontal 16:9 sin consumir créditos.
+    - La campaña P1 no se rediseña hasta aprobación de Alex.

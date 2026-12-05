@@ -1,6 +1,6 @@
 # Datos verificables del proveedor
 
-- Nombre real:
+- Nombre real: 
 - Nombre comercial:
 - Categoría:
 - Servicios:

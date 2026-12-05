@@ -1,0 +1,25 @@
+{
+  "name": "servi-marketing",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sistema documental local para campañas audiovisuales de Servi.",
+  "scripts": {
+    "campaign:new": "node scripts/new-campaign.mjs",
+    "campaign:move": "node scripts/move-campaign.mjs",
+    "campaign:validate": "node scripts/validate-campaign.mjs",
+    "campaign:production-list": "node scripts/generate-production-list.mjs",
+    "campaign:scenes": "node scripts/create-scene-files.mjs",
+    "production:readiness": "node scripts/production-readiness.mjs",
+    "production:flovia-readiness": "node scripts/flovia-readiness.mjs",
+    "project:status": "node scripts/project-status.mjs",
+    "video:assets": "node scripts/sync-remotion-assets.mjs",
+    "video:studio": "npm --prefix remotion run dev",
+    "video:check": "npm --prefix remotion run lint",
+    "video:compositions": "node scripts/render-video.mjs --list",
+    "video:render": "node scripts/render-video.mjs --all",
+    "video:readiness": "node scripts/video-readiness.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

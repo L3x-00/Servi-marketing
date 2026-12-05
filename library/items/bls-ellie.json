@@ -1,0 +1,49 @@
+{
+  "id": "bls-ellie",
+  "name": "Ellie",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "Blender Studio",
+    "url": "https://studio.blender.org/characters/ellie/v1/",
+    "author": "Blender Foundation / Blender Studio",
+    "project": "Sprite Fright",
+    "downloaded_at": "2026-12-03"
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": true,
+    "share_alike": false,
+    "credit": "Ellie (CC-BY) Blender Foundation | studio.blender.org",
+    "notes": "Uso comercial permitido con credito y nota de cambios."
+  },
+  "files": {
+    "source": "characters/bls-ellie/source/ellie.blend",
+    "sha256": "3dd235218725a9e68890073bbeacb4820f9b34db65d44f80c31bb88696a3c54c",
+    "bytes": 21851981,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 132186,
+    "materials": 52,
+    "textures": 11,
+    "bones": 1887,
+    "shape_keys": 66,
+    "height_m": null,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "engine": "CloudRig + shape keys (66)"
+  },
+  "previews": "previews/bls-ellie",
+  "use": {
+    "roles": ["referencia de expresiones", "referencia de ropa"],
+    "campaigns": []
+  },
+  "notes": "El asset mas completo del lote en expresiones (66 shape keys) y el mas pesado en malla (132k tris) y materiales (52). Es una nina/adolescente caricaturesca: no sirve como base de adulto, pero es la mejor referencia de como se leen las expresiones faciales a tamano de reel."
+}

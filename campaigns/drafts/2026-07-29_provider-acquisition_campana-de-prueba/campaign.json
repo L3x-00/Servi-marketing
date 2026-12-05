@@ -1,0 +1,25 @@
+{
+  "id": "2026-07-29_provider-acquisition_campana-de-prueba",
+  "name": "Campaña de prueba",
+  "slug": "campana-de-prueba",
+  "createdAt": "2026-07-29T15:07:06.098Z",
+  "updatedAt": "2026-07-29T15:07:33.196Z",
+  "status": "draft",
+  "objective": "",
+  "campaignType": "provider-acquisition",
+  "audience": "",
+  "location": "Junín, Perú",
+  "platforms": [
+    "Facebook Reels",
+    "Instagram Reels",
+    "TikTok",
+    "WhatsApp Estados"
+  ],
+  "format": "9:16",
+  "durationSeconds": 0,
+  "numberOfScenes": 2,
+  "selectedConcept": null,
+  "requiresApproval": true,
+  "productionAuthorized": false,
+  "published": false
+}

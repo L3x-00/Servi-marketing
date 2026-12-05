@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-02T03:32:09.611Z",
+  "voice": "es_MX-claude-high",
+  "engine": "piper 1.8.0 (local)",
+  "language": "es-MX",
+  "normalization": "Cada línea a -16 LUFS / TP -1.5 dB, 48 kHz estéreo.",
+  "totalEnd": 26.02,
+  "lines": [
+    {
+      "id": "gancho",
+      "text": "¿Tienes un oficio, una profesión o un negocio?",
+      "intent": "Pregunta directa que segmenta al espectador en el primer segundo.",
+      "at": 0.5,
+      "end": 3.48,
+      "duration": 2.98,
+      "file": "audio/voice/p1-gancho.wav"
+    },
+    {
+      "id": "talento",
+      "text": "Dale visibilidad a tu talento.",
+      "intent": "Promesa de marca: visibilidad, no clientes ni ingresos.",
+      "at": 3.3,
+      "end": 5.25,
+      "duration": 1.95,
+      "file": "audio/voice/p1-talento.wav"
+    },
+    {
+      "id": "servi",
+      "text": "Presenta tus servicios en Servi.",
+      "intent": "Afirmación segura del listado de facts.",
+      "at": 7.9,
+      "end": 9.85,
+      "duration": 1.95,
+      "file": "audio/voice/p1-servi.wav"
+    },
+    {
+      "id": "perfil",
+      "text": "Tu perfil también podría aparecer aquí.",
+      "intent": "Hipótesis visual sobre un perfil real ya existente; no promete aparición.",
+      "at": 12.9,
+      "end": 15.77,
+      "duration": 2.87,
+      "file": "audio/voice/p1-perfil.wav"
+    },
+    {
+      "id": "panel",
+      "text": "Gestiona tus servicios desde tu panel.",
+      "intent": "Describe el panel real del proveedor mostrado en la captura.",
+      "at": 17.7,
+      "end": 20,
+      "duration": 2.3,
+      "file": "audio/voice/p1-panel.wav"
+    },
+    {
+      "id": "cierre",
+      "text": "Regístrate hoy en Servi. Únete gratis.",
+      "intent": "CTA aprobado. No afirma que todo el producto sea gratuito.",
+      "at": 23.2,
+      "end": 26.02,
+      "duration": 2.82,
+      "file": "audio/voice/p1-cierre.wav"
+    }
+  ]
+}

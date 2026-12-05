@@ -11,13 +11,13 @@
 
 ## Material autorizado
 
-- [ ] Fotografías.
-- [ ] Videos.
-- [ ] Nombre comercial.
-- [ ] Logo.
-- [ ] Ubicación.
-- [ ] Testimonio.
-- [ ] Publicación en redes de Servi.
+- [x] Fotografías.
+- [x] Videos.
+- [x] Nombre comercial.
+- [x] Logo.
+- [x] Ubicación.
+- [x] Testimonio.
+- [x] Publicación en redes de Servi.
 
 ## Restricciones
 

@@ -1,0 +1,22 @@
+statuses:
+  - draft
+  - research
+  - concepts-ready
+  - awaiting-concept-approval
+  - concept-approved
+  - script-ready
+  - awaiting-script-approval
+  - production-ready
+  - awaiting-generation-authorization
+  - in-higgsfield-production
+  - editing
+  - ready-to-publish
+  - published
+  - measuring-results
+  - completed
+  - archived
+manual_gates:
+  - awaiting-concept-approval
+  - awaiting-script-approval
+  - awaiting-generation-authorization
+  - ready-to-publish

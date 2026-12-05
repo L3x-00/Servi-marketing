@@ -1,0 +1,18 @@
+tool: Higgsfield
+integration: manual_only
+api: prohibited
+default_clip_seconds: 5
+max_paid_variants_without_new_authorization: 1
+requires_explicit_authorization: true
+subscription_is_not_generation_authorization: true
+execution: manual_only
+credential_storage: prohibited
+before_each_new_paid_variant: request_new_authorization
+required_before_generation:
+  - herramienta
+  - modelo
+  - formato
+  - duración
+  - cantidad de variantes
+  - objetivo
+  - costo o consumo estimado si está disponible

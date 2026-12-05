@@ -1,0 +1,615 @@
+{
+  "schema": 1,
+  "updated": "2026-12-04",
+  "count": 11,
+  "items": [
+    {
+      "id": "bls-einar",
+      "name": "Einar",
+      "kind": "character",
+      "status": "reference",
+      "source": {
+        "platform": "Blender Studio",
+        "url": "https://studio.blender.org/characters/einar/v1/",
+        "author": "Blender Foundation / Blender Studio",
+        "project": "Sprite Fright",
+        "downloaded_at": "2026-12-03"
+      },
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": true,
+        "share_alike": false,
+        "credit": "Einar (CC-BY) Blender Foundation | studio.blender.org",
+        "notes": "Licencia valida; se conserva como fuente de atrezo, no como base de personaje."
+      },
+      "files": {
+        "source": "characters/bls-einar/source/einar_release_v1.blend",
+        "sha256": "1c6663da0a2e9d6822978467c244e9186edc76083bae2414e02f9e695e711f7b",
+        "bytes": 91323760,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 479015,
+        "materials": 95,
+        "textures": 50,
+        "bones": 0,
+        "shape_keys": 0,
+        "height_m": null,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "engine": "CloudRig (addon ausente) + drivers de desplazamiento"
+      },
+      "previews": null,
+      "use": {
+        "roles": [
+          "referencia de atrezo",
+          "brazo mecanico",
+          "llave de tubo"
+        ],
+        "campaigns": []
+      },
+      "notes": "NO sirve como base: le falta el brazo izquierdo, sustituido por una protesis robotica de 36 608 tris. Tampoco se pudo previsualizar: al abrir sin CloudRig, los modificadores de desplazamiento facial con 1 500+ drivers se quedan evaluando y consumen 6,5 GB de RAM sin llegar a renderizar. Se conserva por su atrezo (llave, cinturon, botas, motor de hombro) y su set de acciones Face_*. Las texturas son TIF de hasta 70 MB."
+    },
+    {
+      "id": "bls-ellie",
+      "name": "Ellie",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "Blender Studio",
+        "url": "https://studio.blender.org/characters/ellie/v1/",
+        "author": "Blender Foundation / Blender Studio",
+        "project": "Sprite Fright",
+        "downloaded_at": "2026-12-03"
+      },
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": true,
+        "share_alike": false,
+        "credit": "Ellie (CC-BY) Blender Foundation | studio.blender.org",
+        "notes": "Uso comercial permitido con credito y nota de cambios."
+      },
+      "files": {
+        "source": "characters/bls-ellie/source/ellie.blend",
+        "sha256": "3dd235218725a9e68890073bbeacb4820f9b34db65d44f80c31bb88696a3c54c",
+        "bytes": 21851981,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 132186,
+        "materials": 52,
+        "textures": 11,
+        "bones": 1887,
+        "shape_keys": 66,
+        "height_m": null,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "engine": "CloudRig + shape keys (66)"
+      },
+      "previews": "previews/bls-ellie",
+      "use": {
+        "roles": [
+          "referencia de expresiones",
+          "referencia de ropa"
+        ],
+        "campaigns": []
+      },
+      "notes": "El asset mas completo del lote en expresiones (66 shape keys) y el mas pesado en malla (132k tris) y materiales (52). Es una nina/adolescente caricaturesca: no sirve como base de adulto, pero es la mejor referencia de como se leen las expresiones faciales a tamano de reel."
+    },
+    {
+      "id": "bls-humanbase",
+      "name": "Human Base Meshes bundle v1.4.1",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "Blender Studio (asset bundle oficial)",
+        "url": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+        "author": "Blender Studio, Julien Kaspar, Dan Ulrich, Paul Kotelevets, Tonatiuh de San Julian",
+        "project": "Human Base Meshes",
+        "downloaded_at": "2026-12-03"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Human Base Meshes (CC0) Blender Studio | studio.blender.org",
+        "notes": "La ficha oficial del bundle en blender.org/download/demo-files lo marca CC0. Cada malla esta ademas subida a Wikimedia Commons con la plantilla {{cc-zero}} y autoria nominal por pieza: Julien Kaspar (cuerpos estilizados), Dan Ulrich (cuerpos realistas, cabeza, mano, pie), Paul Kotelevets y Tonatiuh de San Julian (craneo). Sin atribucion obligatoria, se registra igual."
+      },
+      "files": {
+        "source": "characters/bls-humanbase/source/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend",
+        "sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137",
+        "bytes": 49420489,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 28200,
+        "materials": 0,
+        "textures": 0,
+        "bones": 0,
+        "shape_keys": 0,
+        "height_m": 1.798,
+        "rigged": false,
+        "faces": true,
+        "hands": true,
+        "clothing": false,
+        "engine": "mallas base para esculpir (multires / multires + mascaras)",
+        "breakdown": {
+          "body_male_stylized": 28200,
+          "body_female_stylized": 28200,
+          "body_male_realistic": 23336,
+          "body_female_realistic": 23336,
+          "head_stylized": 11432,
+          "head_sculpting_realistic": 10386,
+          "head_animation_realistic": 10386,
+          "hand_stylized": 1738,
+          "hand_realistic": 1658,
+          "foot_stylized": 1568,
+          "foot_realistic": 2990,
+          "eye_stylized": 1600,
+          "eye_realistic": 1888,
+          "jaw_stylized": 12616,
+          "jaw_realistic": 10472
+        }
+      },
+      "previews": "previews/bls-hb-male-stylized",
+      "previews_extra": [
+        "previews/bls-hb-female-stylized",
+        "previews/bls-hb-head-stylized",
+        "previews/bls-hb-hand-stylized",
+        "previews/bls-hb-male-realistic"
+      ],
+      "use": {
+        "roles": [
+          "base anatomica",
+          "hombre",
+          "mujer",
+          "rostro",
+          "manos",
+          "esculpido"
+        ],
+        "campaigns": []
+      },
+      "notes": "Topologia de produccion con bucles de parpado, boca, nariz y oreja. Es una BASE para esculpir: sin rig, sin texturas, sin shape keys ni ropa. Trae variante estilizada (silueta redondeada, apta para publicidad) y realista (musculatura marcada). Incluye craneo, mandibula, ojo, mano y pie como piezas independientes. Los cuerpos llevan modificadores MULTIRES y mascaras de brazo/pierna."
+    },
+    {
+      "id": "bls-jay",
+      "name": "Jay",
+      "kind": "character",
+      "status": "rejected",
+      "source": {
+        "platform": "Blender Studio",
+        "url": "https://studio.blender.org/characters/jay/v1/",
+        "author": "Blender Foundation / Blender Studio",
+        "project": "Sprite Fright",
+        "downloaded_at": "2026-12-03"
+      },
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": true,
+        "share_alike": false,
+        "credit": "Jay (CC-BY) Blender Foundation | studio.blender.org",
+        "notes": "Licencia valida; el descarte es artistico, no legal."
+      },
+      "files": {
+        "source": "characters/bls-jay/source/jay.blend",
+        "sha256": "18383a3d25d68c6a91208e4240f2e4dfe67592739078f18b21cf257be91a8458",
+        "bytes": 14231930,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 94538,
+        "materials": 38,
+        "textures": 5,
+        "bones": 1605,
+        "shape_keys": 25,
+        "height_m": 1.2572,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "engine": "CloudRig + shape keys"
+      },
+      "previews": "previews/bls-jay",
+      "use": {
+        "roles": [],
+        "campaigns": []
+      },
+      "notes": "Descartado como base: cuello desproporcionadamente largo, gafas de persiana y gorra de cubo. Es un personaje gag, no una anatomia reutilizable. Se conserva la ficha para no repetir la busqueda."
+    },
+    {
+      "id": "bls-phil",
+      "name": "Phil",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "Blender Studio",
+        "url": "https://studio.blender.org/characters/phil/v1/",
+        "author": "Blender Foundation / Blender Studio",
+        "project": "Sprite Fright",
+        "downloaded_at": "2026-12-03"
+      },
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": true,
+        "share_alike": false,
+        "credit": "Phil (CC-BY) Blender Foundation | studio.blender.org",
+        "notes": "Uso comercial permitido con credito y nota de cambios. No revender el archivo como asset."
+      },
+      "files": {
+        "source": "characters/bls-phil/source/phil.blend",
+        "sha256": "b9671b4add7a7e52000c5dba3ddfa322fb0c0c85abf70ea3ad5fcf6499947e59",
+        "bytes": 15081086,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 69326,
+        "materials": 24,
+        "textures": 8,
+        "bones": 1383,
+        "shape_keys": 24,
+        "height_m": 1.5986,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "engine": "CloudRig + shape keys"
+      },
+      "previews": "previews/bls-phil",
+      "use": {
+        "roles": [
+          "adulto",
+          "referencia de ropa",
+          "referencia de expresiones"
+        ],
+        "campaigns": []
+      },
+      "notes": "Adulto de cuerpo entero, riggeado y vestido, con expresiones. La cara es una caricatura britanica muy marcada (nariz y menton exagerados): sirve como referencia de actuacion y de ropa de calle, no como rostro base para un gasfitero. Requiere Blender 3.x o superior; los drivers de CloudRig avisan pero no impiden renderizar."
+    },
+    {
+      "id": "bls-rex",
+      "name": "Rex",
+      "kind": "character",
+      "status": "rejected",
+      "source": {
+        "platform": "Blender Studio",
+        "url": "https://studio.blender.org/characters/rex/v1/",
+        "author": "Blender Foundation / Blender Studio",
+        "project": "Sprite Fright",
+        "downloaded_at": "2026-12-03"
+      },
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": true,
+        "share_alike": false,
+        "credit": "Rex (CC-BY) Blender Foundation | studio.blender.org",
+        "notes": "Licencia valida; el descarte es artistico."
+      },
+      "files": {
+        "source": "characters/bls-rex/source/rex.blend",
+        "sha256": "7e0a774da5f309cde4eb9ba313890b554b9fd8d284d2b668a28f72b1380e5335",
+        "bytes": 88742805,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 101396,
+        "materials": 33,
+        "textures": 6,
+        "bones": 1556,
+        "shape_keys": 34,
+        "height_m": 1.7133,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "engine": "CloudRig + shape keys"
+      },
+      "previews": "previews/bls-rex",
+      "use": {
+        "roles": [],
+        "campaigns": []
+      },
+      "notes": "Descartado: caricatura extrema (craneo alargado, menton enorme) sin ninguna lectura de persona comun. Ademas tarda mas en evaluar por el pelo de particulas y los 1 360 drivers. Se conserva la ficha como referencia de vestuario deportivo."
+    },
+    {
+      "id": "bls-victoria",
+      "name": "Victoria",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "Blender Studio",
+        "url": "https://studio.blender.org/characters/victoria/v1/",
+        "author": "Demeter Dzadik / Blender Foundation",
+        "project": "Sprite Fright",
+        "downloaded_at": "2026-12-03"
+      },
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": true,
+        "share_alike": false,
+        "credit": "Victoria (CC-BY) Demeter Dzadik / Blender Foundation | studio.blender.org",
+        "notes": "Permite uso comercial y modificacion. Obliga a citar autoria e indicar cambios. No revender el archivo como asset."
+      },
+      "files": {
+        "source": "characters/bls-victoria/source/victoria.blend",
+        "sha256": "852dc7bea686db2d59302679609bd0c438ef88936f3684dd193a74b3b292cd6b",
+        "bytes": 11090748,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 59840,
+        "materials": 35,
+        "textures": 9,
+        "bones": 1618,
+        "shape_keys": 12,
+        "height_m": 1.6393,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "engine": "CloudRig + lattice facial rig"
+      },
+      "previews": "previews/bls-victoria",
+      "use": {
+        "roles": [
+          "adolescente",
+          "secundaria"
+        ],
+        "campaigns": []
+      },
+      "notes": "Personaje femenino adolescente de Sprite Fright. Rig facial por lattices y drivers; requiere CloudRig solo si se quiere editar el rig. Malla y texturas funcionan sin addons."
+    },
+    {
+      "id": "cc0-mpfb2-base",
+      "name": "MPFB2 human base mesh (hm08)",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "MakeHuman Community (GitHub)",
+        "url": "https://github.com/makehumancommunity/mpfb2",
+        "author": "MakeHuman Community: Data Collection AB, Joel Palmius, Jonas Hauquier",
+        "project": "MPFB2 / MakeHuman hm08",
+        "downloaded_at": "2026-12-03"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "MakeHuman Community (CC0)",
+        "notes": "El OBJ declara CC0 desde septiembre 2020 en su cabecera y en LICENSE.ASSETS.md. El codigo del addon es GPL y no contamina la malla resultante."
+      },
+      "files": {
+        "source": "characters/cc0-mpfb2/source/base.obj",
+        "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+        "bytes": 1749303,
+        "format": "obj"
+      },
+      "technical": {
+        "tris": 26756,
+        "verts": 19158,
+        "materials": 0,
+        "textures": 0,
+        "bones": 0,
+        "shape_keys": 0,
+        "height_m": 1.6659,
+        "rigged": false,
+        "faces": true,
+        "hands": true,
+        "clothing": false,
+        "engine": "malla base + targets de morph"
+      },
+      "previews": "previews/cc0-mpfb2",
+      "use": {
+        "roles": [
+          "anatomia",
+          "hombre",
+          "mujer",
+          "proporciones"
+        ],
+        "campaigns": []
+      },
+      "notes": "El OBJ trae 100+ grupos auxiliares (joints, helper-skirt, helper-hair). Solo se importa 'body'. Sin texturas ni rig: es una base anatomica para esculpir, no un personaje terminado."
+    },
+    {
+      "id": "cc0-quaternius-animated-characters",
+      "name": "Quaternius Animated Characters",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "Quaternius",
+        "url": "https://quaternius.com/packs/animatedcharacters.html",
+        "author": "Quaternius",
+        "project": "Animated Characters",
+        "downloaded_at": "2026-12-04"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "License.txt del ZIP: CC0 1.0 Universal. Uso comercial, modificacion y redistribucion permitidos."
+      },
+      "files": {
+        "source": "quaternius/animated-characters/Blends/Worker_Male.blend",
+        "sha256": "b4b4f7a494d04b2a12a560536619ccb20c66876515fa487e6b95a10dc76d484e",
+        "bytes": 1862096,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 2524,
+        "materials": 6,
+        "textures": 0,
+        "bones": 23,
+        "shape_keys": 0,
+        "rigged": true,
+        "variants": 53,
+        "animations": 17,
+        "engine": "Blender 5.x / glTF"
+      },
+      "previews": "quaternius-animated-characters",
+      "use": {
+        "roles": [
+          "personaje",
+          "multitud",
+          "figurante",
+          "profesiones"
+        ],
+        "campaigns": []
+      },
+      "notes": "53 personajes low-poly con clips de animacion compartidos (Idle, Walk, Run, Interact, Wave...). Es la reserva para figurantes y futuras profesiones (medico, chef, obrero). En el piloto P2 no se usa: el personaje principal sale de Modular Men para poder cambiar ropa."
+    },
+    {
+      "id": "cc0-quaternius-house-interior",
+      "name": "Quaternius House Interior Pack",
+      "kind": "environment",
+      "status": "approved",
+      "source": {
+        "platform": "Quaternius",
+        "url": "https://quaternius.com/packs/houseinterior.html",
+        "author": "Quaternius",
+        "project": "House Interior",
+        "downloaded_at": "2026-12-04"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "License.txt del ZIP: CC0 1.0 Universal. Uso comercial y modificacion permitidos sin atribucion."
+      },
+      "files": {
+        "source": "quaternius/house-interior/Blends/Couch_Large1.blend",
+        "sha256": "8d2001c2acc7d55b871a665344503b24010c542c3e514abcebe032a6be70cd1f",
+        "bytes": 568416,
+        "format": "blend (123 piezas en la carpeta)"
+      },
+      "technical": {
+        "tris": null,
+        "materials": null,
+        "textures": 0,
+        "bones": 0,
+        "shape_keys": 0,
+        "rigged": false,
+        "pieces": 123,
+        "engine": "Blender 5.x / glTF / FBX"
+      },
+      "previews": "quaternius-house-interior",
+      "use": {
+        "roles": [
+          "set",
+          "sala",
+          "muebles",
+          "decoracion",
+          "lampara",
+          "ventana",
+          "planta"
+        ],
+        "campaigns": [
+          "p2-cartoon-electricista"
+        ]
+      },
+      "notes": "Piezas sueltas de interior domestico: sofas, mesas, alfombras, estanterias, camas, cocina, banos, plantas, ventanas, puertas y 20 luminarias. Se importan a escala 0.5 (ESC) y se recolorean materiales para la paleta calida del piloto. Cada pieza es un .blend independiente de ~0.5 MB. La pieza de referencia (Couch_Large1) tiene 1460 triángulos y 2 materiales."
+    },
+    {
+      "id": "cc0-quaternius-modular-men",
+      "name": "Quaternius Modular Men (Worker)",
+      "kind": "character",
+      "status": "approved",
+      "source": {
+        "platform": "Quaternius",
+        "url": "https://quaternius.com/packs/modularmen.html",
+        "author": "Quaternius",
+        "project": "Modular Men",
+        "downloaded_at": "2026-12-04"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "License.txt del ZIP: CC0 1.0 Universal. El pack declara que puede usarse en proyectos comerciales sin atribucion. Se conserva el credito por cortesia."
+      },
+      "files": {
+        "source": "quaternius/modular-men/Individual Characters/Blends/Worker.blend",
+        "sha256": "accf9486379fc00c9159878649221beca20e6eacf2ed0dcc5c248a2bad6fa447",
+        "bytes": 5879404,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 3088,
+        "materials": 11,
+        "textures": 0,
+        "bones": 62,
+        "shape_keys": 0,
+        "height_m": 1.84,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "animations": 24,
+        "engine": "Blender 5.x / glTF / FBX"
+      },
+      "previews": "quaternius-modular-men",
+      "use": {
+        "roles": [
+          "personaje",
+          "electricista",
+          "gasfitero",
+          "tecnico",
+          "obrero"
+        ],
+        "campaigns": [
+          "p2-cartoon-electricista"
+        ]
+      },
+      "notes": "Personaje modular con casco y chaleco naranja. Rig de 62 huesos: piernas IK (LowerLeg.L/R -> Foot.L/R, pole PT.L/R), brazos FK con dedos, cadena Hips/Abdomen/Torso/Chest. Trae 23 clips (Idle, Walk, Interact, Wave...). En el piloto solo se recolorea ropa y se anade destornillador; no se modela anatomia, cara, pelo ni esqueleto."
+    }
+  ]
+}

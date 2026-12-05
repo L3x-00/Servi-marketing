@@ -1,0 +1,126 @@
+tool: Flovia MCP
+provider: MiniMax
+integration: mcp_agent
+transport: https://api.flovia.dev/mcp
+auth: api_key_env
+credential_env_var: FLOVIA_KEY
+credential_storage: prohibited
+api: free_allowance_only
+
+models:
+  image: MiniMax H3 Image
+  video: MiniMax H3
+  speech: MiniMax Speech 2.8
+
+tools:
+  image: flovia_minimax_image
+  video: flovia_minimax_video
+  speech: flovia_minimax_speech
+  text: flovia_minimax
+
+capabilities:
+  image:
+    output: jpeg
+    sizes:
+      - 1024x1024
+      - 1344x768
+      - 768x1344
+      - 2048x2048
+      - 2720x1536
+      - 1536x2720
+      - 4096x4096
+      - 5440x3072
+      - 3072x5440
+    native_9_16: 1536x2720
+    max_prompt_chars: 2000
+    image_input: false
+  video:
+    mode: text_to_video_only
+    seconds: [4, 6, 8]
+    resolution: 768P
+    ratios: ["16:9", "9:16", "1:1", "4:3", "3:4", "21:9"]
+    default_ratio: "16:9"
+    image_input: false
+    audio: false
+    async: true
+    returns: pending_with_lookup_id
+    max_prompt_chars: 2000
+    single_camera_move_per_clip: true
+  speech:
+    output: mp3
+    max_chars: 1000
+    models: [speech-2.8-turbo, speech-2.8-hd]
+    fixed_voices: true
+    languages_available: [en, ja]
+    spanish_voice_available: false
+    download_before_expiry: true
+
+budget:
+  authorized_usd: 0.00
+  paid_generation_authorized: false
+  plan_purchase_allowed: false
+  credit_purchase_allowed: false
+  free_allowance_only: true
+  refusal_without_free_allowance: rejected_before_send
+  refusal_code: free_only_exhausted
+
+quota:
+  source: shared_free_allowance
+  windows: [5h, week, month]
+  metered_services_share_window: true
+  read_after_each_generation: flovia_status
+  estimated_cost_available_before_send: false
+
+limits:
+  max_variants_per_clip_without_new_authorization: 1
+  max_clips_without_new_authorization: 1
+  retry_policy: same_operation_id_only
+  regenerate_unknown_job: prohibited
+  publish_automatically: false
+
+storage:
+  originals_root: storage/generations/flovia/
+  layout: "{campaign_id}/{scene_id}/{filename}"
+  naming: "{tool_short}_{model_slug}_{YYYYMMDD-HHmmss}_{scene}_v{variant}.{ext}"
+  overwrite_originals: false
+
+logging:
+  file: generation-log.csv
+  required_fields:
+    - generation_id
+    - date
+    - campaign
+    - tool
+    - model
+    - provider
+    - type
+    - scene
+    - prompt_version
+    - operation_id
+    - conversation_id
+    - parameters
+    - lookup_id
+    - output_path
+    - original_file
+    - status
+    - free_window_pct_after
+    - bought_usd
+    - approved
+    - notes
+
+authorization:
+  requires_explicit_authorization: true
+  before_each_new_generation: request_new_authorization
+  required_before_generation:
+    - herramienta
+    - modelo
+    - formato
+    - duracion
+    - cantidad_de_variantes
+    - objetivo
+    - costo_o_consumo_estimado
+  shown_source: production-plan-flovia.md
+
+coexistence:
+  higgsfield: se mantiene configurado y bloqueado para esta campaña
+  chatgpt_images: se mantiene como referencia histórica; no se usa en este reel

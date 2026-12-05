@@ -1,0 +1,8 @@
+{
+  // Configuración local de OpenCode para el repositorio de Servi Marketing.
+  // Solo expone las skills oficiales de Remotion, que viven dentro de remotion/.
+  // No define agentes, modelos, permisos ni servidores MCP: eso sigue en la
+  // configuración global del usuario.
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["./remotion/.claude/skills"]
+}

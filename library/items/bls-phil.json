@@ -1,0 +1,49 @@
+{
+  "id": "bls-phil",
+  "name": "Phil",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "Blender Studio",
+    "url": "https://studio.blender.org/characters/phil/v1/",
+    "author": "Blender Foundation / Blender Studio",
+    "project": "Sprite Fright",
+    "downloaded_at": "2026-12-03"
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": true,
+    "share_alike": false,
+    "credit": "Phil (CC-BY) Blender Foundation | studio.blender.org",
+    "notes": "Uso comercial permitido con credito y nota de cambios. No revender el archivo como asset."
+  },
+  "files": {
+    "source": "characters/bls-phil/source/phil.blend",
+    "sha256": "b9671b4add7a7e52000c5dba3ddfa322fb0c0c85abf70ea3ad5fcf6499947e59",
+    "bytes": 15081086,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 69326,
+    "materials": 24,
+    "textures": 8,
+    "bones": 1383,
+    "shape_keys": 24,
+    "height_m": 1.5986,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "engine": "CloudRig + shape keys"
+  },
+  "previews": "previews/bls-phil",
+  "use": {
+    "roles": ["adulto", "referencia de ropa", "referencia de expresiones"],
+    "campaigns": []
+  },
+  "notes": "Adulto de cuerpo entero, riggeado y vestido, con expresiones. La cara es una caricatura britanica muy marcada (nariz y menton exagerados): sirve como referencia de actuacion y de ropa de calle, no como rostro base para un gasfitero. Requiere Blender 3.x o superior; los drivers de CloudRig avisan pero no impiden renderizar."
+}

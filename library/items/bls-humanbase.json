@@ -1,0 +1,72 @@
+{
+  "id": "bls-humanbase",
+  "name": "Human Base Meshes bundle v1.4.1",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "Blender Studio (asset bundle oficial)",
+    "url": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+    "author": "Blender Studio, Julien Kaspar, Dan Ulrich, Paul Kotelevets, Tonatiuh de San Julian",
+    "project": "Human Base Meshes",
+    "downloaded_at": "2026-12-03"
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": false,
+    "share_alike": false,
+    "credit": "Human Base Meshes (CC0) Blender Studio | studio.blender.org",
+    "notes": "La ficha oficial del bundle en blender.org/download/demo-files lo marca CC0. Cada malla esta ademas subida a Wikimedia Commons con la plantilla {{cc-zero}} y autoria nominal por pieza: Julien Kaspar (cuerpos estilizados), Dan Ulrich (cuerpos realistas, cabeza, mano, pie), Paul Kotelevets y Tonatiuh de San Julian (craneo). Sin atribucion obligatoria, se registra igual."
+  },
+  "files": {
+    "source": "characters/bls-humanbase/source/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend",
+    "sha256": "3c121505651140ceb4d69fd1d8923f7788ffadd81672f5be14845a5f2c75c137",
+    "bytes": 49420489,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 28200,
+    "materials": 0,
+    "textures": 0,
+    "bones": 0,
+    "shape_keys": 0,
+    "height_m": 1.798,
+    "rigged": false,
+    "faces": true,
+    "hands": true,
+    "clothing": false,
+    "engine": "mallas base para esculpir (multires / multires + mascaras)",
+    "breakdown": {
+      "body_male_stylized": 28200,
+      "body_female_stylized": 28200,
+      "body_male_realistic": 23336,
+      "body_female_realistic": 23336,
+      "head_stylized": 11432,
+      "head_sculpting_realistic": 10386,
+      "head_animation_realistic": 10386,
+      "hand_stylized": 1738,
+      "hand_realistic": 1658,
+      "foot_stylized": 1568,
+      "foot_realistic": 2990,
+      "eye_stylized": 1600,
+      "eye_realistic": 1888,
+      "jaw_stylized": 12616,
+      "jaw_realistic": 10472
+    }
+  },
+  "previews": "previews/bls-hb-male-stylized",
+  "previews_extra": [
+    "previews/bls-hb-female-stylized",
+    "previews/bls-hb-head-stylized",
+    "previews/bls-hb-hand-stylized",
+    "previews/bls-hb-male-realistic"
+  ],
+  "use": {
+    "roles": ["base anatomica", "hombre", "mujer", "rostro", "manos", "esculpido"],
+    "campaigns": []
+  },
+  "notes": "Topologia de produccion con bucles de parpado, boca, nariz y oreja. Es una BASE para esculpir: sin rig, sin texturas, sin shape keys ni ropa. Trae variante estilizada (silueta redondeada, apta para publicidad) y realista (musculatura marcada). Incluye craneo, mandibula, ojo, mano y pie como piezas independientes. Los cuerpos llevan modificadores MULTIRES y mascaras de brazo/pierna."
+}

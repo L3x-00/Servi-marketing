@@ -1,0 +1,50 @@
+{
+  "id": "cc0-mpfb2-base",
+  "name": "MPFB2 human base mesh (hm08)",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "MakeHuman Community (GitHub)",
+    "url": "https://github.com/makehumancommunity/mpfb2",
+    "author": "MakeHuman Community: Data Collection AB, Joel Palmius, Jonas Hauquier",
+    "project": "MPFB2 / MakeHuman hm08",
+    "downloaded_at": "2026-12-03"
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": false,
+    "share_alike": false,
+    "credit": "MakeHuman Community (CC0)",
+    "notes": "El OBJ declara CC0 desde septiembre 2020 en su cabecera y en LICENSE.ASSETS.md. El codigo del addon es GPL y no contamina la malla resultante."
+  },
+  "files": {
+    "source": "characters/cc0-mpfb2/source/base.obj",
+    "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "bytes": 1749303,
+    "format": "obj"
+  },
+  "technical": {
+    "tris": 26756,
+    "verts": 19158,
+    "materials": 0,
+    "textures": 0,
+    "bones": 0,
+    "shape_keys": 0,
+    "height_m": 1.6659,
+    "rigged": false,
+    "faces": true,
+    "hands": true,
+    "clothing": false,
+    "engine": "malla base + targets de morph"
+  },
+  "previews": "previews/cc0-mpfb2",
+  "use": {
+    "roles": ["anatomia", "hombre", "mujer", "proporciones"],
+    "campaigns": []
+  },
+  "notes": "El OBJ trae 100+ grupos auxiliares (joints, helper-skirt, helper-hair). Solo se importa 'body'. Sin texturas ni rig: es una base anatomica para esculpir, no un personaje terminado."
+}

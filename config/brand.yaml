@@ -1,0 +1,12 @@
+name: Servi
+market: Junín, Perú
+tagline: "Todo lo que necesitas, aquí."
+language: es
+colors:
+  cream: "#FAF7F2"
+  warm_dark: "#0D0B08"
+  orange: official_asset_only
+  amber: official_asset_only
+logo:
+  source: assets/brand/logos
+  rule: Nunca generar, redibujar ni recolorear con IA.

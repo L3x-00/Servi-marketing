@@ -1,0 +1,44 @@
+{
+  "campaign": "2026-07-19_captacion-general-proveedores-junin",
+  "composition": "Servi-P1-D-Talento",
+  "voice": "es_MX-claude-high",
+  "note": "Cada línea usa únicamente frases aprobadas en brand/approved-messages.md y facts.md. El tiempo 'at' es el segundo de entrada; si una línea se solapa con la siguiente, el script avisa.",
+  "lines": [
+    {
+      "id": "gancho",
+      "at": 0.5,
+      "text": "¿Tienes un oficio, una profesión o un negocio?",
+      "intent": "Pregunta directa que segmenta al espectador en el primer segundo."
+    },
+    {
+      "id": "talento",
+      "at": 3.3,
+      "text": "Dale visibilidad a tu talento.",
+      "intent": "Promesa de marca: visibilidad, no clientes ni ingresos."
+    },
+    {
+      "id": "servi",
+      "at": 7.9,
+      "text": "Presenta tus servicios en Servi.",
+      "intent": "Afirmación segura del listado de facts."
+    },
+    {
+      "id": "perfil",
+      "at": 12.9,
+      "text": "Tu perfil también podría aparecer aquí.",
+      "intent": "Hipótesis visual sobre un perfil real ya existente; no promete aparición."
+    },
+    {
+      "id": "panel",
+      "at": 17.7,
+      "text": "Gestiona tus servicios desde tu panel.",
+      "intent": "Describe el panel real del proveedor mostrado en la captura."
+    },
+    {
+      "id": "cierre",
+      "at": 23.2,
+      "text": "Regístrate hoy en Servi. Únete gratis.",
+      "intent": "CTA aprobado. No afirma que todo el producto sea gratuito."
+    }
+  ]
+}

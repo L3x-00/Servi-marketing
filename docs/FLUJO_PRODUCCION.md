@@ -76,14 +76,22 @@ Convención:
 
 ## Etapa 9 — Edición
 
-En Canva:
+Con Remotion (recomendado para video):
+
+- sincronizar los assets oficiales (`npm run video:assets`);
+- cargar textos aprobados y capturas reales en la plantilla `Servi-Reel-9x16`;
+- revisar en Remotion Studio (`npm run video:studio`);
+- renderizar el formato correspondiente (`npm run video:render`).
+
+Con Canva (piezas estáticas o retoques puntuales):
 
 - insertar logo oficial;
 - insertar textos;
 - usar capturas reales;
 - adaptar formato;
-- validar márgenes;
-- exportar.
+- validar márgenes.
+
+En ambos casos: el logo no se redibuja, la interfaz no se inventa y los textos salen de `facts.md`. Ver `docs/produccion/REMOTION.md`.
 
 ## Etapa 10 — Control de calidad
 
@@ -94,6 +102,8 @@ Completar `review.md`.
 Guardar finales en:
 
 `storage/exports/YYYY/MM/campaña/`
+
+El render local con Remotion ya escribe en esa ruta y anota cada exportación en `reports/RENDER_LOG.md` con códec, tamaño, duración y SHA-256. Validar el MP4 con FFprobe antes de enviarlo a revisión.
 
 ## Etapa 12 — Publicación
 

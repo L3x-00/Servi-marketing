@@ -1,0 +1,49 @@
+{
+  "id": "bls-rex",
+  "name": "Rex",
+  "kind": "character",
+  "status": "rejected",
+  "source": {
+    "platform": "Blender Studio",
+    "url": "https://studio.blender.org/characters/rex/v1/",
+    "author": "Blender Foundation / Blender Studio",
+    "project": "Sprite Fright",
+    "downloaded_at": "2026-12-03"
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": true,
+    "share_alike": false,
+    "credit": "Rex (CC-BY) Blender Foundation | studio.blender.org",
+    "notes": "Licencia valida; el descarte es artistico."
+  },
+  "files": {
+    "source": "characters/bls-rex/source/rex.blend",
+    "sha256": "7e0a774da5f309cde4eb9ba313890b554b9fd8d284d2b668a28f72b1380e5335",
+    "bytes": 88742805,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 101396,
+    "materials": 33,
+    "textures": 6,
+    "bones": 1556,
+    "shape_keys": 34,
+    "height_m": 1.7133,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "engine": "CloudRig + shape keys"
+  },
+  "previews": "previews/bls-rex",
+  "use": {
+    "roles": [],
+    "campaigns": []
+  },
+  "notes": "Descartado: caricatura extrema (craneo alargado, menton enorme) sin ninguna lectura de persona comun. Ademas tarda mas en evaluar por el pelo de particulas y los 1 360 drivers. Se conserva la ficha como referencia de vestuario deportivo."
+}

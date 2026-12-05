@@ -1,0 +1,49 @@
+{
+  "id": "bls-einar",
+  "name": "Einar",
+  "kind": "character",
+  "status": "reference",
+  "source": {
+    "platform": "Blender Studio",
+    "url": "https://studio.blender.org/characters/einar/v1/",
+    "author": "Blender Foundation / Blender Studio",
+    "project": "Sprite Fright",
+    "downloaded_at": "2026-12-03"
+  },
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": true,
+    "share_alike": false,
+    "credit": "Einar (CC-BY) Blender Foundation | studio.blender.org",
+    "notes": "Licencia valida; se conserva como fuente de atrezo, no como base de personaje."
+  },
+  "files": {
+    "source": "characters/bls-einar/source/einar_release_v1.blend",
+    "sha256": "1c6663da0a2e9d6822978467c244e9186edc76083bae2414e02f9e695e711f7b",
+    "bytes": 91323760,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 479015,
+    "materials": 95,
+    "textures": 50,
+    "bones": 0,
+    "shape_keys": 0,
+    "height_m": null,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "engine": "CloudRig (addon ausente) + drivers de desplazamiento"
+  },
+  "previews": null,
+  "use": {
+    "roles": ["referencia de atrezo", "brazo mecanico", "llave de tubo"],
+    "campaigns": []
+  },
+  "notes": "NO sirve como base: le falta el brazo izquierdo, sustituido por una protesis robotica de 36 608 tris. Tampoco se pudo previsualizar: al abrir sin CloudRig, los modificadores de desplazamiento facial con 1 500+ drivers se quedan evaluando y consumen 6,5 GB de RAM sin llegar a renderizar. Se conserva por su atrezo (llave, cinturon, botas, motor de hombro) y su set de acciones Face_*. Las texturas son TIF de hasta 70 MB."
+}

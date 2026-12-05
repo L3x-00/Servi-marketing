@@ -1,0 +1,17 @@
+claims:
+  allowed:
+    - Crea tu perfil
+    - Muestra tus servicios
+    - Únete gratis
+    - Conecta con personas que buscan servicios en Junín
+  prohibited:
+    - App Store
+    - cobertura nacional
+    - resultados garantizados
+    - testimonios sintéticos
+    - métricas no verificadas
+assets:
+  classifications: [REAL, SINTETICO, MIXTO, STOCK]
+  synthetic_people: solo_escenas_narrativas
+  app_interface: solo_capturas_reales
+logo: agregar_solo_en_edicion_final

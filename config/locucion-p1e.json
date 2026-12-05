@@ -1,0 +1,64 @@
+{
+  "campaign": "2026-07-19_captacion-general-proveedores-junin",
+  "composition": "Servi-P1-E-Talento-Pro",
+  "voice": "es_MX-claude-high",
+  "lexicon": "config/locucion-lexicon.json",
+  "prefix": "p1e",
+  "outputDir": "remotion/public/audio/voice",
+  "timelineFile": "timeline-p1e.json",
+  "timelineTs": "remotion/src/p1e/voiceTimeline.ts",
+  "music": "remotion/public/audio/music/p1e-bed.wav",
+  "mixSeconds": 26,
+  "workDir": "storage/assets/audio/vo/p1e",
+  "note": "Quinto prototipo. Mismas frases aprobadas que P1-D; cambia la puesta en escena y la síntesis (lexicón de pronunciación). El texto visible no se modifica: solo se normaliza la entrada al motor.",
+  "lines": [
+    {
+      "id": "gancho",
+      "at": 0.35,
+      "text": "¿Tienes un oficio, una profesión o un negocio?",
+      "intent": "Pregunta directa que segmenta al espectador en el primer segundo.",
+      "lengthScale": 0.93,
+      "sentenceSilence": 0.08
+    },
+    {
+      "id": "talento",
+      "at": 4.0,
+      "text": "Dale visibilidad a tu talento.",
+      "intent": "Promesa de marca: visibilidad, no clientes ni ingresos.",
+      "lengthScale": 0.94,
+      "sentenceSilence": 0.08
+    },
+    {
+      "id": "servi",
+      "at": 8.55,
+      "text": "Presenta tus servicios en Servi.",
+      "intent": "Afirmación segura del listado de facts.",
+      "lengthScale": 0.94,
+      "sentenceSilence": 0.08
+    },
+    {
+      "id": "perfil",
+      "at": 13.15,
+      "text": "Tu perfil también podría aparecer aquí.",
+      "intent": "Hipótesis visual sobre un perfil real ya existente; no promete aparición.",
+      "lengthScale": 0.94,
+      "sentenceSilence": 0.08
+    },
+    {
+      "id": "panel",
+      "at": 17.55,
+      "text": "Gestiona tus servicios desde tu panel.",
+      "intent": "Describe el panel real del proveedor mostrado en la captura.",
+      "lengthScale": 0.94,
+      "sentenceSilence": 0.08
+    },
+    {
+      "id": "cierre",
+      "at": 21.85,
+      "text": "Regístrate hoy en Servi. Únete gratis.",
+      "intent": "CTA aprobado. No afirma que todo el producto sea gratuito.",
+      "lengthScale": 0.92,
+      "sentenceSilence": 0.16
+    }
+  ]
+}

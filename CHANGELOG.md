@@ -1,0 +1,63 @@
+# Changelog
+
+## 2026-12-03
+
+- Se instalaron `three@0.187.0`, `@react-three/fiber@9.8.2`, `@remotion/three@4.0.548` y `@types/three@0.187.0` (versiones exactas, 0 vulnerabilidades); Remotion sigue en 4.0.548.
+- Se construyó el piloto 3D `Servi-P1F-Piloto-3D`: gasfitero estilizado de geometría procedural, articulado por grupos (hombro, codo, muñeca, cadera, rodilla, tobillo), con vocabulario de poses, parpadeo, respiración y saludo.
+- Se construyó el set procedural: ciclorama, piso, banco de trabajo, balón de gas, caja de herramientas, luces con sombra y cámara con desplazamiento lento.
+- Se midió el rendimiento real: 150 frames a 1080 × 1920 en 101,3 s con `--gl=angle`; el render por software (`--gl=swangle`) es 4–5 veces más lento por frame. Aceleración gráfica confirmada.
+- Se documentó el piloto en `docs/produccion/PILOTO_3D.md` y se actualizó `docs/produccion/ANIMACION_3D.md` con el estado implementado.
+- Se catalogaron las tres fotos de Huancayo con SHA-256, riesgos y estado de autorización en `docs/produccion/FOTOS_HUANCAYO.md`. Ninguna es publicable todavía.
+- Se creó `config/locucion-p1f.json` con las nueve líneas de la narrativa local y se sintetizaron las locuciones con Piper (`es_MX-claude-high`); la línea del perfil usa «puede» para corregir la pronunciación de «podría».
+- Se definió `remotion/src/p1f/timeline.ts` como fuente única de duraciones, cortes, cámaras, locuciones y marcadores (1065 frames, 35,5 s).
+- Se construyeron las seis escenas (`Scene01-Huancayo` … `Scene06-Cierre`) y la maestra `Servi-P1-F-Huancayo-3D`; cada escena se registra también como composición independiente y comparte el barrido de banda de P1-E.
+- Se integró `constitucion.jpg` como postal completa en la apertura, con rótulo de uso interno; `calle.jpg` y `chilca.jpg` quedan fuera por riesgo y encuadre. Las copias de previsualización en `remotion/public/huancayo/` están excluidas de Git.
+- Se midió la maestra: 30 frames de 3D ≈ 1,0 s/frame y 30 frames de 2D ≈ 0,16 s/frame, tras descontar el bundling. La pieza completa se estima en ~5 minutos en el equipo del proyecto.
+- Se documentó la maestra en `docs/produccion/P1F_HUANCAYO.md` y se actualizó el mapa de escenas de `docs/produccion/PILOTO_3D.md`.
+- No se instaló Blender, no se descargaron modelos, no se consumieron créditos de Flovia ni MiniMax y no se publicó nada.
+- Se descartó el cuerpo procedural como base artística y se abrió la búsqueda de una base profesional gratuita; el personaje `v22` se conserva como referencia técnica.
+- Se investigaron once plataformas y se verificó la licencia en la fuente de cada una en `docs/produccion/PLATAFORMAS_3D.md`. Sketchfab y CGTrader quedan descartadas; Mixamo sin verificar.
+- Se descargaron y previsualizaron ocho recursos con el mismo estudio: Einar, Rex, Phil, Jay, Ellie, Victoria (Blender Studio, CC-BY 4.0) y MPFB2 (CC0).
+- Se localizó el bundle oficial **Human Base Meshes v1.4.1** de Blender Studio (48,3 MB, CC0), con cuerpo hombre/mujer estilizado y realista, cabeza, mandíbula, ojo, mano y pie con topología de producción. Licencia CC0 comprobada por pieza en Wikimedia Commons.
+- Se creó `blender/scripts/preview_asset.py` (comparador de assets con estudio idéntico) y `blender/scripts/library_index.py` (validador de manifiestos, tamaños y SHA-256).
+- Se creó la biblioteca con ocho fichas en `library/items/`, `library/catalog.json` y la guía `docs/produccion/BIBLIOTECA_3D.md`; los binarios quedan en `storage/library/`, fuera de Git.
+- Se midió la base recomendada: 28 200 tris, cinco vistas comparables en 18,5 s de proceso completo.
+- Se escribió el informe comparativo `docs/produccion/CANDIDATOS_BASE_3D.md` con recomendación (Human Base Meshes CC0) y se detuvo la adaptación del gasfitero a la espera de aprobación.
+- El piloto y la maestra quedan a la espera de aprobación visual: no se construye la biblioteca de oficios 3D ni se pule la versión final hasta entonces.
+
+## 2026-12-02
+
+- Se integró Remotion como motor local de edición y renderizado en `remotion/`.
+- Se creó el sistema de componentes de marca (escenario, logo oficial, texto animado, capturas reales, CTA, transiciones).
+- Se registraron composiciones en tres formatos (vertical 9:16, cuadrado 1:1, horizontal 16:9) y una plantilla de campaña `Servi-Reel-9x16`.
+- Se agregó sincronización de assets oficiales con verificación SHA-256 (`scripts/sync-remotion-assets.mjs`).
+- Se agregó renderizado con validación FFprobe y registro en `reports/RENDER_LOG.md` (`scripts/render-video.mjs`).
+- Se agregó auditoría del entorno audiovisual (`scripts/video-readiness.mjs`).
+- Se corrigieron 6 vulnerabilidades altas de `ws` mediante `overrides` a `8.23.1`, sin `npm audit fix --force`.
+- Se construyeron tres conceptos audiovisuales para P1 (proveedores, Junín): `Servi-P1-A-Indice`, `Servi-P1-B-Ruta` y `Servi-P1-C-Vitrina`, documentados en `campaigns/2026-07-19_captacion-general-proveedores-junin/conceptos-remotion.md`.
+- Se construyó el cuarto concepto `Servi-P1-D-Talento` (“Tu talento merece ser visto”): 840 frames, 28,10 s, con música, locución y efectos, a partir de las once capturas de la app.
+- Se agregó el catálogo y saneamiento de capturas (`scripts/sanitize-capturas.mjs`, `docs/produccion/CAPTURAS_APP_CATALOGO.md`); los originales no se modifican.
+- Se agregó la biblioteca de seis personajes SVG por capas (`remotion/src/p1/Character.tsx`, `docs/produccion/PERSONAJES.md`), sin nombres ni negocios en pantalla.
+- Se agregó música y efectos originales por síntesis (`scripts/build-audio.mjs`) y locución local con Piper (`scripts/build-voice.mjs`), documentados en `docs/produccion/AUDIO.md`.
+- Se agregó `--normalize` a `scripts/render-video.mjs`: loudnorm de dos pasadas a −14 LUFS sin recomprimir el video.
+- Se documentaron el guion y el storyboard de P1-D y el plan de generación (`docs/produccion/PLAN_GENERACION.md`).
+- Se exportó y normalizó el MP4 de P1-D a −14,1 LUFS; los tres prototipos anteriores quedan intactos.
+- Se investigó la evolución del sistema audiovisual (fase 4.1): hardware, skills, 3D en Remotion, música y voces, en `reports/2026-12-02_fase-4-1-investigacion-av.md`.
+- Se documentaron `docs/produccion/HARDWARE.md`, `SKILLS.md`, `ANIMACION_3D.md` y `AUDIO_EVOLUCION.md`.
+- Se verificaron licencias de Remotion, Three.js, Blender, Piper, Kokoro, Chatterbox, Qwen3-TTS, VoxCPM2 y ACE-Step; se descartaron MusicGen (pesos CC-BY-NC) y Stable Audio Open por licencia, y toda la IA generativa local por VRAM.
+- No se instalaron paquetes ni skills, no se descargaron modelos y no se generó material nuevo en esta fase.
+- Se instalaron 8 skills de método en `remotion/.claude/skills` (auditadas, sin ejecutar scripts de terceros), junto a las 14 oficiales de Remotion; documentadas en `docs/produccion/SKILLS.md`.
+- Se construyó el rig 2D articulado del sistema P1-E (`remotion/src/p1e/rig.tsx`): pivotes independientes de cabeza, brazos, antebrazos, manos, torso y piernas, vocabulario de 10 poses, `poseTrack`, respiración, parpadeo y balanceo desfasado por personaje.
+- Se añadió cámara virtual con foco, rotación y paralaje por capas (`remotion/src/p1e/camera.tsx`).
+- Se reescribió `scripts/build-audio.mjs` como motor musical de 12 compases a 110 BPM con motivo, desarrollo, clímax y resolución; tres propuestas (A pulso comercial, B electro cálido, C orgánica) más comparativa, y diez efectos con intención.
+- Se agregó el lexicón de pronunciación (`config/locucion-lexicon.json`), aplicado solo a la entrada de Piper; los textos visibles conservan su ortografía (`scripts/pronunciation-audit.mjs`).
+- Se construyó y exportó el quinto prototipo `Servi-P1-E-Talento-Pro`: 810 frames, 27,10 s, 1080×1920, maestro a −14 LUFS.
+- Se documentaron `docs/produccion/RIG_2D.md`, `guion-p1e-talento-pro.md`, `storyboard-p1e-talento-pro.md`, la comparativa P1-E/P1-D y el reporte de pruebas.
+- Los prototipos A–D y sus recursos (`p1-*.wav`, `Character.tsx`, `ConceptoTalento.tsx`) quedaron intactos; todo lo nuevo usa prefijo `p1e-`.
+- No se generó material con IA, no se consumieron créditos y no se publicó contenido.
+
+## 2026-07-29
+
+- Se añadió la capa documental y de scripts Node.js del sistema audiovisual.
+- Se preservaron las campañas históricas y los cambios locales existentes.
+- No se generaron assets, no se consumieron créditos y no se publicó contenido.

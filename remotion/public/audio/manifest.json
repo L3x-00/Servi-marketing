@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-02T06:47:32.012Z",
+  "origin": "Síntesis original escrita en scripts/build-audio.mjs. No usa samples, música ni efectos de terceros.",
+  "license": "Obra del proyecto. Uso comercial propio sin regalías ni atribución externa.",
+  "sampleRate": 48000,
+  "channels": 2,
+  "items": [
+    {
+      "name": "music/p1-bed.wav",
+      "seconds": 32.5,
+      "kb": 6095
+    },
+    {
+      "name": "sfx/whoosh.wav",
+      "seconds": 0.55,
+      "kb": 103
+    },
+    {
+      "name": "sfx/ui-tap.wav",
+      "seconds": 0.16,
+      "kb": 30
+    },
+    {
+      "name": "sfx/pop.wav",
+      "seconds": 0.28,
+      "kb": 53
+    },
+    {
+      "name": "sfx/swipe.wav",
+      "seconds": 0.34,
+      "kb": 64
+    },
+    {
+      "name": "sfx/impact.wav",
+      "seconds": 0.7,
+      "kb": 131
+    },
+    {
+      "name": "sfx/chime.wav",
+      "seconds": 1.9,
+      "kb": 356
+    },
+    {
+      "name": "music/p1e-bed-a.wav",
+      "seconds": 26.18,
+      "kb": 4909
+    },
+    {
+      "name": "music/p1e-bed-b.wav",
+      "seconds": 26.18,
+      "kb": 4909
+    },
+    {
+      "name": "music/p1e-bed-c.wav",
+      "seconds": 26.18,
+      "kb": 4909
+    },
+    {
+      "name": "music/p1e-bed.wav",
+      "seconds": 26.18,
+      "kb": 4909
+    },
+    {
+      "name": "music/p1e-comparison.wav",
+      "seconds": 23.3,
+      "kb": 4369
+    },
+    {
+      "name": "sfx/p1e-riser.wav",
+      "seconds": 1.5,
+      "kb": 281
+    },
+    {
+      "name": "sfx/p1e-impact.wav",
+      "seconds": 0.9,
+      "kb": 169
+    },
+    {
+      "name": "sfx/p1e-whoosh.wav",
+      "seconds": 0.6,
+      "kb": 113
+    },
+    {
+      "name": "sfx/p1e-click.wav",
+      "seconds": 0.14,
+      "kb": 26
+    },
+    {
+      "name": "sfx/p1e-pop.wav",
+      "seconds": 0.22,
+      "kb": 41
+    },
+    {
+      "name": "sfx/p1e-swipe.wav",
+      "seconds": 0.32,
+      "kb": 60
+    },
+    {
+      "name": "sfx/p1e-shimmer.wav",
+      "seconds": 1.2,
+      "kb": 225
+    },
+    {
+      "name": "sfx/p1e-sting.wav",
+      "seconds": 2.1,
+      "kb": 394
+    },
+    {
+      "name": "sfx/p1e-foley-cloth.wav",
+      "seconds": 0.55,
+      "kb": 103
+    },
+    {
+      "name": "sfx/p1e-tap-glass.wav",
+      "seconds": 0.22,
+      "kb": 41
+    }
+  ]
+}

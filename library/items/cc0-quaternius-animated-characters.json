@@ -1,0 +1,52 @@
+{
+  "id": "cc0-quaternius-animated-characters",
+  "name": "Quaternius Animated Characters",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "Quaternius",
+    "url": "https://quaternius.com/packs/animatedcharacters.html",
+    "author": "Quaternius",
+    "project": "Animated Characters",
+    "downloaded_at": "2026-12-04"
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": false,
+    "share_alike": false,
+    "credit": "Quaternius (CC0)",
+    "notes": "License.txt del ZIP: CC0 1.0 Universal. Uso comercial, modificacion y redistribucion permitidos."
+  },
+  "files": {
+    "source": "quaternius/animated-characters/Blends/Worker_Male.blend",
+    "sha256": "b4b4f7a494d04b2a12a560536619ccb20c66876515fa487e6b95a10dc76d484e",
+    "bytes": 1862096,
+    "format": "blend"
+  },
+  "technical": {
+    "tris": 2524,
+    "materials": 6,
+    "textures": 0,
+    "bones": 23,
+    "shape_keys": 0,
+    "rigged": true,
+    "variants": 53,
+    "animations": 17,
+    "engine": "Blender 5.x / glTF"
+  },
+  "previews": "quaternius-animated-characters",
+  "use": {
+    "roles": [
+      "personaje",
+      "multitud",
+      "figurante",
+      "profesiones"
+    ],
+    "campaigns": []
+  },
+  "notes": "53 personajes low-poly con clips de animacion compartidos (Idle, Walk, Run, Interact, Wave...). Es la reserva para figurantes y futuras profesiones (medico, chef, obrero). En el piloto P2 no se usa: el personaje principal sale de Modular Men para poder cambiar ropa."
+}

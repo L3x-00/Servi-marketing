@@ -24,4 +24,4 @@ $campaignFile = Join-Path $target "campaign.yaml"
     Replace("updated_at:", "updated_at: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ss')") |
     Set-Content $campaignFile -Encoding UTF8
 
-Write-Host "Campaña creada: $target" -ForegroundColor Green
+Write-Host "Campania creada: $target" -ForegroundColor Green

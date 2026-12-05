@@ -1,0 +1,56 @@
+id: 2026-07-19_reel_captacion-gasfiteros
+name: Reel captación de gasfiteros en Junín
+status: ARCHIVED
+objective: captar proveedores
+priority: P1
+market: Junín, Perú
+language: es
+family: captación de proveedores
+campaign_pattern: Tu trabajo merece visibilidad
+funnel_stage:
+  - descubrimiento
+  - acción
+narrative_structure: deseo -> oportunidad -> CTA
+main_message: Crea tu perfil profesional en Servi y muestra tus servicios dentro de una plataforma local.
+platforms:
+  - Facebook Reels
+  - TikTok
+  - Instagram Reels
+  - WhatsApp Estados
+formats:
+  - video_vertical_9_16
+output_format:
+  aspect_ratio: "9:16"
+  resolution: "1080x1920"
+  duration_seconds: 15
+planned_output_classification: EDITED_REAL
+audience: Gasfiteros, electricistas y técnicos de mantenimiento de agua ubicados en Junín.
+primary_cta: Crea tu perfil en Servi
+download_channel_allowed:
+  - Google Play
+download_channel_blocked:
+  - App Store
+owner: Alex
+publication: manual
+generation_tool_proposed: ChatGPT Images
+generation_tool_blocked:
+  - Higgsfield
+generation_type: primera imagen de campaña basada en foto real autorizada
+generation_variants_planned: 1
+paid_generation_authorized: false
+authorization_status: AWAITING_ALEX_AUTHORIZATION
+generation_execution: prohibited_until_explicit_authorization
+budget_limit_usd: 0
+campaign_folder: campaigns/2026-07-19_reel_captacion-gasfiteros
+generation_output_folder: storage/generations/2026/07/2026-07-19_reel_captacion-gasfiteros
+final_export_folder: storage/exports/2026/07/2026-07-19_reel_captacion-gasfiteros
+archived_at: 2026-07-19
+archive_reason: Campaña segmentada correctamente documentada, pero no corresponde al objetivo prioritario actual de captación general de proveedores en Junín.
+created_at: 2026-07-19T00:06:58
+updated_at: 2026-07-19
+notes:
+  - Campaña conservada para futura captación segmentada de gasfiteros y técnicos de mantenimiento.
+  - Campaña lista documentalmente para solicitar autorización de primera generación de imagen.
+  - No se ejecuta generación sin autorización expresa de Alex.
+  - El logo oficial se agregará solo en edición posterior.
+  - No usar capturas con teléfonos, DNI u otros datos sensibles visibles.

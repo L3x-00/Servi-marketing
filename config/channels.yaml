@@ -1,0 +1,8 @@
+channels:
+  - Facebook Reels
+  - Instagram Reels
+  - TikTok
+  - WhatsApp Estados
+default_format: "9:16"
+default_resolution: "1080x1920"
+publication: manual_by_alex

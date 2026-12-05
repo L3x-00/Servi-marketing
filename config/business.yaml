@@ -1,0 +1,18 @@
+website: https://oficioapp.org.pe
+google_play: https://play.google.com/store/apps/details?id=com.oficioapp.mobile&pcampaignid=web_share
+whatsapp: https://wa.me/51930759515
+support_phone: "930 759 515"
+market: Junín, Perú
+available:
+  - web pública
+  - Google Play
+  - registro de proveedores
+  - perfiles profesionales
+  - búsqueda de proveedores
+  - contacto directo cuando el proveedor lo habilita
+not_available_for_advertising:
+  - App Store
+  - referidos
+  - agenda
+  - cotizaciones
+  - cobertura nacional
