@@ -33,3 +33,31 @@ desktop.ini
 # Node
 node_modules/
 npm-debug.log*
+
+# Fotos locales de Huancayo: originales en storage/ (fuera de Git). La copia de
+# previsualización tampoco se versiona mientras no haya autorización de publicación.
+remotion/public/huancayo/
+
+# Secuencia PNG del piloto P1-G: se regenera desde Blender, no se versiona
+# (270 fotogramas de 1080 x 1920). Instrucciones en docs/produccion/P1G_MATEO_PILOTO.md.
+remotion/public/p1g/frames/
+
+# Secuencia PNG del piloto P2 (cartoon): se regenera desde Blender, no se
+# versiona (360 fotogramas de 1080 x 1920). Ver docs/produccion/P2_CARTOON_PILOTO.md.
+remotion/public/p2/frames/
+
+# Capturas reales de la app: copias saneadas de trabajo, no se versionan
+# (ver docs/produccion/REMOTION.md). Se regeneran con sanitize-capturas.mjs.
+remotion/public/capturas/
+
+# Instalaciones locales de skills dentro de remotion/ (scaffolding de agentes)
+remotion/.claude/
+remotion/.agents/
+
+# Salidas audiovisuales del sistema documental
+output/higgsfield-clips/
+output/edited-videos/
+output/voiceovers/
+output/image-references/
+output/thumbnails/
+output/publication-packages/
