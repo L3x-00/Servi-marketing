@@ -70,8 +70,8 @@
 - No se instalaron paquetes ni skills, no se descargaron modelos y no se generó material nuevo en esta fase.
 - Se instalaron 8 skills de método en `remotion/.claude/skills` (auditadas, sin ejecutar scripts de terceros), junto a las 14 oficiales de Remotion; documentadas en `docs/produccion/SKILLS.md`.
 - Se construyó el rig 2D articulado del sistema P1-E (`remotion/src/p1e/rig.tsx`): pivotes independientes de cabeza, brazos, antebrazos, manos, torso y piernas, vocabulario de 10 poses, `poseTrack`, respiración, parpadeo y balanceo desfasado por personaje.
-- Se añadió cámara virtual con foco, rotación y paralaje por capas (`remotion/src/p1e/camera.tsx`).
-- Se reescribió `scripts/build-audio.mjs` como motor musical de 12 compases a 110 BPM con motivo, desarrollo, clímax y resolución; tres propuestas (A pulso comercial, B electro cálido, C orgánico) más comparativa, y diez efectos con intención.
+- Se añadió cámara virtual con foco, rotación y paralaje por caplas (`remotion/src/p1e/camera.tsx`).
+- Se reescribió `scripts/build-audio.mjs` como motor musical de 12 compases a 110 BPM con motivo, desarrollo, clímax y resolución; tres propuestas (A pulso comercial, B electro cálido, C orgánica) más comparativa, y diez efectos con intención.
 - Se agregó el lexicón de pronunciación (`config/locucion-lexicon.json`), aplicado solo a la entrada de Piper; los textos visibles conservan su ortografía (`scripts/pronunciation-audit.mjs`).
 - Se construyó y exportó el quinto prototipo `Servi-P1-E-Talento-Pro`: 810 frames, 27,10 s, 1080×1920, maestro a −14 LUFS.
 - Se documentaron `docs/produccion/RIG_2D.md`, `guion-p1e-talento-pro.md`, `storyboard-p1e-talento-pro.md`, la comparativa P1-E/P1-D y el reporte de pruebas.
