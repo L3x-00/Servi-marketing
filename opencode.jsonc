@@ -1,8 +1,10 @@
 {
   // Configuración local de OpenCode para el repositorio de Servi Marketing.
-  // Solo expone las skills oficiales de Remotion, que viven dentro de remotion/.
-  // No define agentes, modelos, permisos ni servidores MCP: eso sigue en la
-  // configuración global del usuario.
+  // Las instrucciones permanentes viven en AGENTS.md; este archivo las registra
+  // y expone las skills oficiales de Remotion (remotion/). No define agentes,
+  // modelos, permisos ni servidores MCP: eso sigue en la configuración global
+  // del usuario.
   "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md", "docs/produccion/IA_LOCAL_INTEGRACION.md"],
   "skills": ["./remotion/.claude/skills"]
 }

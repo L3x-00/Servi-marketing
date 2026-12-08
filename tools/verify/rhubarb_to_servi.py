@@ -10,9 +10,10 @@ Cadena de integracion local (docs/produccion/IA_LOCAL_INTEGRACION.md):
 Mapeo Preston Blair -> sistema de expresiones de la FASE 4.7
 (docs/produccion/ANIMACION_COMEDIA.md, seccion "Limites conocidos"): la boca
 abierta (SRVE_MouthOpen) escala con la apertura del visema; los cierres (A)
-ocultan la sonrisa; X (silencio) vuelve al reposo. Es una aproximacion
+mantienen la boca en reposo y X (silencio) tambien. Es una aproximacion
 DELIBERADA para verificar la cadena de extremo a extremo; la fase de voces
-afinara el mapeo por fonema del espanol (la fonetica de Rhubarb es inglesa).
+afinara el mapeo por fonema del espanol (la fonetica de Rhubarb es inglesa,
+por eso el analisis se pide con -r phonetic).
 
 Uso:
     python tools/verify/rhubarb_to_servi.py --in labios.json --out visemes_servi.json [--fps 30]
@@ -23,10 +24,10 @@ import json
 import os
 import sys
 
-# visema -> estado del rostro; "mouth": None + hide_smile = labios cerrados
+# visema -> estado del rostro; "mouth": None = boca cerrada (linea de reposo)
 MAPA = {
-    "A": {"mouth": None, "mouth_scale": 1.0, "hide_smile": True,
-          "nota": "labios cerrados (p, b, m)"},
+    "A": {"mouth": None, "mouth_scale": 1.0, "hide_smile": False,
+          "nota": "labios cerrados (p, b, m): se conserva la boca en reposo"},
     "B": {"mouth": "open", "mouth_scale": 0.40, "hide_smile": False,
           "nota": "dientes apretados (consonantes)"},
     "C": {"mouth": "open", "mouth_scale": 0.60, "hide_smile": False,

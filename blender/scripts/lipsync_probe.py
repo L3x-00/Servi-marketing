@@ -192,14 +192,21 @@ def main():
         print("@@ERROR@@", "sin hueso Head en el rig del AnimKit")
         return
     head = (arm.matrix_world @ head_pb.head).copy()
+    # foco real del rostro: la boca extraida del pack (SRVC_Smile) + 0.055 m
+    mouth_ob = bpy.data.objects.get("SRVC_Smile")
+    if mouth_ob is not None:
+        focus = (mouth_ob.matrix_world.translation + Vector((0.0, 0.0, 0.055))).copy()
+    else:
+        focus = head + Vector((0.0, 0.0, 0.22))
 
     cam = AK.make_cam("LipSync-cam", 40)
-    AK.cam_move(cam, 1, head + Vector((0.30, -1.55, 0.10)), head,
-                total, head + Vector((0.18, -1.45, 0.14)), head)
+    # plano cercano de rostro (~0.4 m de alto): los visemas tienen que leerse
+    AK.cam_move(cam, 1, focus + Vector((0.15, -0.42, 0.04)), focus,
+                total, focus + Vector((0.09, -0.38, 0.05)), focus)
     sc.camera = cam
 
-    add_light("LipSync-key", head + Vector((1.50, -1.30, 1.20)), 90, 2.5, head)
-    add_light("LipSync-fill", head + Vector((-1.80, -1.00, 0.40)), 25, 3.5, head)
+    add_light("LipSync-key", focus + Vector((1.50, -1.30, 1.20)), 90, 2.5, focus)
+    add_light("LipSync-fill", focus + Vector((-1.80, -1.00, 0.40)), 25, 3.5, focus)
 
     # 3. render igual que los stills de P3: 540x960, EEVEE, AgX, PNG
     sc.render.engine = "BLENDER_EEVEE"

@@ -19,22 +19,22 @@
     "attribution_required": false,
     "share_alike": false,
     "credit": "Quaternius (CC0)",
-    "notes": "Derivado de servi-cartoon-electricista (Worker de Modular Men, CC0). Ni el original de Quaternius ni la variante cartoon de la FASE 4.6.4 se modifican."
+    "notes": "Derivado de servi-cartoon-electricista (Worker de Modular Men, CC0). Ni el original ni la variante cartoon se modifican."
   },
   "derived_from": "servi-cartoon-electricista",
   "files": {
-    "source_pending": "quaternius/modular-men/variants/Servi-Electricista-AnimKit.blend",
+    "source": "quaternius/modular-men/variants/Servi-Electricista-AnimKit.blend",
+    "sha256": "75d19d5fde10321670791e256e6709ac7bc7ac36ee5c177e2310bddd6a95a04e",
+    "bytes": 10627327,
     "format": "blend",
     "generated_by": "blender/scripts/build_animation_kit.py --character electricista"
   },
   "technical": {
-    "tris": null,
-    "base_tris": null,
+    "tris": 84976,
+    "base_tris": 3728,
     "materials": 13,
-    "textures": 0,
     "bones": 62,
-    "shape_keys": 0,
-    "height_m": 1.84,
+    "height_m": 1.861,
     "rigged": true,
     "faces": true,
     "hands": true,
@@ -45,30 +45,110 @@
     "engine": "Blender 5.x / EEVEE"
   },
   "clips": [
-    {"name": "SRV_idle_breathe", "frames": 96, "peak": 22, "label": "Idle con respiración", "use": "esperas, fondos, loops de espera"},
-    {"name": "SRV_wave_welcome", "frames": 66, "peak": 18, "label": "Saludo de bienvenida", "use": "apertura, presentar al técnico"},
-    {"name": "SRV_thumbs_up", "frames": 42, "peak": 14, "label": "Pulgar arriba", "use": "cierre de trabajo bien hecho"},
-    {"name": "SRV_inspect_tool", "frames": 96, "peak": 28, "label": "Inspección de herramienta", "use": "beat de trabajo, pausa activa"},
-    {"name": "SRV_tap_fix", "frames": 36, "peak": 12, "label": "Golpecito técnico", "use": "gag: mantenimiento percusivo"},
-    {"name": "SRV_react_surprise", "frames": 30, "peak": 6, "label": "Reacción de sorpresa", "use": "respuesta a gag o encendido"},
-    {"name": "SRV_react_shrug", "frames": 54, "peak": 20, "label": "Encogido cómico", "use": "«no funcionó», pausa de risa"},
-    {"name": "SRV_celebrate_win", "frames": 54, "peak": 16, "label": "Celebración con salto", "use": "payoff del problema resuelto"},
-    {"name": "SRV_present_open", "frames": 48, "peak": 24, "label": "Presentar el resultado", "use": "mostrar el antes/después"},
-    {"name": "SRV_bow_thanks", "frames": 48, "peak": 22, "label": "Venia de gracias", "use": "cierre amable, agradecimiento"},
-    {"name": "SRV_look_around", "frames": 66, "peak": 24, "label": "Mirar alrededor", "use": "búsqueda, comedia de espera"},
-    {"name": "SRV_dust_hands", "frames": 42, "peak": 18, "label": "Limpiarse las manos", "use": "«listo para lo siguiente»"}
+    {
+      "name": "SRV_idle_breathe",
+      "frames": 96,
+      "peak": 22,
+      "label": "Idle con respiración",
+      "use": "esperas, fondos, loops de espera"
+    },
+    {
+      "name": "SRV_wave_welcome",
+      "frames": 66,
+      "peak": 18,
+      "label": "Saludo de bienvenida",
+      "use": "apertura, presentar al técnico"
+    },
+    {
+      "name": "SRV_thumbs_up",
+      "frames": 42,
+      "peak": 14,
+      "label": "Pulgar arriba",
+      "use": "cierre de trabajo bien hecho"
+    },
+    {
+      "name": "SRV_inspect_tool",
+      "frames": 96,
+      "peak": 28,
+      "label": "Inspección de herramienta",
+      "use": "beat de trabajo, pausa activa"
+    },
+    {
+      "name": "SRV_tap_fix",
+      "frames": 36,
+      "peak": 12,
+      "label": "Golpecito técnico",
+      "use": "gag: mantenimiento percusivo"
+    },
+    {
+      "name": "SRV_react_surprise",
+      "frames": 30,
+      "peak": 6,
+      "label": "Reacción de sorpresa",
+      "use": "respuesta a gag o encendido"
+    },
+    {
+      "name": "SRV_react_shrug",
+      "frames": 54,
+      "peak": 20,
+      "label": "Encogido cómico",
+      "use": "«no funcionó», pausa de risa"
+    },
+    {
+      "name": "SRV_celebrate_win",
+      "frames": 54,
+      "peak": 16,
+      "label": "Celebración con salto",
+      "use": "payoff del problema resuelto"
+    },
+    {
+      "name": "SRV_present_open",
+      "frames": 48,
+      "peak": 24,
+      "label": "Presentar el resultado",
+      "use": "mostrar el antes/después"
+    },
+    {
+      "name": "SRV_bow_thanks",
+      "frames": 48,
+      "peak": 22,
+      "label": "Venia de gracias",
+      "use": "cierre amable, agradecimiento"
+    },
+    {
+      "name": "SRV_look_around",
+      "frames": 66,
+      "peak": 24,
+      "label": "Mirar alrededor",
+      "use": "búsqueda, comedia de espera"
+    },
+    {
+      "name": "SRV_dust_hands",
+      "frames": 42,
+      "peak": 18,
+      "label": "Limpiarse las manos",
+      "use": "«listo para lo siguiente»"
+    }
   ],
-  "expressions": ["rest", "happy", "proud", "surprise", "focus", "oops", "blink"],
+  "expressions": [
+    "blink",
+    "focus",
+    "happy",
+    "oops",
+    "proud",
+    "rest",
+    "surprise"
+  ],
   "previews": "characters/electricista/animkit",
   "use": {
     "roles": [
-      "personaje",
+      "animacion",
       "electricista",
-      "animacion"
+      "personaje"
     ],
     "campaigns": [
       "p3-gag-pilotos"
     ]
   },
-  "notes": "Variante AnimKit del electricista cartoon (FASE 4.7): expresiones faciales keyframables (7 presets: rest, happy, proud, surprise, focus, oops, blink) con parpadeo por intercambio de párpado y boca abierta, y 12 clips de actuación SRV_* guardados como Acciones reutilizables por NLA (animakit.nla_strip). Las 24 acciones del pack Quaternius se conservan intactas (36 acciones totales). El builder completa source/sha256/bytes al generar y library_index.py --verify queda verde. Pendiente de revisión visual (stills en storage/blender/characters/electricista/renders/animkit)."
+  "notes": "Variante AnimKit del electricista cartoon (FASE 4.7): expresiones faciales keyframables (presets blink, focus, happy, oops, proud, rest, surprise) con parpadeo e intercambio de boca, y 12 clips de actuación SRV_* como Acciones reutilizables por NLA. Las 24 acciones del pack Quaternius se conservan. El builder completa source/sha256/bytes al generar."
 }

@@ -40,6 +40,7 @@ sys.path.insert(0, os.path.join(REPO, "blender", "scripts"))
 
 from servi import animakit as AK      # noqa: E402
 from servi import clips as CL         # noqa: E402
+from servi import curves as C         # noqa: E402
 from servi import expressions as EXE  # noqa: E402
 
 FPS = 30
@@ -117,7 +118,7 @@ def prop_state(ob, frame, visible):
     ob.hide_viewport = not visible
     ob.keyframe_insert("hide_render", frame=frame)
     if ob.animation_data and ob.animation_data.action:
-        for fc in ob.animation_data.action.fcurves:
+        for fc in C.action_fcurves(ob.animation_data.action):
             if fc.data_path != "hide_render":
                 continue
             for kp in fc.keyframe_points:

@@ -30,6 +30,7 @@ import bmesh
 from mathutils import Vector
 
 from . import cartoon as CT
+from . import curves as C
 from . import materials as M
 from . import meshkit as mk
 
@@ -90,7 +91,7 @@ def _key_all(ob, frame, include_transform=True):
     ob.keyframe_insert("hide_render", frame=frame)
     # la visibilidad cambia a saltos, no a fundidos
     if ob.animation_data and ob.animation_data.action:
-        for fc in ob.animation_data.action.fcurves:
+        for fc in C.action_fcurves(ob.animation_data.action):
             if fc.data_path != "hide_render":
                 continue
             for kp in fc.keyframe_points:
@@ -108,15 +109,18 @@ def _lid_material():
 def _build_lid(arm, side, eye_ob):
     """Arco de párpado cerrado, apoyado donde estaba el ojo abierto."""
     c = eye_ob.matrix_world.translation.copy()
-    w = max(eye_ob.dimensions.x, 0.05)
-    r = max(0.0016, 0.030 * w)
+    dx = max(eye_ob.dimensions.x, 0.012)
+    dz = max(eye_ob.dimensions.z, 0.008)
+    dy = max(eye_ob.dimensions.y, 0.006)
+    w = dx
+    r = max(0.0009, 0.11 * dz)
     pts, radii = [], []
     for t in (-1.0, -0.35, 0.0, 0.35, 1.0):
-        x = c.x + t * w * 0.46
-        z = c.z - 0.004 - 0.006 * (1.0 - t * t)
-        y = c.y - 0.0018
+        x = c.x + t * w * 0.56
+        z = c.z + 0.02 * dz - 0.10 * dz * (1.0 - t * t)
+        y = c.y - 0.5 * dy - 0.0006
         pts.append((x, y, z))
-        radii.append((r * (0.9 if abs(t) < 1 else 0.75), r * 0.8))
+        radii.append((r * (0.9 if abs(t) < 1 else 0.7), r * 0.8))
     ob = mk.sweep(BLINK.format(s=side), pts, radii, n=10, e=2.0, up=(0, -1, 0),
                   cap_start="pole", cap_end="pole",
                   cap_round=(r * 0.5, r * 0.5), material=_lid_material())
@@ -132,9 +136,11 @@ def _build_mouth_open(arm, smile_ob):
     """Boca abierta (O de sorpresa / esfuerzo), bajo la línea de sonrisa."""
     c = smile_ob.matrix_world.translation.copy()
     span = max(smile_ob.dimensions.x, 0.06)
+    depth = max(smile_ob.dimensions.y, 0.004)
     rx = 0.42 * span
     rz = 0.85 * rx
-    ob = mk.ellipsoid(MOUTH_OPEN, (c.x, c.y - 0.0022, c.z - 0.009 - rz * 0.4),
+    ob = mk.ellipsoid(MOUTH_OPEN, (c.x, c.y - 0.5 * depth - 0.0012,
+                                  c.z - 0.009 - rz * 0.4),
                       (rx, 0.0035, rz), segs=20, rings=12,
                       material=M.pbr("SRVE_MouthOpenMat", "#331B16", rough=0.50))
     mk.subsurf(ob, 1)
@@ -181,30 +187,33 @@ PRESETS = {
 class FaceController:
     """Estado completo de la cara por frame: `apply(frame, preset, **over)`."""
 
-    def __init__(self, arm):
+    def __init__(self, arm, warn=True):
         self.arm = arm
         self.ok = False
         self.warned = False
         self.parts = {}
         self.rest = {}
-        self._collect()
+        self._collect(warn=warn)
 
     # -- piezas ----------------------------------------------------------- #
-    def _collect(self):
+    def _collect(self, warn=True):
         objs = bpy.data.objects
         brow = {s: objs.get(BROW.format(s=s)) for s in SIDES}
         eyes = {}
         for s in SIDES:
-            eyes[s] = [objs.get(p.format(s=s)) for p in EYE_PIECES]
+            # piezas presentes: el rostro original aporta el ojo base y el kit
+            # cartoon podía añadir iris/pupila/brillo. Cualquiera sirve.
+            eyes[s] = [o for o in (objs.get(p.format(s=s)) for p in EYE_PIECES)
+                       if o is not None]
         smile = objs.get(SMILE)
         cheeks = {s: objs.get(CHEEK.format(s=s)) for s in SIDES}
         lids = {s: objs.get(BLINK.format(s=s)) for s in SIDES}
         mouth = objs.get(MOUTH_OPEN)
 
-        if not (all(brow.values()) and all(all(v is not None for v in eyes[s])
-                                           for s in SIDES) and smile):
-            print("@@WARN@@", "rostro cartoon (SRVC_*) incompleto: "
-                  "sistema de expresiones inactivo")
+        if not (all(brow.values()) and all(eyes[s] for s in SIDES) and smile):
+            if warn:
+                print("@@WARN@@", "rostro cartoon (SRVC_*) incompleto: "
+                      "sistema de expresiones inactivo")
             return
         self.parts = {"brow": brow, "eyes": eyes, "smile": smile,
                       "cheeks": cheeks, "lids": lids, "mouth": mouth}
@@ -309,9 +318,9 @@ class FaceController:
                             _set_state(ob, self.rest[ob.name],
                                        scale=(sc, sc, sc * sz))
             cheek_cfg = p.get("cheeks", {}) or {}
-            if cheek_cfg:
+            ob = self.parts["cheeks"].get(s)
+            if cheek_cfg and ob is not None:
                 sc = float(cheek_cfg.get("scale", 1.0))
-                ob = self.parts["cheeks"][s]
                 _set_state(ob, self.rest[ob.name], scale=(sc, sc, sc))
 
         # sonrisa / boca abierta
@@ -339,10 +348,15 @@ class FaceController:
                 print("@@WARN@@", "apply() ignorado: rostro incompleto")
                 self.warned = True
             return False
+        # La escena tiene que estar EN el frame antes de escribir: si no, el
+        # depsgraph reevalua las claves ya creadas al frame actual y las nuevas
+        # claves copian el estado viejo (bug detectado en la sonda de labios).
+        sc = bpy.context.scene
+        if sc.frame_current != int(frame):
+            sc.frame_set(int(frame))
         p = dict(PRESETS.get(preset, {}))
         p.update(over)
         self._apply_state(p)
-        bpy.context.view_layer.update()
         keyed = []
         for s in SIDES:
             for ob in self.parts["eyes"][s]:
@@ -358,6 +372,9 @@ class FaceController:
             if ob is not None:
                 _key_all(ob, frame)
                 keyed.append(ob.name)
+        # reevaluar DESPUES de keyframear: si se actualiza antes, el depsgraph
+        # pisa los valores recien puestos con la animacion ya guardada.
+        bpy.context.view_layer.update()
         return True
 
     def set(self, preset="rest", **over):
@@ -384,9 +401,21 @@ class FaceController:
 
 def prepare(arm, build=True):
     """Controlador listo para usar: recolecta, corrige orígenes y crea las
-    piezas de intercambio. Idempotente sobre variantes ya preparadas."""
-    ex = FaceController(arm)
+    piezas de intercambio. Idempotente sobre variantes ya preparadas.
+
+    Si el rostro no tiene piezas `SRVC_*`, se extraen de la geometría original
+    del personaje (ojos, cejas y boca del pack, con sus materiales) en lugar de
+    superponer un rostro nuevo: la apariencia aprobada no cambia, solo pasa a
+    ser animable.
+    """
+    ex = FaceController(arm, warn=False)
     if not ex.ok:
+        created = CT.extract_face_parts(arm)
+        if created:
+            ex = FaceController(arm)
+    if not ex.ok:
+        print("@@WARN@@", "rostro cartoon (SRVC_*) incompleto: "
+              "sistema de expresiones inactivo")
         return ex
     ex.fix_origins()
     if build:

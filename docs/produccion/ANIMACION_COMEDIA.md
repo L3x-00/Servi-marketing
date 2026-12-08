@@ -121,6 +121,17 @@ tocar rig ni malla: los orígenes de cada pieza se centran
 (`origin_set`) para que las transformaciones pivoten bien, y dos piezas nuevas
 de intercambio cubren los estados que una transformación no lee.
 
+**Cómo se obtienen las piezas (`SRVC_*`)**: `servi.cartoon.extract_face_parts()`
+separa las islas de geometría del rostro original (ojos, cejas y bigote-boca,
+con sus materiales y pesos) en objetos animables `SRVC_Eye_L/R`,
+`SRVC_Brow_L/R` y `SRVC_Smile`, y las retira de `Worker_Head`. La apariencia
+aprobada no cambia: son exactamente las mismas islas, en la misma posición. Si
+el rostro ya trae `SRVC_*` (variantes anteriores) no se duplica nada. El camino
+antiguo de superposición (`face_style="overlay"`) se conserva como opción, pero
+el valor por defecto es `"original"`. Las piezas de intercambio
+(`SRVE_LidClosed_*`, `SRVE_MouthOpen`) se siguen generando encima del rostro
+real.
+
 | Preset | Cejas | Ojos | Boca | Uso |
 |---|---|---|---|---|
 | `rest` | reposo | abiertos | sonrisa | base de todo plano |
@@ -144,8 +155,9 @@ Micro-actuación, reglas:
 - La asimetría (`oops`) es el secreto cómico: una ceja arriba y otra abajo lee
   «¿y ahora qué hago?» a 60 px.
 
-API: `EXE.prepare(arm)` → controlador; `apply(frame, preset, **over)`,
-`set(preset)` para stills, `blink(frame, close, back)`.
+API: `EXE.prepare(arm)` → controlador (extrae las piezas del rostro original si
+aún no existen); `apply(frame, preset, **over)`, `set(preset)` para stills,
+`blink(frame, close, back)`.
 
 ---
 
@@ -250,6 +262,18 @@ Stills de control en `storage/blender/characters/electricista/renders/animkit/`
 (hoja de expresiones: `expr_*.png`; picos del kit: `clip_*.png`) y en
 `storage/blender/p3/stills_a|b|c/`.
 
+### Compatibilidad con Blender 5.2
+
+Blender 5.2 eliminó `Action.fcurves`: las curvas viven ahora en
+`action.layers[*].strips[*].channelbags[*].fcurves`, indexadas por *slot*. Todo
+el código del proyecto accede por **un único punto**: `servi.curves`
+(`action_fcurves()`, `action_frame_range()`, `set_interpolation()`,
+`action_objects()`). No se escribe `action.fcurves` en ningún script; si aparece
+una API nueva, se adapta ese módulo y no cada herramienta. `animakit`,
+`expressions`, `p3/build_gag` y `pilot/anim` ya delegan ahí. El Refinement de
+curvas (BEZIER/AUTO_CLAMPED) se mantiene intacto: el accessor devuelve los
+mismos F-curves que antes.
+
 ## Presupuesto y rendimiento
 
 - Sin costos: Blender local, cero generación pagada, sin descargas.
@@ -309,9 +333,9 @@ cualquier bloque rojo = reprobar y regenerar.
   Uso comercial, modificación y redistribución permitidos; crédito por
   cortesía: «Quaternius (CC0)».
 - El AnimKit se registra como `servi-anim-kit-electricista` (13.º ítem del
-  catálogo) con `derived_from: servi-cartoon-electricista`. El manifiesto
-  committed usa `source_pending`; el builder completa `source`/`sha256`/`bytes`
-  al ejecutarse y actualiza `library/catalog.json`.
+  catálogo) con `derived_from: servi-cartoon-electricista`. El builder completa
+  `source`/`sha256`/`bytes` y los picos de cada clip al ejecutarse, y actualiza
+  `library/catalog.json`.
 - Binarios en `storage/` (fuera de Git); en Git solo scripts, manifiestos y
   documentación.
 
@@ -320,9 +344,10 @@ cualquier bloque rojo = reprobar y regenerar.
 - Los clips son **actuación sin locomoción**: caminar/correr usan las acciones
   del pack Quaternius; si una campaña necesita caminar con estilo Servi, es
   una fase aparte.
-- Sin visemas ni sincronía de labios: los pilotos son mudos por diseño; si se
-  agregan voces (Piper), la boca «O» puede usarse como base de un visema
-  simple en una fase futura.
+- Sin visemas propios del kit: la sincronía de labios se resuelve en la cadena
+  de IA local (`docs/produccion/IA_LOCAL_INTEGRACION.md`) con Rhubarb en modo
+  `-r phonetic` y `lipsync_probe.py`; los pilotos P3 siguen siendo mudos por
+  diseño y la boca «O» (`SRVE_MouthOpen`) es la base del visema.
 - La boca abierta y el párpado son **piezas de intercambio** (estilo 2D): no
   hay morph continuo entre sonrisa y O — es una decisión estética, no un
   límite técnico, y queda documentada como tal.

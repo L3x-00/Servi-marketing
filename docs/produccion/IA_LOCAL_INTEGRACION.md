@@ -1,7 +1,7 @@
 # Verificación de integración: herramientas de IA local
 
-Estado: **suite lista; corrida inicial en el equipo del proyecto pendiente** ·
-Actualizado: 2026-12-08
+Estado: **suite validada en el equipo — PASS 8 / WARN 0 / FAIL 0 / SKIP 0
+(2026-12-08)** · Actualizado: 2026-12-08
 
 Regla de la fase (mandato de Alex): **antes de seguir produciendo contenido,
 todo tiene que estar conectado — cada herramienta debe poder llamar a la
@@ -73,13 +73,44 @@ sin FAIL, `1` con alguno.
 | `imagen/` | `prueba-sd.png` y logs del motor |
 | `ensamble/` | `prueba-e2e.mp4` (la cadena completa cerrada) |
 
+### Corrida certificada (2026-12-08)
+
+| Prueba | Resultado |
+|---|---|
+| t0 Descubrimiento | PASS — blender, piper, voz, rhubarb, sd, python, ffmpeg, ffprobe, node |
+| t1 Piper | PASS — WAV de 6,5 s; cadena CC0 confirmada (`rdh` en el MODEL_CARD local) |
+| t2 Rhubarb | PASS — 50 `mouthCues` con `-r phonetic` (reconocedor para español) |
+| t3 Conversión | PASS — 50 estados Servi listos para Blender |
+| t4 Blender rostro | PASS — 5 stills con la boca siguiendo la voz |
+| t5 SD + CUDA | PASS — PNG de 104 KB; CUDA activo en la GTX 1650 |
+| t6 Ensamble FFmpeg | PASS — MP4 vertical de 6 s |
+| t7 Entorno | PASS — node v24.14.0, remotion 4.0.548, opencode v2.4.5 |
+
+Reporte archivado en `storage/qa/local-ai/resultado.md` (fuera de Git).
+
+### Prueba técnica de Remotion (fuera de la suite)
+
+Además de la suite, se ejecutó un render mínimo real para cerrar el eslabón de
+edición (sin producir una pieza de campaña):
+
+```powershell
+cd remotion
+npx remotion still src/index.ts Servi-Prueba-Vertical ..\storage\qa\local-ai\remotion\prueba-still.png --frame=30
+npx remotion render src/index.ts Servi-Prueba-Vertical ..\storage\qa\local-ai\remotion\prueba-tecnica.mp4 --frames=0-59
+```
+
+Resultado: still PNG válido y MP4 H.264 1080×1920, 30 fps, 60 frames, 2,00 s.
+Los IDs reales del proyecto son `Servi-Prueba-Vertical`, `Servi-Prueba-Cuadrada`,
+`Servi-Prueba-Horizontal` e `Servi-Intro-Marca-*`; `Servi-Prueba` a secas no
+existe. Artefactos en `storage/qa/local-ai/remotion/` (fuera de Git).
+
 ## Matriz de pruebas y criterios
 
 | ID | Prueba | PASS si | FAIL/SKIP típico |
 |---|---|---|---|
 | t0 | Descubrimiento | se resuelven blender, piper, voz, rhubarb, python, ffmpeg, ffprobe, node | FAIL: falta una pieza → fijar `tools/verify/config.json` |
 | t1 | Piper → WAV | WAV con duración y peso válidos; revisa el MODEL_CARD de la voz | WARN si la copia local de la voz desciende de lessac (ver licencias) |
-| t2 | Rhubarb → mouthCues | ≥ 5 cues en el JSON | FAIL: ver `labios/rhubarb.log` |
+| t2 | Rhubarb → mouthCues | ≥ 5 cues en el JSON (se ejecuta con `-r phonetic` para español) | FAIL: ver `labios/rhubarb.log` |
 | t3 | Conversión Servi | `visemes_servi.json` con estados | FAIL: ver `labios/conversion.log` |
 | t4 | Blender rostro | ≥ 3 stills y `resumen.json` con `ok: true` | FAIL si falta el AnimKit: regenerar con `build_animation_kit.py` |
 | t5 | SD + CUDA | PNG válido y «CUDA» en el log | WARN si genera por CPU; SKIP si `-SkipImage` o no hay binario/modelo |
@@ -109,7 +140,9 @@ re-entrenamiento **no califica** aunque tenga el mismo nombre de archivo. El
 comprueba automáticamente: si cita `rdh` → PASS con «cadena CC0 confirmada»;
 si cita `lessac` → WARN con instrucción de re-descargar desde
 `rhasspy/piper-voices`; si no hay MODEL_CARD → PASS con aviso de verificación
-manual.
+manual. La evidencia versionada (contenido del model card + SHA-256 de la copia
+local) está en `docs/produccion/VOZ_DAVEFX_MODEL_CARD.md`; la suite acepta
+cualquiera de las dos fuentes.
 
 ## Reglas operativas de la integración
 
@@ -131,11 +164,13 @@ manual.
 | Objetivo | Comando |
 |---|---|
 | Verificar toda la cadena | `powershell -ExecutionPolicy Bypass -File tools\verify\verify.ps1` |
-| Voz de una línea | `python -m piper -m storage\models\piper\es_ES-davefx-medium.onnx -f out.wav -i in.txt` (o el binario de `tools\piper`) |
-| Visemas | `tools\rhubarb\rhubarb.exe -f json -o labios.json voz.wav` |
+| Voz de una línea | `tools\piper\Scripts\piper.exe -m tools\piper\voices\es_ES-davefx-medium.onnx -i in.txt -f out.wav` |
+| Visemas (español) | `tools\rhubarb\Rhubarb-Lip-Sync-1.14.0-Windows\rhubarb.exe -f json -o labios.json -r phonetic voz.wav` |
 | Timeline Servi | `python tools\verify\rhubarb_to_servi.py --in labios.json --out visemes_servi.json --fps 30` |
 | Rostro sincronizado | `& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender\scripts\lipsync_probe.py -- --visemes visemes_servi.json` |
-| Imagen de referencia | `<sd-cli.exe> -m <DreamShaper8.safetensors> -p "<prompt de marca>" -o ref.png --steps 20` |
+| Regenerar AnimKit | `& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender\scripts\build_animation_kit.py -- --character electricista --qa` |
+| Imagen de referencia | `tools\open-generative-ai-data\bin\sd-cli.exe -m tools\open-generative-ai-data\models\DreamShaper_8_pruned.safetensors -p "<prompt de marca>" -o ref.png --steps 20` |
+| Render técnico Remotion | `cd remotion && npx remotion render src/index.ts Servi-Prueba-Vertical ..\storage\qa\local-ai\remotion\prueba-tecnica.mp4 --frames=0-59` |
 | Master de campaña | `node scripts\render-video.mjs ...` (Remotion, flujo existente) |
 
 ## Qué hacer si una prueba falla
@@ -152,9 +187,11 @@ manual.
 
 ## Límites conocidos
 
-- **Mapeo visemático aproximado**: Rhubarb usa fonética inglesa y el timeline
-  Servi traduce Preston Blair a tres estados de boca (cerrada / abierta por
-  escala / reposo). Es suficiente para verificar la cadena y para gags con
+- **Mapeo visemático aproximado**: Rhubarb analiza con `-r phonetic` (reconocedor
+  pensado para español) y el timeline Servi traduce Preston Blair a tres estados
+  de boca (cerrada / abierta por escala / reposo). Los cierres (A) mantienen la
+  boca en reposo en lugar de ocultar la sonrisa, para que el rostro aprobado no
+  desaparezca al hablar. Es suficiente para verificar la cadena y para gags con
   voz; la fase de voces afinará el mapeo por fonema español si hace falta.
 - **GTX 1650 (4 GB VRAM)**: SD 1.x y derivados (DreamShaper) a 512 px fluyen;
   SDXL puede requerir cuantización; modelos grandes (FLUX, video) quedan

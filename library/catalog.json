@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "count": 13,
   "items": [
     {
@@ -363,7 +363,7 @@
       },
       "files": {
         "source": "characters/bls-victoria/source/victoria.blend",
-        "sha256": "852dc7bea686db2d59302679609bd0c438ef88936f3684dd19a74b3b292cd6b",
+        "sha256": "852dc7bea686db2d59302679609bd0c438ef88936f3684dd193a74b3b292cd6b",
         "bytes": 11090748,
         "format": "blend"
       },
@@ -415,7 +415,7 @@
       },
       "files": {
         "source": "characters/cc0-mpfb2/source/base.obj",
-        "sha256": "8e761e662b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+        "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
         "bytes": 1749303,
         "format": "obj"
       },
@@ -632,22 +632,22 @@
         "attribution_required": false,
         "share_alike": false,
         "credit": "Quaternius (CC0)",
-        "notes": "Derivado de servi-cartoon-electricista (Worker de Modular Men, CC0). Ni el original de Quaternius ni la variante cartoon de la FASE 4.6.4 se modifican."
+        "notes": "Derivado de servi-cartoon-electricista (Worker de Modular Men, CC0). Ni el original ni la variante cartoon se modifican."
       },
       "derived_from": "servi-cartoon-electricista",
       "files": {
-        "source_pending": "quaternius/modular-men/variants/Servi-Electricista-AnimKit.blend",
+        "source": "quaternius/modular-men/variants/Servi-Electricista-AnimKit.blend",
+        "sha256": "75d19d5fde10321670791e256e6709ac7bc7ac36ee5c177e2310bddd6a95a04e",
+        "bytes": 10627327,
         "format": "blend",
         "generated_by": "blender/scripts/build_animation_kit.py --character electricista"
       },
       "technical": {
-        "tris": null,
-        "base_tris": null,
+        "tris": 84976,
+        "base_tris": 3728,
         "materials": 13,
-        "textures": 0,
         "bones": 62,
-        "shape_keys": 0,
-        "height_m": 1.84,
+        "height_m": 1.861,
         "rigged": true,
         "faces": true,
         "hands": true,
@@ -744,26 +744,26 @@
         }
       ],
       "expressions": [
-        "rest",
-        "happy",
-        "proud",
-        "surprise",
+        "blink",
         "focus",
+        "happy",
         "oops",
-        "blink"
+        "proud",
+        "rest",
+        "surprise"
       ],
       "previews": "characters/electricista/animkit",
       "use": {
         "roles": [
-          "personaje",
+          "animacion",
           "electricista",
-          "animacion"
+          "personaje"
         ],
         "campaigns": [
           "p3-gag-pilotos"
         ]
       },
-      "notes": "Variante AnimKit del electricista cartoon (FASE 4.7): expresiones faciales keyframables (7 presets: rest, happy, proud, surprise, focus, oops, blink) con parpadeo por intercambio de párpado y boca abierta, y 12 clips de actuación SRV_* guardados como Acciones reutilizables por NLA (animakit.nla_strip). Las 24 acciones del pack Quaternius se conservan intactas (36 acciones totales). El builder completa source/sha256/bytes al generar y library_index.py --verify queda verde. Pendiente de revisión visual (stills en storage/blender/characters/electricista/renders/animkit)."
+      "notes": "Variante AnimKit del electricista cartoon (FASE 4.7): expresiones faciales keyframables (presets blink, focus, happy, oops, proud, rest, surprise) con parpadeo e intercambio de boca, y 12 clips de actuación SRV_* como Acciones reutilizables por NLA. Las 24 acciones del pack Quaternius se conservan. El builder completa source/sha256/bytes al generar."
     },
     {
       "id": "servi-cartoon-electricista",

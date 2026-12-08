@@ -68,5 +68,5 @@
     "roles": ["base anatomica", "hombre", "mujer", "rostro", "manos", "esculpido"],
     "campaigns": []
   },
-  "notes": "Topologia de produccion con bucles de parpado, boca, nariz y oreja. Es una BASE para esculpir: sin rig, sin texturas, sin shape keys ni ropa. Trae variante estilizada (silueta redondeada, apta para publicidad) y realista (musculatura marcada). Incluye craneo, mandibula, ojo, mano y pie como piezas independientes. Los cuerpos llevan modificadores MULTIRES y mascaras de brazo/pierna."
+  "notes": "Topologia de produccion con bucles de parpadeo, boca, nariz y oreja. Es una BASE para esculpir: sin rig, sin texturas, sin shape keys ni ropa. Trae variante estilizada (silueta redondeada, apta para publicidad) y realista (musculatura marcada). Incluye craneo, mandibula, ojo, mano y pie como piezas independientes. Los cuerpos llevan modificadores MULTIRES y mascaras de brazo/pierna."
 }

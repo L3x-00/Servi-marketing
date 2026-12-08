@@ -28,6 +28,8 @@ import math
 import bpy
 from mathutils import Matrix, Vector
 
+from . import curves as C
+
 FPS = 30
 
 # --------------------------------------------------------------------------- #
@@ -643,7 +645,7 @@ def polish(arm):
         if id(act) in seen or act.name in seen:
             continue
         seen.add(act.name)
-        for fc in act.fcurves:
+        for fc in C.action_fcurves(act):
             for kp in fc.keyframe_points:
                 kp.interpolation = "BEZIER"
                 kp.handle_left_type = "AUTO_CLAMPED"
@@ -657,7 +659,7 @@ def hold(arm, frame, channels=("location",)):
     ad = arm.animation_data
     if not ad or not ad.action:
         return False
-    for fc in ad.action.fcurves:
+    for fc in C.action_fcurves(ad.action):
         if not channels or fc.data_path.endswith(tuple(channels)):
             for kp in fc.keyframe_points:
                 if abs(kp.co[0] - frame) < 1e-6:
@@ -695,7 +697,7 @@ def list_clips(prefix="SRV_"):
     for act in bpy.data.actions:
         if act.name.startswith(prefix):
             end = 0
-            for fc in act.fcurves:
+            for fc in C.action_fcurves(act):
                 for kp in fc.keyframe_points:
                     end = max(end, kp.co[0])
             out.append({"name": act.name, "frames": int(end)})

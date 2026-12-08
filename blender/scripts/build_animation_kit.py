@@ -221,7 +221,9 @@ def register(spec, blend_path, arm, ex, clips, report):
             "engine": "Blender 5.x / EEVEE",
         },
         "clips": [{"name": c["name"], "frames": c["frames"],
-                   "label": c["label"], "use": c["use"]} for c in clips],
+                   "peak": c["peak"], "label": c["label"],
+                   "use": c["use"]} for c in clips],
+        "expressions": list(ex.presets()) if ex.ok else [],
         "previews": "characters/%s/animkit" % spec["id"],
         "use": {
             "roles": sorted(set(list(spec.get("roles", [])) + ["animacion"])),

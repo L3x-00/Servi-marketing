@@ -303,8 +303,12 @@ Run-Test "t1" "Piper + voz DaveFX: texto -> WAV" {
     $lic = "sin MODEL_CARD junto a la voz: verificar cadena CC0 (doc, seccion licencias)"
     try {
         $dirModelo = Split-Path $script:T["voz"]
-        $metas = Get-ChildItem $dirModelo -File -ErrorAction SilentlyContinue |
+        $metas = @()
+        $metas += Get-ChildItem $dirModelo -File -ErrorAction SilentlyContinue |
             Where-Object { $_.Name -match "(?i)davefx|model_card" -and $_.Extension -ne ".onnx" }
+        # evidencia versionada (el MODEL_CARD junto al .onnx vive fuera de Git)
+        $docCard = Join-Path $Root "docs\produccion\VOZ_DAVEFX_MODEL_CARD.md"
+        if (Test-Path $docCard) { $metas += Get-Item $docCard }
         $texto = ""
         foreach ($m in $metas) { $texto += (Get-Content $m.FullName -Raw -ErrorAction SilentlyContinue) + "`n" }
         if ($texto -match "(?i)rdh") { $lic = "cadena CC0 confirmada (fine-tune desde rdh, verificado en el MODEL_CARD local)" }
@@ -325,7 +329,7 @@ Run-Test "t2" "Rhubarb Lip Sync: WAV -> visemas Preston Blair" {
     if (-not (Puede "t1" $wav)) { Add-Result "t2" "SKIP" "Rhubarb" "requiere el WAV de t1"; return }
     $json = Join-Path $DirLabios "prueba-rhubarb.json"
     $log = Join-Path $DirLabios "rhubarb.log"
-    $r = Ejecutar { & $script:T["rhubarb"] -f json -o $json $wav } -Log $log
+    $r = Ejecutar { & $script:T["rhubarb"] -f json -o $json -r phonetic $wav } -Log $log
     if ($r.codigo -ne 0 -or -not (Test-Path $json)) {
         Add-Result "t2" "FAIL" "Rhubarb" ("analisis fallo (codigo " + $r.codigo + "); ver labios\rhubarb.log")
         return
@@ -336,7 +340,7 @@ Run-Test "t2" "Rhubarb Lip Sync: WAV -> visemas Preston Blair" {
         Add-Result "t2" "FAIL" "Rhubarb" ("muy pocas mouthCues: " + $cues.Count)
         return
     }
-    Add-Result "t2" "PASS" "Rhubarb" ("{0} mouthCues (Preston Blair) desde el WAV de Piper" -f $cues.Count)
+    Add-Result "t2" "PASS" "Rhubarb" ("{0} mouthCues (Preston Blair, reconocedor phonetic para espanol) desde el WAV de Piper" -f $cues.Count)
 }
 
 # --------------------------------------------------------------------------- #

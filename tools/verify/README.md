@@ -32,8 +32,8 @@ Opciones:
 | ID | Qué verifica | Criterio PASS |
 |---|---|---|
 | t0 | Descubrimiento de todas las herramientas | todas las rutas resueltas |
-| t1 | Piper + voz DaveFX: texto → WAV | WAV con duración y peso válidos; revisa el MODEL_CARD de la voz (cadena CC0) |
-| t2 | Rhubarb: WAV → mouthCues | JSON con ≥ 5 cues |
+| t1 | Piper + voz DaveFX: texto → WAV | WAV con duración y peso válidos; revisa el MODEL_CARD de la voz (cadena CC0; evidencia versionada en `docs/produccion/VOZ_DAVEFX_MODEL_CARD.md`) |
+| t2 | Rhubarb: WAV → mouthCues | JSON con ≥ 5 cues (analiza con `-r phonetic`) |
 | t3 | Conversión a timeline Servi | `visemes_servi.json` con estados |
 | t4 | Blender: visemas sobre el rostro AnimKit | ≥ 3 stills + `resumen.json` con `ok: true` |
 | t5 | sd-cli + DreamShaper (CUDA) | PNG válido; CUDA confirmado en el log (sin CUDA = WARN) |

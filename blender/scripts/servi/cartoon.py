@@ -26,7 +26,7 @@ import re
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 from . import materials as M
 from . import meshkit as mk
@@ -65,11 +65,11 @@ def _luminance(rgb):
 # clasificación de piezas por región
 # --------------------------------------------------------------------------- #
 NAME_RULES = [
-    ("head", re.compile(r"(?i)^(head|helmet|hardhat|casco|face|cara|eye|ojo|hair|pelo|cap|gorra|hat|neck|cuello)")),
-    ("hand", re.compile(r"(?i)^(hand|mano|palm|finger|dedo|thumb|pulgar)")),
-    ("arm", re.compile(r"(?i)^(arm|brazo|sleeve|manga|shoulder|hombro)")),
-    ("leg", re.compile(r"(?i)^(leg|pierna|boot|bota|shoe|zapato|foot|pie|pant|pantalon|trouser)")),
-    ("torso", re.compile(r"(?i)^(torso|body|cuerpo|vest|chaleco|chest|pecho|hip|belt|cinturon|pocket|bolsillo|shirt|camisa)")),
+    ("head", re.compile(r"(?i)(?:^|[_\-\s])(head|helmet|hardhat|casco|face|cara|eye|ojo|hair|pelo|cap|gorra|hat|neck|cuello)")),
+    ("hand", re.compile(r"(?i)(?:^|[_\-\s])(hand|hands|mano|manos|palm|finger|dedo|thumb|pulgar)")),
+    ("arm", re.compile(r"(?i)(?:^|[_\-\s])(arm|arms|brazo|sleeve|manga|shoulder|hombro)")),
+    ("leg", re.compile(r"(?i)(?:^|[_\-\s])(leg|legs|pierna|boot|bota|shoe|feet|foot|zapato|pie|pant|pantalon|trouser)")),
+    ("torso", re.compile(r"(?i)(?:^|[_\-\s])(torso|body|cuerpo|vest|chaleco|chest|pecho|hip|belt|cinturon|pocket|bolsillo|shirt|camisa)")),
 ]
 
 BONE_RULES = [
@@ -81,30 +81,60 @@ BONE_RULES = [
 ]
 
 
+def _bone_region(name):
+    for reg, rx in BONE_RULES:
+        if rx.match(name):
+            return reg
+    return None
+
+
+def _name_region(name):
+    for reg, rx in NAME_RULES:
+        if rx.search(name):
+            return reg
+    return None
+
+
+def _weight_votes(ob):
+    """Peso real deformado por region, no presencia de grupos.
+
+    Las mallas del pack Quaternius llevan TODOS los grupos de huesos en cada
+    malla (aunque el peso sea 0), asi que contar grupos hacia que cualquier
+    malla ganara "hand". Se suma el peso de cada vertice al hueso que lo mueve.
+    """
+    sums = {}
+    for v in ob.data.vertices:
+        for g in v.groups:
+            if g.weight <= 0.0:
+                continue
+            try:
+                name = ob.vertex_groups[g.group].name
+            except (IndexError, AttributeError):
+                continue
+            sums[name] = sums.get(name, 0.0) + g.weight
+    votes = {}
+    for bone, w in sums.items():
+        reg = _bone_region(bone)
+        if reg:
+            votes[reg] = votes.get(reg, 0.0) + w
+    return votes
+
+
 def classify(arm):
-    """Región de cada malla: primero por grupos de vértices (huesos), luego
-    por nombre. Devuelve {nombre_objeto: región}."""
-    bone_names = set(arm.data.bones.keys()) if arm else set()
+    """Región de cada malla por nombre + pesos reales de vértices.
+
+    El nombre del objeto manda cuando identifica una región (Worker_Head,
+    Worker_Legs...); los pesos resuelven nombres neutros (Body, Armature...).
+    Devuelve {nombre_objeto: región}.
+    """
     out = {}
     for ob in bpy.context.scene.objects:
         if ob.type != "MESH":
             continue
-        votes = {}
-        for vg in ob.vertex_groups:
-            if vg.name not in bone_names:
-                continue
-            for reg, rx in BONE_RULES:
-                if rx.match(vg.name):
-                    votes[reg] = votes.get(reg, 0) + 1
-                    break
-        region = None
-        if votes:
+        votes = _weight_votes(ob)
+        region = _name_region(ob.name)
+        if region is None and votes:
             region = max(sorted(votes), key=lambda r: votes[r])
-        else:
-            for reg, rx in NAME_RULES:
-                if rx.match(ob.name):
-                    region = reg
-                    break
         out[ob.name] = region or "prop"
     return out
 
@@ -711,7 +741,12 @@ def _cheeks(frame, surf, mat, coll):
 
 
 def attach_to_bone(ob, arm, bone_name):
-    """Emparenta el objeto a un hueso conservando su transformación mundial."""
+    """Emparenta el objeto a un hueso conservando su transformación mundial.
+
+    El padre BONE usa como origen la COLA del hueso (offset = longitud en Y),
+    no la cabeza: `matrix_parent_inverse` tiene que compensar ese offset o la
+    pieza aparece desplazada una longitud de hueso (bug de la fase 4.6.4).
+    """
     bpy.context.view_layer.update()
     world = ob.matrix_world.copy()
     ob.parent = arm
@@ -724,7 +759,8 @@ def attach_to_bone(ob, arm, bone_name):
         return ob
     ob.parent_type = "BONE"
     ob.parent_bone = bone_name
-    bone_mtx = arm.matrix_world @ pb.matrix
+    bone_mtx = (arm.matrix_world @ pb.matrix
+                @ Matrix.Translation((0.0, pb.bone.length, 0.0)))
     ob.matrix_parent_inverse = bone_mtx.inverted() @ world
     bpy.context.view_layer.update()
     return ob
@@ -783,6 +819,181 @@ def face_kit(arm, head_objs, opts, coll=None):
     print("@@FACE@@", "kit: %d piezas · ancho de cara %.3f m · ojos x%.2f"
           % (len(obs), 2 * half_w, eye_scale))
     return obs, frame
+
+
+# --------------------------------------------------------------------------- #
+# rostro original -> piezas animables (apariencia aprobada intacta)
+# --------------------------------------------------------------------------- #
+FACE_MAT_RX = (
+    ("eye", re.compile(r"(?i)^(eye|ojo)s?$")),
+    ("brow", re.compile(r"(?i)(brow|ceja)")),
+    ("mouth", re.compile(r"(?i)(moustache|mustache|bigote|mouth|boca)")),
+)
+FACE_PART_NAMES = ("SRVC_Eye_L", "SRVC_Eye_R", "SRVC_Brow_L", "SRVC_Brow_R",
+                   "SRVC_Smile")
+
+
+def _face_material_kind(mat_name):
+    for kind, rx in FACE_MAT_RX:
+        if rx.search(mat_name or ""):
+            return kind
+    return None
+
+
+def _material_islands(me, mat_index):
+    """Islas (componentes conexas) de las caras de un material."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    pending = {f.index for f in bm.faces if f.material_index == mat_index}
+    out = []
+    while pending:
+        stack = [pending.pop()]
+        comp = {stack[0]}
+        while stack:
+            f = bm.faces[stack.pop()]
+            for e in f.edges:
+                for lf in e.link_faces:
+                    if lf.index in pending:
+                        pending.remove(lf.index)
+                        comp.add(lf.index)
+                        stack.append(lf.index)
+        co = [v.co for fi in comp for v in bm.faces[fi].verts]
+        mn = Vector((min(p.x for p in co), min(p.y for p in co),
+                     min(p.z for p in co)))
+        mx = Vector((max(p.x for p in co), max(p.y for p in co),
+                     max(p.z for p in co)))
+        out.append({"faces": comp, "center": (mn + mx) * 0.5,
+                    "dims": mx - mn})
+    bm.free()
+    return out
+
+
+def _faces_disjoint(me, faces):
+    """True si las caras no comparten vertices con el resto de la malla.
+
+    Garantiza que extraerlas no altera la subdivisión ni el sombreado del
+    resto de la cabeza: las islas del pack son independientes.
+    """
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    ok = True
+    for f in bm.faces:
+        inside = f.index in faces
+        for v in f.verts:
+            touches_in = any(lf.index in faces for lf in v.link_faces)
+            if inside != touches_in:
+                ok = False
+                break
+        if not ok:
+            break
+    bm.free()
+    return ok
+
+
+def _drop_faces(ob, drop=None, keep=None):
+    """Borra caras conservando el resto de la malla (y sus pesos)."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bm.faces.ensure_lookup_table()
+    if keep is not None:
+        kill = [f for f in bm.faces if f.index not in keep]
+    else:
+        kill = [f for f in bm.faces if f.index in (drop or ())]
+    if kill:
+        bmesh.ops.delete(bm, geom=kill, context="FACES")
+        bm.to_mesh(ob.data)
+    bm.free()
+    ob.data.update()
+    return len(kill)
+
+
+def extract_face_parts(arm=None, coll=None):
+    """Separa ojos, cejas y boca del pack en objetos `SRVC_*` animables.
+
+    No crea geometría nueva ni materiales nuevos: duplica las islas exactas de
+    la malla original (pesos y modificadores incluidos) y las retira de la
+    cabeza. El resultado en reposo es idéntico al aprobado; solo pasa a poder
+    keyframearse como sistema de expresiones.
+    """
+    existing = {n: bpy.data.objects.get(n) for n in FACE_PART_NAMES}
+    if all(existing.values()):
+        return existing
+
+    plan = []
+    for ob in bpy.context.scene.objects:
+        if ob.type != "MESH" or not ob.material_slots or not ob.data.vertices:
+            continue
+        ys = [v.co.y for v in ob.data.vertices]
+        xs = [v.co.x for v in ob.data.vertices]
+        front, back = min(ys), max(ys)
+        depth = max(back - front, 1e-6)
+        width = max(max(xs) - min(xs), 1e-6)
+        for mi, slot in enumerate(ob.material_slots):
+            kind = _face_material_kind(slot.material.name if slot.material else "")
+            if kind is None:
+                continue
+            islands = _material_islands(ob.data, mi)
+            if not islands:
+                continue
+            if kind == "mouth":
+                groups = {"": set().union(*[set(i["faces"]) for i in islands])}
+                names = {"": "SRVC_Smile"}
+            else:
+                groups, names = {}, {}
+                for isl in islands:
+                    if kind == "brow":
+                        # el material de cejas también pinta el pelo: solo las
+                        # islas pequeñas y delanteras son cejas
+                        if isl["center"].y > front + 0.35 * depth:
+                            continue
+                        if isl["dims"].x > 0.35 * width:
+                            continue
+                    tag = "L" if isl["center"].x >= 0.0 else "R"
+                    groups.setdefault(tag, set()).update(isl["faces"])
+                    names[tag] = ("SRVC_Eye_%s" if kind == "eye"
+                                  else "SRVC_Brow_%s") % tag
+            for key, faces in groups.items():
+                name = names[key]
+                if existing.get(name) is not None:
+                    continue
+                if not _faces_disjoint(ob.data, faces):
+                    print("@@WARN@@", "isla no independiente; no se extrae:", name)
+                    continue
+                plan.append((ob, faces, name))
+
+    if not plan:
+        return {n: bpy.data.objects.get(n) for n in FACE_PART_NAMES
+                if bpy.data.objects.get(n)}
+
+    created = {}
+    for ob, faces, name in plan:
+        target = coll or (ob.users_collection[0] if ob.users_collection
+                          else bpy.context.scene.collection)
+        dup = ob.copy()
+        dup.data = ob.data.copy()
+        dup.name = name
+        dup.data.name = name + "_mesh"
+        target.objects.link(dup)
+        _drop_faces(dup, keep=faces)
+        dup["srvx_facepart"] = 1
+        created[name] = dup
+
+    # quitar del original SOLO las islas extraídas (verificado: no comparten
+    # vértices con el resto, así que la apariencia del resto no cambia)
+    for ob in {id(p[0]): p[0] for p in plan}.values():
+        drop = set()
+        for o, faces, _n in plan:
+            if o == ob:
+                drop |= faces
+        _drop_faces(ob, drop=drop)
+
+    bpy.context.view_layer.update()
+    print("@@FACE@@", "rostro original -> piezas animables:",
+          ", ".join(sorted(created)))
+    return {n: bpy.data.objects.get(n) for n in FACE_PART_NAMES
+            if bpy.data.objects.get(n)}
 
 
 # --------------------------------------------------------------------------- #
@@ -933,13 +1144,19 @@ def refine(arm, spec, opts=None):
         if reg not in TREATMENT or not TREATMENT[reg].get("subsurf"):
             weighted_normals(ob)
 
-    # 7 · rostro cartoon superpuesto
+    # 7 · rostro animable. Por defecto se extraen los rasgos originales del
+    # pack (ojos, cejas, boca) tal cual: la apariencia aprobada no cambia.
+    # `face_style="overlay"` conserva el kit cartoon superpuesto de 4.6.4.
     if opts.get("face", True) and by.get("head"):
-        report["hidden_originals"] = hide_originals(
-            by["head"], keep_eyes=opts.get("keep_eyes", False))
-        _obs, frame = face_kit(arm, by["head"], face_opts)
-        if frame:
-            report["face_frame"] = {k: round(v, 4) for k, v in frame.items()}
+        if opts.get("face_style", "original") == "overlay":
+            report["hidden_originals"] = hide_originals(
+                by["head"], keep_eyes=opts.get("keep_eyes", False))
+            _obs, frame = face_kit(arm, by["head"], face_opts)
+            if frame:
+                report["face_frame"] = {k: round(v, 4) for k, v in frame.items()}
+        else:
+            parts = extract_face_parts(arm)
+            report["face_parts"] = sorted(parts)
 
     # 8 · materiales mate + paleta del personaje
     matte_pass(meshes)

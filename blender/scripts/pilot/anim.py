@@ -105,19 +105,12 @@ def sample_keys(keys, frame, channel):
 def _fcurves(action):
     """F-curves de una accion, con o sin capas.
 
-    Blender 5.x guarda las curvas en capas -> tiras -> channelbags y ya no
-    expone `action.fcurves`. El codigo nuevo tiene que servir igual en las dos
-    formas, porque los archivos antiguos siguen abriendose con la API plana.
+    Delega en `servi.curves` (acceso unico para Blender 4.x/5.x): 5.x guarda
+    las curvas en capas -> tiras -> channelbags y ya no expone
+    `action.fcurves`.
     """
-    flat = getattr(action, "fcurves", None)
-    if flat is not None and len(flat):
-        return list(flat)
-    out = []
-    for layer in getattr(action, "layers", []):
-        for strip in getattr(layer, "strips", []):
-            for bag in getattr(strip, "channelbags", []):
-                out.extend(bag.fcurves)
-    return out
+    from servi.curves import action_fcurves
+    return action_fcurves(action)
 
 
 class Rig:

@@ -17,6 +17,47 @@ Antes de trabajar:
 5. Leer `docs/FLUJO_PRODUCCION.md`.
 6. Revisar `config/project.json`.
 
+## Cadena de IA local (permanente)
+
+Toda la cadena corre por CLI local, con costo **$0.00** y sin APIs generativas
+pagadas. El contrato completo (herramientas, criterios, licencias) está en
+`docs/produccion/IA_LOCAL_INTEGRACION.md`; la suite es la fuente de verdad:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\verify\verify.ps1
+```
+
+Comandos canónicos de este equipo:
+
+| Objetivo | Comando |
+|---|---|
+| Verificar la cadena | `powershell -ExecutionPolicy Bypass -File tools\verify\verify.ps1` |
+| Voz | `tools\piper\Scripts\piper.exe -m tools\piper\voices\es_ES-davefx-medium.onnx -i in.txt -f out.wav` |
+| Visemas (español) | `tools\rhubarb\Rhubarb-Lip-Sync-1.14.0-Windows\rhubarb.exe -f json -o labios.json -r phonetic voz.wav` |
+| Timeline Servi | `python tools\verify\rhubarb_to_servi.py --in labios.json --out visemes_servi.json --fps 30` |
+| Rostro sincronizado | `& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender\scripts\lipsync_probe.py -- --visemes visemes_servi.json` |
+| Regenerar AnimKit | `& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender\scripts\build_animation_kit.py -- --character electricista --qa` |
+| Render técnico Remotion | `cd remotion; npx remotion render src/index.ts Servi-Prueba-Vertical ..\storage\qa\local-ai\remotion\prueba-tecnica.mp4 --frames=0-59` |
+
+Reglas que no se negocian:
+
+- **Blender 5.2**: `Action.fcurves` ya no existe. Todo acceso a curvas pasa por
+  `servi.curves` (`action_fcurves`, `action_frame_range`, `set_interpolation`).
+  No escribir `action.fcurves` en ningún script nuevo.
+- **Rostro**: las piezas `SRVC_*` se extraen de la geometría original
+  (`servi.cartoon.extract_face_parts`); la apariencia aprobada no se recrea ni
+  se superpone. El master `Servi-Electricista-Cartoon.blend` no se sobrescribe:
+  se trabaja sobre derivados (`AnimKit`, `probe_lipsync.blend`, P3).
+- **Rhubarb**: el análisis de voz en español se pide con `-r phonetic`.
+- **Remotion**: los IDs reales son `Servi-Prueba-Vertical`,
+  `Servi-Prueba-Cuadrada`, `Servi-Prueba-Horizontal` e `Servi-Intro-Marca-*`.
+- **Artefactos**: binarios, modelos, `.blend` y generados viven en `storage/`
+  o `tools/` y no entran a Git. Los reportes de la suite quedan en
+  `storage/qa/local-ai/`.
+- Tras actualizar una herramienta o modelo, volver a correr la suite y archivar
+  el reporte. Si un criterio falla, documentar el bloqueo real; no maquillar
+  el resultado.
+
 ## Reglas de seguridad operativa
 
 - No consumir créditos sin autorización expresa.
