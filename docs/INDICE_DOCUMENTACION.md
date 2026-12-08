@@ -72,6 +72,7 @@ canónicos.
 | `prompts/` | Prompts reutilizables para Codex/Claude y producción. |
 | `templates/` | Plantillas operativas que usan los scripts. |
 | `campaigns/` | Campañas y documentos propios de cada una. |
+| `guiones/` | Guiones que aporta Alex en `.md` (entrada de producción; el agente no los inventa). Ver `guiones/README.md`. |
 | `reports/` | Estado y auditorías generadas. |
 | `storage/` | Binarios locales, excluidos de Git. |
 

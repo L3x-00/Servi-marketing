@@ -89,10 +89,10 @@ de escucha: `docs/produccion/VOCES_ELENCO.md`.
 
 | Personaje | Personalidad | Voz | Licencia | F0 mediana | Estado |
 |---|---|---|---|---|---|
-| Rafa | Profesional, seguro, cercano, resolutivo. Explica simple y transmite confianza. | `es_MX-claude-high` | Apache-2.0 | 187 Hz | En uso desde P1; registro en revisión |
-| Mateo | Experimentado, paciente, metódico. Habla pausado, humor discreto. | `es_ES-davefx-medium` | CC0 1.0 | 118 Hz | Candidata (acento peninsular) |
-| Doris | Expresiva, práctica, espontánea. Encarna la duda cotidiana del cliente. | `es_ES-sharvard-medium` (speaker 1) | CC BY 3.0 · atribución | 207 Hz | Candidata (acento peninsular) |
-| Bruno | Curioso, entusiasta, algo improvisador, divertido sin ser torpe. | `es_MX-ald-medium` | Unlicense (dominio público) | 148 Hz | Candidata |
+| Rafa | Profesional, seguro, cercano, resolutivo. Explica simple y transmite confianza. | `es_MX-claude-high` → propuesta `ald` | Apache-2.0 | 187 Hz | **Rechazada en escucha** (se oyó voz de mujer): reemplazo propuesto |
+| Mateo | Experimentado, paciente, metódico. Habla pausado, humor discreto. | `es_ES-davefx-medium` | CC0 1.0 | 118 Hz | En ajuste de prosodia (escucha: 2/5) |
+| Doris | Expresiva, práctica, espontánea. Encarna la duda cotidiana del cliente. | `es_ES-sharvard-medium` (speaker 1) → propuesta `claude` | CC BY 3.0 · atribución | 207 Hz | En ajuste de prosodia (escucha: 2/5) |
+| Bruno | Curioso, entusiasta, algo improvisador, divertido sin ser torpe. | `es_MX-ald-medium` | Unlicense (dominio público) | 148 Hz | En ajuste de prosodia (escucha: 2/5) |
 
 Criterio de acento: el público es peruano y se prioriza español latino neutro.
 Las voces peninsulares (`davefx`, `sharvard`) se evalúan antes de aprobarse; si
@@ -239,4 +239,6 @@ Stills de control en `storage/blender/characters/<id>/renders/` (variante) y
 | Stills de control | Hecho: variante + expresiones por personaje |
 | Revisión artística de Mateo, Doris y Bruno | **Pendiente** (siguen en `manual`) |
 | Casting vocal, muestras y cadena de labios | Construido y medido (`VOCES_ELENCO.md`) |
-| Aprobación auditiva de las voces | **Pendiente (humano)** |
+| Primera escucha del casting | Hecha (2026-12-08, PO): 2/5, ninguna voz aprobada |
+| Segunda escucha (variantes de prosodia y propuestas) | **Pendiente (humano)** |
+| Guiones | Los aporta Alex en `guiones/*.md` |

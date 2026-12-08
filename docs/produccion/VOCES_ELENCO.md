@@ -6,32 +6,36 @@ licencia verificada y muestras de audio; la misma voz conduce después los
 visemas del AnimKit y una expresión facial. Costo **$0.00**: no hay API, no hay
 servicio y no hay crédito consumido.
 
-> **Estado honesto**: la cadena técnica está construida y verificada. La
-> **aprobación auditiva no está hecha**: no la puede firmar un agente. Las
-> cuatro voces están en `candidata` hasta que una persona escuche la lista de la
-> sección 9 y registre la decisión. Ninguna muestra es una pieza publicable.
+> **Estado honesto (2026-12-08)**: la cadena técnica está construida y
+> verificada. La **primera escucha ya se hizo** —la firmó el PO, no un agente— y
+> el resultado fue: **ninguna voz aprobada**, las cuatro puntuaron 2/5 por
+> naturalidad («nada robótico»), y la voz de Rafa además se percibió como
+> femenina en un personaje hombre. Nada de lo que hay acá es publicable. Las
+> variantes de prosodia y las propuestas de voz están en la sección 9b y se
+> escuchan en la misma página; falta la segunda escucha.
 
 ## 1. Qué hay y qué no
 
 | Sí | No |
 |---|---|
-| 4 voces en disco con modelo + config | Aprobación de acento u oído humano |
+| 4 voces en disco con modelo + config | Voz aprobada: las cuatro quedaron en revisión |
 | 36 muestras (8 situaciones × 4 + 4 tomas de diálogo) y 1 escena | Pieza publicable ni testimonio |
 | 36 timelines de visemas (Rhubarb → Servi) | Sincronía por fonema del español |
 | 4 pruebas de rostro con stills | Emoción continua (Piper no la tiene) |
-| Casting A/B con la voz alternativa | Decisión de casting cerrada |
+| Variantes de prosodia (4 perfiles) y 4 propuestas de voz | Naturalidad garantizada: hay techo de motor |
+| Página de escucha con hoja de decisión | Aprobación auditiva: pendiente de la segunda escucha |
 
 ## 2. Casting
 
 La ficha técnica 3D y la voz se identifican con el mismo id
 (`blender/scripts/servi/cast.py` ↔ `config/voces-elenco.json`).
 
-| id | Personaje | Voz | Idioma | Calidad | Speaker | Estado |
-|---|---|---|---|---|---|---|
-| `electricista` | Rafa | `es_MX-claude-high` | es-MX | high | único | en uso desde P1; **registro en revisión** |
-| `gasfitero` | Mateo | `es_ES-davefx-medium` | es-ES | medium | único | candidata (acento peninsular) |
-| `doris` | Doris | `es_ES-sharvard-medium` | es-ES | medium | `1` (F) | candidata (acento peninsular) |
-| `bruno` | Bruno | `es_MX-ald-medium` | es-MX | medium | único | candidata |
+| id | Personaje | Voz vigente | Idioma | Calidad | Estado tras la escucha |
+|---|---|---|---|---|---|
+| `electricista` | Rafa | `es_MX-claude-high` | es-MX | high | **Rechazada**: se oyó voz de mujer. Reemplazo propuesto: `es_MX-ald-medium` |
+| `gasfitero` | Mateo | `es_ES-davefx-medium` | es-ES | medium | En ajuste de prosodia |
+| `doris` | Doris | `es_ES-sharvard-medium` | es-ES | medium | En ajuste de prosodia |
+| `bruno` | Bruno | `es_MX-ald-medium` | es-MX | medium | En ajuste de prosodia |
 
 Modelos en disco (fuera de Git):
 
@@ -282,18 +286,66 @@ y no se publica.
 4. **Actuación**: ¿la sorpresa suena a sorpresa y el humor a humor, sin gritar?
 5. **Diálogo**: ¿se distinguen las dos voces sin mirar la imagen?
 
-**Decisión a registrar** (la exporta la página; si se hace a mano, completar y
-volver a correr `--ab` si cambia):
+**Decisión registrada (2026-12-08, PO)** — ninguna voz aprobada:
 
-| Personaje | Voz aprobada | Puntaje | Motivo | Fecha |
+| Personaje | Voz evaluada | Puntaje | Motivo textual | Decisión |
 |---|---|---|---|---|
-| Rafa | ☐ `claude` ☐ `ald` | | | |
-| Mateo | ☐ `davefx` | | | |
-| Doris | ☐ `sharvard` (F) | | | |
-| Bruno | ☐ `ald` ☐ `claude` | | | |
+| Rafa | `es_MX-claude-high` | 2 | «rafa es hombre pero la voz es de una mujer ademas no se escucha natural» | Reemplazar |
+| Mateo | `es_ES-davefx-medium` | 2 | «esta bien la voz pero tiene que escucharse más natural» | Ajustar prosodia |
+| Doris | `es_ES-sharvard-medium` | 2 | «hacerlo más natural y menos robotico» | Ajustar prosodia |
+| Bruno | `es_MX-ald-medium` | 2 | «hacerlo más natural y menos robotico» | Ajustar prosodia |
 
-Si cambia una voz, se edita `config/voces-elenco.json` (una línea), se corre
-`node scripts/build-voice-cast.mjs` y se repite la cadena. El guion no cambia.
+Nota del PO: «las voces tienen que escucharse de forma natural, amigable, corrida
+y sobre todo nada robotico». La decisión quedó también en
+`config/voces-elenco.json` → `listening`.
+
+## 9b. Ajuste de naturalidad (segunda iteración)
+
+Piper no tiene control de emoción, pero tres perillas mueven la prosodia y son
+la única palanca real dentro del motor: `noise_scale` (variación de la muestra),
+`noise_w` (duración de los fonemas) y `sentence_silence` (pausa entre frases).
+Un valor bajo en las dos primeras más una pausa larga es exactamente lo que
+suena «robótico».
+
+`node scripts/build-voice-cast.mjs --variants` sintetiza la misma frase de
+conversación con cuatro perfiles por personaje y deja el resultado en
+`storage/qa/elenco-voces/variantes/`:
+
+| Perfil | `length_scale` | `noise_scale` | `noise_w` | `sentence_silence` |
+|---|---|---|---|---|
+| Base (vigente) | sin cambio | sin cambio | sin cambio | sin cambio |
+| Más variación | — | +0,08 | +0,10 | −0,10 s |
+| Variación alta | −0,03 | +0,15 | +0,18 | −0,15 s |
+| Pausas cortas | — | +0,10 | +0,14 | −0,22 s |
+
+Además se generan **cuatro propuestas de voz** (cambian el modelo, no la
+perilla), porque la escucha abrió dos frentes que la prosodia no resuelve:
+
+| Propuesta | Personaje | Voz | Por qué |
+|---|---|---|---|
+| `rafa-ald` | Rafa | `es_MX-ald-medium` | Único hombre es-MX en disco (148 Hz); `claude` mide 187 Hz y se oyó mujer |
+| `doris-claude` | Doris | `es_MX-claude-high` | Única mujer es-MX de calidad `high`; mejora acento y libera la atribución CC BY de `sharvard` |
+| `bruno-ald-1` | Bruno | `ald` +1 semitono | Voz derivada para diferenciarlo de Rafa sin descargar otro modelo |
+| `bruno-ald-2` | Bruno | `ald` +2 semitonos | Más joven; el build de FFmpeg no preserva formantes, así que puede sonar artificial |
+
+Consecuencia de casting que hay que decidir con la segunda escucha: **el catálogo
+oficial solo tiene dos voces masculinas en español de calidad aceptable**
+(`davefx` y `ald`) para tres personajes hombres. O se acepta una voz derivada
+(desplazamiento de tono), o se busca otra voz con licencia verificada, o Bruno
+queda fuera del primer anuncio.
+
+```powershell
+# barrido de prosodia + propuestas (no toca las 36 muestras ni el guion)
+node scripts\build-voice-cast.mjs --variants
+node scripts\build-listening-page.mjs
+start storage\qa\elenco-voces\escucha.html
+```
+
+Lo que **no** se puede prometer: que una voz `medium` de Piper suene natural al
+oído de un hablante peruano. El barrido mueve la aguja; si la segunda escucha
+sigue puntuando 2, la decisión deja de ser de parámetros y pasa a ser de motor
+(otro TTS local o un servicio con licencia, ambos fuera del alcance de esta
+fase sin autorización).
 
 ## 10. Límites conocidos
 
@@ -326,5 +378,8 @@ Si cambia una voz, se edita `config/voces-elenco.json` (una línea), se corre
 | Métrica objetiva | Hecho (`voice_metrics.py --manifest`, con selftest) |
 | Página de escucha | Hecho (`scripts/build-listening-page.mjs` → `storage/qa/elenco-voces/escucha.html`) |
 | Bigote al hablar | Corregido (Rafa y Mateo) |
-| **Escucha y aprobación** | **Pendiente (humano)** |
-| Punto 3, anuncio «Se fue la luz» | No iniciado: espera voces aprobadas |
+| Primera escucha | Hecha (2026-12-08, PO): 2/5 en las cuatro, ninguna aprobada |
+| Variantes de prosodia y propuestas de voz | Hechas (`--variants` → `storage/qa/elenco-voces/variantes/`) |
+| **Segunda escucha (variantes)** | **Pendiente (humano)** |
+| Guiones | Pendientes: los aporta Alex en `guiones/*.md`; el agente no los inventa |
+| Punto 3, anuncio «Se fue la luz» | No iniciado: espera voces aprobadas y guion |

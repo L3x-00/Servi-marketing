@@ -199,11 +199,17 @@ function synthesize({ character, category, preset, text, params, outDir, name, v
 
   run(piper.cmd, argv, `piper ${character}/${name}`);
 
+  // Tratamiento opcional de tono (solo propuestas de casting, nunca el casting
+  // vigente sin escucha). `rubberband` de FFmpeg no preserva formantes en este
+  // build: un cambio grande suena a otra persona; por eso se limita a ±2 st.
+  const pitch = Number(voice.post?.pitch_semitones ?? 0);
+  const filters = [];
+  if (pitch) filters.push(`rubberband=pitch=${(2 ** (pitch / 12)).toFixed(6)}:transients=crisp`);
+  filters.push(`loudnorm=I=${TARGET_LUFS}:TP=-1.5:LRA=9`, `aresample=${RATE}`);
+
   run(
     'ffmpeg',
-    ['-v', 'error', '-y', '-i', rawFile,
-      '-af', `loudnorm=I=${TARGET_LUFS}:TP=-1.5:LRA=9,aresample=${RATE}`,
-      '-ac', '2', finalFile],
+    ['-v', 'error', '-y', '-i', rawFile, '-af', filters.join(','), '-ac', '2', finalFile],
     `loudnorm ${character}/${name}`
   );
   fs.rmSync(rawFile, { force: true });
@@ -220,6 +226,7 @@ function synthesize({ character, category, preset, text, params, outDir, name, v
     text,
     engineText,
     params: { ...params },
+    post: pitch ? { pitch_semitones: pitch } : null,
     file: path.relative(root, finalFile).replace(/\\/g, '/'),
     duration: seconds === null ? null : +seconds.toFixed(3),
     textFile: path.relative(root, textFile).replace(/\\/g, '/'),
@@ -263,6 +270,157 @@ if (options.ab === true) {
     });
   }
   console.log(`\nA/B: ${path.relative(root, abDir)} (misma frase, otra voz)`);
+  process.exit(0);
+}
+
+/* ------------------------------------------------------------------ */
+/* --variants: barrido de naturalidad + propuestas de voz              */
+/*                                                                     */
+/* Piper no tiene control de emoción, pero tres perillas mueven la      */
+/* prosodia: noise_scale (variación de la muestra), noise_w (duración   */
+/* de los fonemas) y sentence_silence (pausa entre frases). Un valor    */
+/* bajo en las dos primeras y una pausa larga es exactamente lo que     */
+/* suena «robótico». Este barrido mide esa hipótesis de oído, no la     */
+/* declara ganadora: la elige una persona.                             */
+/* ------------------------------------------------------------------ */
+
+const VARIANT_PROFILES = [
+  { id: 'base', label: 'Base (vigente)', delta: {} },
+  { id: 'prosodia', label: 'Más variación', delta: { noise_scale: 0.08, noise_w: 0.1, sentence_silence: -0.1 } },
+  {
+    id: 'prosodia-fuerte',
+    label: 'Variación alta',
+    delta: { noise_scale: 0.15, noise_w: 0.18, sentence_silence: -0.15, length_scale: -0.03 },
+  },
+  { id: 'pausas-cortas', label: 'Pausas cortas', delta: { noise_scale: 0.1, noise_w: 0.14, sentence_silence: -0.22 } },
+];
+
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+function applyDelta(base, delta) {
+  return {
+    length_scale: +clamp(base.length_scale + (delta.length_scale ?? 0), 0.85, 1.25).toFixed(3),
+    noise_scale: +clamp(base.noise_scale + (delta.noise_scale ?? 0), 0.3, 0.92).toFixed(3),
+    noise_w: +clamp(base.noise_w + (delta.noise_w ?? 0), 0.2, 0.95).toFixed(3),
+    sentence_silence: +clamp(base.sentence_silence + (delta.sentence_silence ?? 0), 0.06, 0.9).toFixed(3),
+  };
+}
+
+if (options.variants === true) {
+  const source = script.categories.find((category) => category.id === 'conversacion');
+  if (!source) fail('el guion no tiene la categoría conversacion');
+  const varDir = path.join(qaRoot, 'variantes');
+  const report = { generatedAt: startedAt, source: source.id, profiles: VARIANT_PROFILES, characters: {}, proposals: [] };
+
+  for (const character of characters) {
+    const voice = casting.voices[character];
+    const text = source.texts?.[character];
+    if (!text) continue;
+    const samples = [];
+    for (const profile of VARIANT_PROFILES) {
+      const params = applyDelta(voice.params, profile.delta);
+      const entry = synthesize({
+        character,
+        category: `variante-${profile.id}`,
+        preset: 'rest',
+        text,
+        params,
+        outDir: path.join(varDir, character),
+        name: profile.id,
+        extra: { variantProfile: profile.id },
+      });
+      samples.push({
+        id: profile.id,
+        label: profile.label,
+        params,
+        file: entry.file,
+        duration: entry.duration,
+        f0_note: null,
+      });
+    }
+    report.characters[character] = { name: voice.name, voice: voice.voice, samples };
+  }
+
+  /* Propuestas de voz: solo lo que la escucha dejó abierto.
+   * - Rafa: el PO oyó mujer; `claude` mide 187 Hz y no sirve para un hombre.
+   * - Doris: `claude` es la única voz femenina es-MX (high) del catálogo.
+   * - Bruno: no queda un tercer hombre en el catálogo; se prueba `ald`
+   *   desplazado +1 y +2 semitonos (FFmpeg rubberband, sin preservar
+   *   formantes en este build) como voz derivada, no como voz nueva.
+   */
+  const propDir = path.join(qaRoot, 'propuestas');
+  const proposals = [
+    {
+      id: 'rafa-ald',
+      character: 'electricista',
+      label: 'Rafa con es_MX-ald-medium (hombre, es-MX)',
+      voice: 'es_MX-ald-medium',
+      pitch: 0,
+      delta: VARIANT_PROFILES[2].delta,
+      note: 'Reemplazo directo: registro masculino medido (148 Hz) y cadena Unlicense.',
+    },
+    {
+      id: 'doris-claude',
+      character: 'doris',
+      label: 'Doris con es_MX-claude-high (mujer, es-MX, high)',
+      voice: 'es_MX-claude-high',
+      pitch: 0,
+      delta: VARIANT_PROFILES[2].delta,
+      note: 'Mejora acento y calidad; libera la atribución CC BY de sharvard.',
+    },
+    {
+      id: 'bruno-ald-1',
+      character: 'bruno',
+      label: 'Bruno con ald desplazado +1 semitono',
+      voice: 'es_MX-ald-medium',
+      pitch: 1,
+      delta: VARIANT_PROFILES[2].delta,
+      note: 'Voz derivada para diferenciarlo de Rafa sin descargar otro modelo.',
+    },
+    {
+      id: 'bruno-ald-2',
+      character: 'bruno',
+      label: 'Bruno con ald desplazado +2 semitonos',
+      voice: 'es_MX-ald-medium',
+      pitch: 2,
+      delta: VARIANT_PROFILES[2].delta,
+      note: 'Más joven; al no preservar formantes puede sonar artificial. Se juzga de oído.',
+    },
+  ];
+
+  for (const proposal of proposals) {
+    const base = casting.voices[proposal.character];
+    const text = source.texts?.[proposal.character];
+    if (!text) continue;
+    const params = applyDelta(base.params, proposal.delta);
+    const entry = synthesize({
+      character: proposal.character,
+      category: 'propuesta',
+      preset: 'rest',
+      text,
+      params,
+      outDir: propDir,
+      name: proposal.id,
+      voiceEntry: {
+        ...base,
+        voice: proposal.voice,
+        speaker: null,
+        post: proposal.pitch ? { pitch_semitones: proposal.pitch } : null,
+        license: { dataset: 'propuesta de casting', datasetLicense: 'ver config/voces-elenco.json', commercial: 'revisar' },
+      },
+      extra: { proposal: proposal.id },
+    });
+    report.proposals.push({
+      ...proposal,
+      params,
+      file: entry.file,
+      duration: entry.duration,
+      voice: proposal.voice,
+    });
+  }
+
+  writeJson(path.join(varDir, 'variantes.json'), report);
+  console.log(`\nVariantes: ${path.relative(root, varDir)} (${characters.length} personajes × ${VARIANT_PROFILES.length} perfiles + ${report.proposals.length} propuestas)`);
   process.exit(0);
 }
 

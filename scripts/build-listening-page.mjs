@@ -76,6 +76,8 @@ const statusText = {
   'en-uso-p1': 'En uso desde P1 · registro en revisión',
   candidata: 'Candidata · sin aprobación',
   aprobada: 'Aprobada',
+  rechazada: 'Rechazada en escucha · reemplazar',
+  'en-ajuste': 'En ajuste · naturalidad',
 };
 
 const categoryOrder = script.categories.map((c) => c.id);
@@ -97,6 +99,9 @@ const abFiles = exists(abDir)
 
 const scene = manifest.scenes?.[0] ?? null;
 const avatarOf = (id) => `storage/blender/characters/${id}/renders/animkit/expr_rest.png`;
+
+const variantsFile = 'storage/qa/elenco-voces/variantes/variantes.json';
+const variants = exists(variantsFile) ? readJson(variantsFile) : null;
 
 /* ------------------------------------------------------------------ */
 /* bloques                                                             */
@@ -197,6 +202,68 @@ const sceneBlock = scene
           )
           .join('\n')}
       </ol>
+    </section>`
+  : '';
+
+const variantsBlock = variants
+  ? `<section class="card" id="naturalidad">
+      <h2>Ajuste de naturalidad</h2>
+      <p class="muted small">La escucha del ${esc(variants.generatedAt?.slice(0, 10) ?? '')} puntuó las cuatro
+        voces con 2: «natural, amigable, corrida y sobre todo nada robótico». Piper no tiene control de
+        emoción, pero tres perillas mueven la prosodia. Estos barridos prueban esa hipótesis sobre la misma
+        frase de conversación: no cambia el texto, solo la perilla.</p>
+      <table>
+        <thead><tr><th>Perfil</th><th class="num">Velocidad</th><th class="num">Variación</th>
+          <th class="num">Fonemas</th><th class="num">Pausa</th></tr></thead>
+        <tbody>
+          ${variants.profiles
+            .map(
+              (p) => `<tr><td>${esc(p.label)}</td>
+                <td class="num">${p.delta?.length_scale ? (p.delta.length_scale > 0 ? '+' : '') + p.delta.length_scale : '—'}</td>
+                <td class="num">${p.delta?.noise_scale ? '+' + p.delta.noise_scale : '—'}</td>
+                <td class="num">${p.delta?.noise_w ? '+' + p.delta.noise_w : '—'}</td>
+                <td class="num">${p.delta?.sentence_silence ? p.delta.sentence_silence : '—'}</td></tr>`
+            )
+            .join('\n')}
+        </tbody>
+      </table>
+      <p class="muted small">«Base» es lo que ya se escuchó arriba. Las variantes se escriben en
+        <code>storage/qa/elenco-voces/variantes/</code>.</p>
+      ${Object.entries(variants.characters ?? {})
+        .map(
+          ([id, ch]) => `<h3 style="margin-top:22px">${esc(ch.name)} <span class="muted small">· ${esc(ch.voice)}</span></h3>
+          <ol class="samples">
+            ${ch.samples
+              .map(
+                (s) => `<li class="sample">
+                  <div class="sample-head"><span class="tag">${esc(s.label)}</span>
+                    <span class="muted small">${secs(s.duration)} · noise ${s.params.noise_scale} ·
+                      fonemas ${s.params.noise_w} · pausa ${s.params.sentence_silence} s ·
+                      velocidad ${s.params.length_scale}</span></div>
+                  <audio controls preload="none" src="${url(s.file)}"></audio>
+                </li>`
+              )
+              .join('\n')}
+          </ol>`
+        )
+        .join('\n')}
+      ${
+        variants.proposals?.length
+          ? `<h3 style="margin-top:26px">Propuestas de voz (decisión pendiente)</h3>
+          <p class="muted small">Cambian la voz del personaje, no solo la perilla. Se juzgan contra la
+            versión vigente que está arriba.</p>
+          ${variants.proposals
+            .map(
+              (p) => `<div class="sample">
+                <div class="sample-head"><span class="tag">${esc(p.label)}</span>
+                  <span class="muted small">${secs(p.duration)}${p.pitch ? ` · ${p.pitch > 0 ? '+' : ''}${p.pitch} st` : ''}</span></div>
+                <p class="small muted">${esc(p.note)}</p>
+                <audio controls preload="none" src="${url(p.file)}"></audio>
+              </div>`
+            )
+            .join('\n')}`
+          : ''
+      }
     </section>`
   : '';
 
@@ -330,10 +397,17 @@ const html = `<!doctype html>
     Generado el ${generated} por <code>scripts/build-listening-page.mjs</code>.</p>
 
   <div class="banner">
-    <strong>Ninguna voz está aprobada.</strong>
-    Esto es material de evaluación, no una pieza publicable ni un testimonio. La aprobación es auditiva:
-    se escucha, se puntúa y se registra abajo. Mientras no haya decisión, las cuatro voces siguen en
-    <em>candidata</em>.
+    <strong>${
+      casting.listening
+        ? `Escucha del ${esc(casting.listening.date)} (${esc(casting.listening.evaluator)}): ninguna voz aprobada.`
+        : 'Ninguna voz está aprobada.'
+    }</strong>
+    ${
+      casting.listening
+        ? `${esc(casting.listening.result)} Las cuatro voces están en revisión: nada de lo que suena acá es una pieza publicable ni un testimonio.`
+        : 'Esto es material de evaluación, no una pieza publicable ni un testimonio.'
+    }
+    La aprobación es auditiva: se escucha, se puntúa y se registra abajo.
   </div>
 
   <section class="card">
@@ -362,6 +436,8 @@ ${summaryRows}
   </section>
 
 ${characterCards}
+
+${variantsBlock}
 
 ${abBlock}
 

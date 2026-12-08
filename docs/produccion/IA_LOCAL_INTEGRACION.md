@@ -175,6 +175,7 @@ cualquiera de las dos fuentes.
 | Métrica de voz | `python tools\verify\voice_metrics.py --selftest` |
 | Métricas por personaje | `python tools\verify\voice_metrics.py --manifest storage\audio\voces\manifest.json --out storage\qa\elenco-voces\metricas-voz.json` |
 | Página de escucha | `node scripts\build-listening-page.mjs` → `storage\qa\elenco-voces\escucha.html` |
+| Variantes de naturalidad | `node scripts\build-voice-cast.mjs --variants` → `storage\qa\elenco-voces\variantes\` |
 | Rostro sincronizado | `& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender\scripts\lipsync_probe.py -- --visemes visemes_servi.json` |
 | Regenerar AnimKit | `& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender\scripts\build_animation_kit.py -- --character electricista --qa` |
 | Imagen de referencia | `tools\open-generative-ai-data\bin\sd-cli.exe -m tools\open-generative-ai-data\models\DreamShaper_8_pruned.safetensors -p "<prompt de marca>" -o ref.png --steps 20` |

@@ -9,6 +9,18 @@
     "note": "TTS neuronal local. Sin servicio, sin API y sin costo. El audio generado no incorpora código del motor (GPL-3.0)."
   },
   "accentPolicy": "El público es peruano. Se prioriza español latino neutro (es-MX / es-419). Las voces peninsulares (es_ES) quedan como candidatas: no se aprueban hasta una escucha comparativa.",
+  "listening": {
+    "date": "2026-12-08",
+    "evaluator": "PO",
+    "material": "storage/qa/elenco-voces/escucha.html (32 muestras + escena de diálogo + 2 A/B)",
+    "result": "Ninguna voz aprobada: las cuatro puntuaron 2/5. Pedido textual: «natural, amigable, corrida y sobre todo nada robótico».",
+    "consequences": [
+      "Rafa no puede conservar es_MX-claude-high: la persona que escuchó percibió una voz de mujer en un personaje hombre.",
+      "Mateo, Doris y Bruno quedan en ajuste de prosodia; el guion no cambia.",
+      "Las variantes de naturalidad y las propuestas de voz están en storage/qa/elenco-voces/variantes/ y se escuchan en la misma página.",
+      "Ninguna voz se declara aprobada hasta una nueva escucha registrada."
+    ]
+  },
   "voices": {
     "electricista": {
       "name": "Rafa",
@@ -26,7 +38,13 @@
         "sentence_silence": 0.3
       },
       "intent": "Ágil y seguro, sin apuro: explica y resuelve.",
-      "status": "en-uso-p1",
+      "status": "rechazada",
+      "listening": {
+        "date": "2026-12-08",
+        "score": 2,
+        "note": "«rafa es hombre pero la voz es de una mujer ademas no se escucha natural»",
+        "decision": "reemplazar la voz"
+      },
       "license": {
         "dataset": "HirCoir/Piper-TTS-Spanish (Hugging Face Space)",
         "datasetLicense": "Apache-2.0",
@@ -36,7 +54,7 @@
       },
       "alternative": {
         "voice": "es_MX-ald-medium",
-        "reason": "Misma variante de español (es-MX) con cadena CC0/Unlicense y registro más grave; se compara por escucha."
+        "reason": "Voz masculina es-MX verificada en disco (148 Hz, cadena Unlicense/CC0). Es la candidata principal tras la escucha del 2026-12-08, que descartó claude por sonar femenina."
       }
     },
     "gasfitero": {
@@ -55,7 +73,13 @@
         "sentence_silence": 0.55
       },
       "intent": "Pausado y metódico: deja respirar la frase y remata seco.",
-      "status": "candidata",
+      "status": "en-ajuste",
+      "listening": {
+        "date": "2026-12-08",
+        "score": 2,
+        "note": "«esta bien la voz pero tiene que escucharse más natural»",
+        "decision": "ajustar prosodia"
+      },
       "license": {
         "dataset": "Propio del autor de la voz (davefx), fine-tune desde nl_BE-rdh-medium",
         "datasetLicense": "CC0 1.0",
@@ -81,7 +105,13 @@
         "sentence_silence": 0.35
       },
       "intent": "Viva y espontánea, con la duda doméstica en primer plano.",
-      "status": "candidata",
+      "status": "en-ajuste",
+      "listening": {
+        "date": "2026-12-08",
+        "score": 2,
+        "note": "«hacerlo más natural y menos robotico»",
+        "decision": "ajustar prosodia"
+      },
       "license": {
         "dataset": "SHARVARD · University of Edinburgh DataShare 10283/574",
         "datasetLicense": "CC BY 3.0",
@@ -107,7 +137,13 @@
         "sentence_silence": 0.3
       },
       "intent": "Rápido y entusiasta, algo atropellado por la emoción.",
-      "status": "candidata",
+      "status": "en-ajuste",
+      "listening": {
+        "date": "2026-12-08",
+        "score": 2,
+        "note": "«hacerlo más natural y menos robotico»",
+        "decision": "ajustar prosodia"
+      },
       "license": {
         "dataset": "rmcpantoja/Ald_Mexican_Spanish_speech_dataset (fine-tune desde rdh, CC0)",
         "datasetLicense": "Unlicense (dominio público)",
