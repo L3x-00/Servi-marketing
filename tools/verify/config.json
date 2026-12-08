@@ -1,0 +1,11 @@
+{
+  "_comentario": "Rutas explicitas opcionales para la suite de verificacion. Valor vacio = autodescubrimiento (tools/, storage/models, Program Files, PATH). Las rutas que la suite descubra quedan en storage/qa/local-ai/resultado.json para copiar aqui si hace falta fijarlas.",
+  "blender": "",
+  "piper": "",
+  "piperVoz": "",
+  "rhubarb": "",
+  "sd": "",
+  "sdModelo": "",
+  "python": "",
+  "animkit": ""
+}
