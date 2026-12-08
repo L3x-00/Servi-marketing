@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-08
+
+- FASE 4.6.4 (refinamiento cartoon y biblioteca de personajes): se creó `blender/scripts/servi/cartoon.py`, toolkit que convierte las bases Quaternius en variantes cartoon — sombreado suave, subsurf selectivo antes del Armature, relajado laplaciano con volumen, puntas de dedos redondeadas, cabeza levemente mayor por pesos, rostro cartoon superpuesto (ojos grandes, cejas, sonrisa, nariz, mejillas) emparentado al hueso Head, y materiales mate.
+- Se creó `blender/scripts/servi/cast.py` (elenco: electricista en producción; gasfitero y técnico en borrador según `PERSONAJES.md`) y `blender/scripts/build_cartoon_cast.py`, que deriva variantes sin escribir los originales, rinde stills de control con `--qa` (turnaround, rostro, mano cerrada con cilindro, saludo y agachado) y registra manifiesto y catálogo.
+- `blender/scripts/p2/build_scene.py` acepta `--worker` (usar la variante cartoon del electricista; rig y nombres de materiales intactos) y `--soft` (fuentes más grandes para sombras suaves).
+- Manifiesto `library/items/servi-cartoon-electricista.json` con `derived_from` y `source_pending` (el índice sigue verde); el builder completa `source`/`sha256`/`bytes` al generar. Entrada añadida a `library/catalog.json`.
+- Documentación de la fase en `docs/produccion/P2C_CARTOON_REFINADO.md`; el índice de documentación registra también el piloto P2.
+- No se consumieron créditos, no se descargaron recursos nuevos, no se publicó nada; los binarios generados viven en `storage/`, fuera de Git.
+
 ## 2026-12-03
 
 - Se instalaron `three@0.187.0`, `@react-three/fiber@9.8.2`, `@remotion/three@4.0.548` y `@types/three@0.187.0` (versiones exactas, 0 vulnerabilidades); Remotion sigue en 4.0.548.

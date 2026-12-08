@@ -52,6 +52,8 @@ canónicos.
 | `produccion/BIBLIOTECA_3D.md` | Biblioteca 3D: estructura, manifiestos, criterios de licencia y calidad. |
 | `produccion/PLATAFORMAS_3D.md` | Investigación de plataformas de recursos 3D y licencias verificadas. |
 | `produccion/CANDIDATOS_BASE_3D.md` | Informe comparativo de personajes base y recomendación. |
+| `produccion/P2_CARTOON_PILOTO.md` | Piloto cartoon P2: electricista, sala modular y línea reutilizable. |
+| `produccion/P2C_CARTOON_REFINADO.md` | FASE 4.6.4: refinamiento cartoon del elenco y biblioteca de personajes Servi. |
 
 ## Otras carpetas del sistema
 
