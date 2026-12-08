@@ -24,6 +24,7 @@ cartoon y guarda la variante AnimKit derivada. Si el rostro no existe
 (`--no-face`), el controlador queda inactivo y todo lo demás sigue.
 """
 import math
+import re
 
 import bpy
 import bmesh
@@ -47,6 +48,13 @@ NOSE = "SRVC_Nose"
 BLINK = "SRVE_LidClosed_{s}"
 MOUTH_OPEN = "SRVE_MouthOpen"
 
+# En el Worker de Modular Men la boca del pack es el BIGOTE: la isla que
+# `cartoon.extract_face_parts` llama «Smile» sale del material del bigote. Ese
+# bigote es la firma del personaje y no puede desaparecer al hablar: en vez de
+# ocultarlo, la abertura se dibuja debajo. En las bases civiles la pieza sí es
+# una boca y se oculta cuando la boca abierta la reemplaza.
+MOUSTACHE_RX = re.compile(r"(?i)(moustache|mustache|bigote)")
+
 
 # --------------------------------------------------------------------------- #
 # utilidades
@@ -69,6 +77,24 @@ def _origin_center(ob):
 
 def _rest_basis(ob):
     return (ob.location.copy(), ob.rotation_euler.copy(), ob.scale.copy())
+
+
+def is_moustache(ob):
+    """¿La pieza «boca» es en realidad el bigote del pack?
+
+    Se decide por el material de las caras que quedaron en la pieza (el mismo
+    criterio con el que `cartoon.extract_face_parts` la clasificó), no por el
+    nombre del objeto: la pieza se llama `SRVC_Smile` en el elenco entero.
+    """
+    if ob is None or ob.type != "MESH" or not ob.material_slots:
+        return False
+    for poly in ob.data.polygons:
+        i = poly.material_index
+        if i < len(ob.material_slots):
+            mat = ob.material_slots[i].material
+            if mat is not None and MOUSTACHE_RX.search(mat.name):
+                return True
+    return False
 
 
 def _set_state(ob, rest, loc=None, rot=None, scale=None):
@@ -132,19 +158,26 @@ def _build_lid(arm, side, eye_ob):
     return ob
 
 
-def _build_mouth_open(arm, smile_ob):
+def _build_mouth_open(arm, smile_ob, below_piece=False):
     """Boca abierta (O de sorpresa / esfuerzo), bajo la línea de sonrisa.
 
     Se deriva del ancho de la sonrisa, pero acotada: una elipse tan alta como
     ancha llenaba media cara en los rostros pequeños del elenco civil.
+
+    Con `below_piece` (bigote del pack) la abertura va debajo del borde
+    inferior del bigote: el bigote se queda puesto y la boca se lee igual.
     """
     c = smile_ob.matrix_world.translation.copy()
     span = max(smile_ob.dimensions.x, 0.06)
     depth = max(smile_ob.dimensions.y, 0.004)
     rx = 0.26 * span
     rz = 0.52 * rx
-    ob = mk.ellipsoid(MOUTH_OPEN, (c.x, c.y - 0.5 * depth - 0.0012,
-                                  c.z - 0.30 * rz - 0.002),
+    if below_piece:
+        h = max(smile_ob.dimensions.z, 0.004)
+        z0 = c.z - 0.5 * h - rz - 0.0015
+    else:
+        z0 = c.z - 0.30 * rz - 0.002
+    ob = mk.ellipsoid(MOUTH_OPEN, (c.x, c.y - 0.5 * depth - 0.0012, z0),
                       (rx, 0.0035, rz), segs=20, rings=12,
                       material=M.pbr("SRVE_MouthOpenMat", "#331B16", rough=0.50))
     mk.subsurf(ob, 1)
@@ -197,6 +230,7 @@ class FaceController:
         self.warned = False
         self.parts = {}
         self.rest = {}
+        self.smile_is_moustache = False
         self._collect(warn=warn)
 
     # -- piezas ----------------------------------------------------------- #
@@ -221,6 +255,7 @@ class FaceController:
             return
         self.parts = {"brow": brow, "eyes": eyes, "smile": smile,
                       "cheeks": cheeks, "lids": lids, "mouth": mouth}
+        self.smile_is_moustache = is_moustache(smile)
         self.ok = True
 
     def ensure_extras(self):
@@ -234,9 +269,13 @@ class FaceController:
                                                    self.parts["eyes"][s][0])
                 changed = True
         if self.parts["mouth"] is None:
-            self.parts["mouth"] = _build_mouth_open(self.arm,
-                                                    self.parts["smile"])
+            self.parts["mouth"] = _build_mouth_open(
+                self.arm, self.parts["smile"],
+                below_piece=self.smile_is_moustache)
             changed = True
+            if self.smile_is_moustache:
+                print("@@EXPR@@", "boca: el bigote del pack se conserva; "
+                      "la abertura va debajo")
         if changed:
             bpy.context.view_layer.update()
             print("@@EXPR@@", "piezas de intercambio creadas: párpados + boca abierta")
@@ -329,7 +368,8 @@ class FaceController:
 
         # sonrisa / boca abierta
         smile = self.parts["smile"]
-        show_smile = mouth_mode != "open" and not p.get("hide_smile")
+        show_smile = (mouth_mode != "open" or self.smile_is_moustache) \
+            and not p.get("hide_smile")
         if "smile" in p and isinstance(p["smile"], dict):
             sc = float(p["smile"].get("scale", 1.0))
             _set_state(smile, self.rest[smile.name], scale=(sc, sc, sc))

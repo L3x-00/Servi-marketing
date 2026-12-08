@@ -131,7 +131,7 @@ def main():
         print("@@ERROR@@", '  blender -b -P blender/scripts/build_animation_kit.py -- --character electricista --qa')
         return
 
-    out_dir = arg("--out") or os.path.join(REPO, "storage", "qa", "local-ai", "labios")
+    out_dir = os.path.abspath(arg("--out") or os.path.join(REPO, "storage", "qa", "local-ai", "labios"))
     os.makedirs(out_dir, exist_ok=True)
     n_stills = int(arg("--stills", "6"))
 

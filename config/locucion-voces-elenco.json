@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "note": "Guion de prueba del casting vocal (FASE 4.8, punto 2). Cubre las nueve situaciones de la especificación: conversación, pregunta, sorpresa, alegría, explicación de servicio, humor, pausas, pronunciación de Servi y diálogo entre personajes. Es material de evaluación de voces, no una pieza publicable: ninguna línea promete precios, plazos ni cobertura.",
+  "prefix": "elenco",
+  "outputDir": "storage/audio/voces",
+  "qaDir": "storage/qa/elenco-voces",
+  "lexicon": "config/locucion-lexicon.json",
+  "characters": ["electricista", "gasfitero", "doris", "bruno"],
+  "categories": [
+    {
+      "id": "conversacion",
+      "label": "Conversación normal",
+      "preset": "rest",
+      "prosody": {},
+      "texts": {
+        "electricista": "Buenas tardes, ¿en qué te puedo ayudar? Cuéntame qué está pasando con la instalación.",
+        "gasfitero": "Buenas. Soy el que va a revisar la fuga. ¿Me dejas ver debajo del lavadero?",
+        "doris": "Hola, buenas tardes. Perdón, ¿me puedes ayudar con algo?",
+        "bruno": "Buenas, ¿qué tal? Justo estaba viendo el caño de la cocina."
+      }
+    },
+    {
+      "id": "pregunta",
+      "label": "Pregunta",
+      "preset": "focus",
+      "prosody": { "length_scale": 0.97 },
+      "texts": {
+        "electricista": "¿Desde cuándo te pasa? ¿Salta el breaker cuando enchufas algo en particular?",
+        "gasfitero": "¿Gotea todo el día o solo cuando abres el caño?",
+        "doris": "¿Y eso cuánto tarda? ¿Me lo puedes dejar andando hoy?",
+        "bruno": "¿Puedo hacerlo yo mismo o me va a salir más caro después?"
+      }
+    },
+    {
+      "id": "sorpresa",
+      "label": "Sorpresa",
+      "preset": "surprise",
+      "prosody": { "length_scale": 0.93, "sentence_silence": 0.25 },
+      "texts": {
+        "electricista": "¿Se quemó el cable entero? Eso no lo esperaba.",
+        "gasfitero": "Ah, mirá vos. Esta junta está partida por dentro.",
+        "doris": "¿Cómo que hay que romper la pared? ¡No puede ser!",
+        "bruno": "¡No me digas que era solo eso!"
+      }
+    },
+    {
+      "id": "alegria",
+      "label": "Alegría",
+      "preset": "happy",
+      "prosody": { "length_scale": 0.95 },
+      "texts": {
+        "electricista": "Listo, ya está funcionando. Me alegra dejarte la casa tranquila.",
+        "gasfitero": "Quedó seco. Pruébalo tranquilo, ya no debería soltar ni una gota.",
+        "doris": "¡Ya salió agua caliente! Qué alegría, en serio, gracias.",
+        "bruno": "¡Sí! Quedó perfecto. Ya me veo cocinando tranquilo."
+      }
+    },
+    {
+      "id": "servicio",
+      "label": "Explicación de un servicio",
+      "preset": "rest",
+      "prosody": { "length_scale": 1.04, "sentence_silence": 0.5 },
+      "texts": {
+        "electricista": "Reviso la instalación, ubico la falla y te explico qué se puede hacer. Si hay que cambiar el cableado, se coordina una visita.",
+        "gasfitero": "Primero cierro el paso, después cambio la pieza. Si la tubería está vieja, te digo qué conviene hacer y qué no.",
+        "doris": "Es que se fue la luz de golpe y no sé si es el breaker o algo peor.",
+        "bruno": "Se filtra agua abajo del lavaplatos y ya puse un balde. No sé si aguanta hasta mañana."
+      }
+    },
+    {
+      "id": "humor",
+      "label": "Situación humorística",
+      "preset": "happy",
+      "prosody": { "length_scale": 0.96 },
+      "texts": {
+        "electricista": "Si el foco parpadea, no es que esté saludando: quiere que lo cambien.",
+        "gasfitero": "Si sigue goteando después de esto, no era la junta: era la casa.",
+        "doris": "Miré el tablero y le hablé, pero no reaccionó.",
+        "bruno": "Yo ya tenía el plan: cinta, un balde y fe. No funcionó."
+      }
+    },
+    {
+      "id": "pausas",
+      "label": "Pausas y reacciones",
+      "preset": "rest",
+      "prosody": { "length_scale": 1.02, "sentence_silence": 0.4 },
+      "texts": {
+        "electricista": "A ver... déjame revisar el tablero. ...Ya está. Era el breaker, no el cableado.",
+        "gasfitero": "Espérate... ...escucha eso. Ahí está la fuga.",
+        "doris": "A ver... creo que... sí, ahí está el problema. ...¿O no?",
+        "bruno": "Espera, espera... ...ya. Ahora sí, se escucha algo raro."
+      }
+    },
+    {
+      "id": "servi",
+      "label": "Servi y términos locales",
+      "preset": "rest",
+      "prosody": {},
+      "texts": {
+        "electricista": "Servi. Así se llama la aplicación donde puedes encontrar a alguien que te ayude con la instalación.",
+        "gasfitero": "En Servi puedes pedir el servicio y ver quién está disponible cerca.",
+        "doris": "Me dijeron que en Servi encuentro gente del oficio. ¿Cómo funciona?",
+        "bruno": "Un amigo me pasó el dato de Servi, dice que ahí se publican los servicios."
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "dialogo-se-fue-la-luz",
+      "label": "Doris y Rafa · se fue la luz",
+      "note": "Prueba de conversación entre dos personajes con el mismo motor y dos voces. Es el germen del anuncio del punto 3; todavía no es una pieza publicable.",
+      "lines": [
+        {
+          "character": "doris",
+          "text": "¿Aló? ¿Rafa? Se fue la luz en toda la casa.",
+          "pause": 0.45
+        },
+        {
+          "character": "electricista",
+          "text": "No te muevas, ya estoy yendo. Revisa si el breaker está abajo.",
+          "pause": 0.55
+        },
+        {
+          "character": "doris",
+          "text": "Está abajo. ¿Lo subo?",
+          "pause": 0.4
+        },
+        {
+          "character": "electricista",
+          "text": "Súbelo una vez y cuéntame si vuelve a saltar.",
+          "pause": 0.3
+        }
+      ]
+    }
+  ]
+}

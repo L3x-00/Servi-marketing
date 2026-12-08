@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "note": "Casting vocal del elenco narrativo. Cada entrada se identifica por el id de la ficha 3D (blender/scripts/servi/cast.py): un personaje, una voz. Los parámetros de síntesis son el punto de partida reproducible; se ajustan por escucha, no por suposición. La evidencia de licencia y los valores medidos viven en docs/produccion/VOCES_ELENCO.md.",
+  "engine": {
+    "name": "piper",
+    "binary": "tools/piper/Scripts/piper.exe",
+    "fallback": "python -m piper",
+    "note": "TTS neuronal local. Sin servicio, sin API y sin costo. El audio generado no incorpora código del motor (GPL-3.0)."
+  },
+  "accentPolicy": "El público es peruano. Se prioriza español latino neutro (es-MX / es-419). Las voces peninsulares (es_ES) quedan como candidatas: no se aprueban hasta una escucha comparativa.",
+  "voices": {
+    "electricista": {
+      "name": "Rafa",
+      "role": "electricista",
+      "voice": "es_MX-claude-high",
+      "language": "es-MX",
+      "espeak": "es-419",
+      "quality": "high",
+      "sampleRate": 22050,
+      "speaker": null,
+      "params": {
+        "length_scale": 0.98,
+        "noise_scale": 0.667,
+        "noise_w": 0.8,
+        "sentence_silence": 0.3
+      },
+      "intent": "Ágil y seguro, sin apuro: explica y resuelve.",
+      "status": "en-uso-p1",
+      "license": {
+        "dataset": "HirCoir/Piper-TTS-Spanish (Hugging Face Space)",
+        "datasetLicense": "Apache-2.0",
+        "commercial": "si",
+        "attribution": null,
+        "evidence": "https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_MX/claude/high/MODEL_CARD"
+      },
+      "alternative": {
+        "voice": "es_MX-ald-medium",
+        "reason": "Misma variante de español (es-MX) con cadena CC0/Unlicense y registro más grave; se compara por escucha."
+      }
+    },
+    "gasfitero": {
+      "name": "Mateo",
+      "role": "gasfitero",
+      "voice": "es_ES-davefx-medium",
+      "language": "es-ES",
+      "espeak": "es",
+      "quality": "medium",
+      "sampleRate": 22050,
+      "speaker": null,
+      "params": {
+        "length_scale": 1.1,
+        "noise_scale": 0.5,
+        "noise_w": 0.333,
+        "sentence_silence": 0.55
+      },
+      "intent": "Pausado y metódico: deja respirar la frase y remata seco.",
+      "status": "candidata",
+      "license": {
+        "dataset": "Propio del autor de la voz (davefx), fine-tune desde nl_BE-rdh-medium",
+        "datasetLicense": "CC0 1.0",
+        "commercial": "si",
+        "attribution": null,
+        "evidence": "docs/produccion/VOZ_DAVEFX_MODEL_CARD.md"
+      },
+      "alternative": null
+    },
+    "doris": {
+      "name": "Doris",
+      "role": "clienta",
+      "voice": "es_ES-sharvard-medium",
+      "language": "es-ES",
+      "espeak": "es",
+      "quality": "medium",
+      "sampleRate": 22050,
+      "speaker": 1,
+      "params": {
+        "length_scale": 1.0,
+        "noise_scale": 0.667,
+        "noise_w": 0.8,
+        "sentence_silence": 0.35
+      },
+      "intent": "Viva y espontánea, con la duda doméstica en primer plano.",
+      "status": "candidata",
+      "license": {
+        "dataset": "SHARVARD · University of Edinburgh DataShare 10283/574",
+        "datasetLicense": "CC BY 3.0",
+        "commercial": "si-con-atribucion",
+        "attribution": "Voz sintética generada con Piper a partir de es_ES-sharvard-medium; el corpus SHARVARD (University of Edinburgh, DataShare 10283/574) se distribuye bajo CC BY 3.0.",
+        "evidence": "https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_ES/sharvard/medium/MODEL_CARD"
+      },
+      "alternative": null
+    },
+    "bruno": {
+      "name": "Bruno",
+      "role": "cliente",
+      "voice": "es_MX-ald-medium",
+      "language": "es-MX",
+      "espeak": "es-419",
+      "quality": "medium",
+      "sampleRate": 22050,
+      "speaker": null,
+      "params": {
+        "length_scale": 0.95,
+        "noise_scale": 0.5,
+        "noise_w": 0.333,
+        "sentence_silence": 0.3
+      },
+      "intent": "Rápido y entusiasta, algo atropellado por la emoción.",
+      "status": "candidata",
+      "license": {
+        "dataset": "rmcpantoja/Ald_Mexican_Spanish_speech_dataset (fine-tune desde rdh, CC0)",
+        "datasetLicense": "Unlicense (dominio público)",
+        "commercial": "si",
+        "attribution": null,
+        "evidence": "https://huggingface.co/rhasspy/piper-voices/raw/main/es/es_MX/ald/medium/MODEL_CARD"
+      },
+      "alternative": {
+        "voice": "es_MX-claude-high",
+        "reason": "Único otro es-MX en disco; registro más agudo. Se compara por escucha si la voz de Rafa cambia."
+      }
+    }
+  }
+}

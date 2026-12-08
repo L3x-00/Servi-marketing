@@ -144,6 +144,12 @@ real.
 
 Micro-actuación, reglas:
 
+- **Bigote**: en el `Worker` de Modular Men la pieza «boca» extraída del pack es
+  el bigote (material `Moustache`). `apply()` **no** la oculta al abrir la boca:
+  `SRVE_MouthOpen` se genera debajo (`below_piece`), así el bigote no
+  desaparece al hablar. En las bases civiles la pieza es una boca real y sí se
+  oculta cuando la boca abierta la reemplaza.
+
 - **Parpadeo**: cada **2–4 s** por plano; cierre exacto de 2–4 frames
   (`ex.blink(frame, close=3, back="focus")`); nunca durante el gesto pico
   (ocultaría la reacción), sí durante esperas y pausas.

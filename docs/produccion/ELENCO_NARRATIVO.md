@@ -83,35 +83,39 @@ con puntas redondeadas y rostro de lectura 2D. Lo que los distingue es la
 
 ## 3. Personalidad y voz
 
-La voz propuesta ordena la actuación; todavía **no** está validada
-auditivamente (eso es el punto 2). La columna «voz» es el punto de partida del
-casting, no una decisión cerrada.
+La voz está implementada y medida; **falta la aprobación auditiva** (la firma
+una persona, no un agente). Detalle completo, licencias, mediciones y protocolo
+de escucha: `docs/produccion/VOCES_ELENCO.md`.
 
-| Personaje | Personalidad | Voz Piper propuesta | Estado de la voz |
-|---|---|---|---|
-| Rafa | Profesional, seguro, cercano, resolutivo. Explica simple y transmite confianza. | `es_MX-claude-high` | Usada en P1; cadena Apache-2.0 documentada |
-| Mateo | Experimentado, paciente, metódico. Habla pausado, humor discreto. | `es_ES-davefx-medium` | Cadena CC0 verificada (`VOZ_DAVEFX_MODEL_CARD.md`) |
-| Doris | Expresiva, práctica, espontánea. Encarna la duda cotidiana del cliente. | `es_ES-sharvard-medium` | **Candidata**: licencia y acento por verificar |
-| Bruno | Curioso, entusiasta, algo improvisador, divertido sin ser torpe. | `es_MX-ald-medium` | **Candidata**: licencia y acento por verificar |
+| Personaje | Personalidad | Voz | Licencia | F0 mediana | Estado |
+|---|---|---|---|---|---|
+| Rafa | Profesional, seguro, cercano, resolutivo. Explica simple y transmite confianza. | `es_MX-claude-high` | Apache-2.0 | 184 Hz | En uso desde P1; registro en revisión |
+| Mateo | Experimentado, paciente, metódico. Habla pausado, humor discreto. | `es_ES-davefx-medium` | CC0 1.0 | 117 Hz | Candidata (acento peninsular) |
+| Doris | Expresiva, práctica, espontánea. Encarna la duda cotidiana del cliente. | `es_ES-sharvard-medium` (speaker 1) | CC BY 3.0 · atribución | 203 Hz | Candidata (acento peninsular) |
+| Bruno | Curioso, entusiasta, algo improvisador, divertido sin ser torpe. | `es_MX-ald-medium` | Unlicense (dominio público) | 147 Hz | Candidata |
 
-Criterio de acento: el público es peruano; se prioriza un español neutro
-latino. Las voces peninsulares (`davefx`, `sharvard`) se evalúan antes de
-aprobarse y, si el acento resta credibilidad, se cambia la voz, no el guion.
+Criterio de acento: el público es peruano y se prioriza español latino neutro.
+Las voces peninsulares (`davefx`, `sharvard`) se evalúan antes de aprobarse; si
+el acento resta credibilidad, se cambia la voz, no el guion. La única alternativa
+femenina latina del catálogo oficial es `es_AR-daniela-high` (acento argentino,
+dataset CC BY-SA 4.0): documentada, no adoptada.
 
-### Ritmo por personaje (punto de partida, a ajustar de oído)
+### Ritmo por personaje (parámetros vigentes)
 
-Parámetros de Piper (`length_scale` = velocidad, `noise_scale` = variación,
-`noise_w` = cadencia, `sentence_silence` = pausa entre frases):
+`config/voces-elenco.json`. `length_scale` = velocidad (mayor = más lento),
+`noise_scale`/`noise_w` = variación y cadencia, `sentence_silence` = pausa entre
+frases. Los valores de ruido respetan el ajuste recomendado por cada modelo.
 
 | Personaje | `length_scale` | `noise_scale` | `noise_w` | `sentence_silence` | Intención |
 |---|---|---|---|---|---|
-| Rafa | 0,98 | 0,667 | 0,80 | 0,30 | Ágil, seguro, sin apuro |
-| Mateo | 1,10 | 0,600 | 0,85 | 0,55 | Pausado, deja respirar la frase |
-| Doris | 1,00 | 0,700 | 0,75 | 0,35 | Vivo, con energía cotidiana |
-| Bruno | 0,95 | 0,750 | 0,70 | 0,30 | Rápido, entusiasta, algo atropellado |
+| Rafa | 0,98 | 0,667 | 0,80 | 0,30 s | Ágil, seguro, sin apuro |
+| Mateo | 1,10 | 0,500 | 0,333 | 0,55 s | Pausado, deja respirar la frase |
+| Doris | 1,00 | 0,667 | 0,80 | 0,35 s | Vivo, con energía cotidiana |
+| Bruno | 0,95 | 0,500 | 0,333 | 0,30 s | Rápido, entusiasta, algo atropellado |
 
-Son hipótesis de trabajo: se validan con muestras A/B y se registran los
-valores definitivos junto al audio de cada campaña.
+Piper no tiene control de emoción: la actuación sale del texto, la velocidad, la
+pausa y la expresión facial del AnimKit. El guion de prueba de las nueve
+situaciones vive en `config/locucion-voces-elenco.json`.
 
 ### Cómo habla cada uno
 
@@ -211,6 +215,10 @@ Stills de control en `storage/blender/characters/<id>/renders/` (variante) y
   procedural (`add_smile`) y la boca abierta una elipse acotada al 26 % del
   ancho de la sonrisa. En primeros planos extremos se nota el trazo; en plano
   medio y en 1080 × 1920 funciona.
+- **Rafa y Mateo hablan con bigote**: su pieza «boca» del pack es el bigote
+  (`Moustache`). Al abrir la boca no se oculta: la abertura se dibuja debajo
+  (`servi.expressions.is_moustache`). Antes de la corrección el bigote
+  desaparecía al hablar.
 - **Cuello largo**: es la proporción del pack (también en Rafa, donde el
   cuello queda tapado por el cuello de la camisa). No se corrige por
   escalado para no romper los pesos.
@@ -230,5 +238,5 @@ Stills de control en `storage/blender/characters/<id>/renders/` (variante) y
 | AnimKit construido | Hecho: 4 de 4 |
 | Stills de control | Hecho: variante + expresiones por personaje |
 | Revisión artística de Mateo, Doris y Bruno | **Pendiente** (siguen en `manual`) |
-| Casting vocal y muestras | Punto 2 |
-| Licencias de `sharvard` y `ald` | Punto 2, antes de uso comercial |
+| Casting vocal, muestras y cadena de labios | Construido y medido (`VOCES_ELENCO.md`) |
+| Aprobación auditiva de las voces | **Pendiente (humano)** |

@@ -33,10 +33,11 @@ reinstalar lo que ya funciona, no modificar entregas aprobadas (FASE 4.6.4 y
 
 | Herramienta | Dónde vive | La llama | Entrada | Salida | Papel |
 |---|---|---|---|---|---|
-| Piper 1.9 | `tools/piper/` (o `python -m piper`) | suite T1, `scripts/build-voice.mjs` | texto UTF-8 | WAV | voz local en español (DaveFX) |
-| Rhubarb Lip Sync 1.14 | `tools/rhubarb/` | suite T2 | WAV | JSON `mouthCues` (Preston Blair) | sincronía de labios |
-| `rhubarb_to_servi.py` | `tools/verify/` | suite T3 | JSON Rhubarb | timeline Servi (presets + boca) | traducción visemática |
-| `lipsync_probe.py` | `blender/scripts/` | suite T4 | timeline Servi + AnimKit | stills + `.blend` derivado | la voz conduce la cara |
+| Piper 1.9 | `tools/piper/` (o `python -m piper`) | suite T1, `scripts/build-voice.mjs`, `scripts/build-voice-cast.mjs` | texto UTF-8 | WAV | voz local en español |
+| Rhubarb Lip Sync 1.14 | `tools/rhubarb/` | suite T2, `scripts/build-voice-cast.mjs --lipsync` | WAV | JSON `mouthCues` (Preston Blair) | sincronía de labios |
+| `rhubarb_to_servi.py` | `tools/verify/` | suite T3, `build-voice-cast.mjs --lipsync` | JSON Rhubarb | timeline Servi (presets + boca) | traducción visemática |
+| `voice_metrics.py` | `tools/verify/` | humano / documentación | WAV (+ texto) | F0 (YIN), voz sonora, ritmo | medición objetiva del casting |
+| `lipsync_probe.py` | `blender/scripts/` | suite T4, `build-voice-cast` (manual) | timeline Servi + AnimKit | stills + `.blend` derivado | la voz conduce la cara |
 | stable-diffusion.cpp | `tools/` (sd-cli/sd.exe, CUDA 12) | suite T5 | prompt + DreamShaper 8 | PNG | imagen local |
 | Blender 5.2 | `C:\Program Files\...` | T4, builders FASE 4.x | scripts Python | `.blend`, PNG | motor 3D del personaje |
 | Remotion + FFmpeg | `remotion/` + PATH | T6, `scripts/render-video.mjs` | assets + audio | MP4 9:16 | edición y master |
@@ -166,7 +167,12 @@ cualquiera de las dos fuentes.
 | Verificar toda la cadena | `powershell -ExecutionPolicy Bypass -File tools\verify\verify.ps1` |
 | Voz de una línea | `tools\piper\Scripts\piper.exe -m tools\piper\voices\es_ES-davefx-medium.onnx -i in.txt -f out.wav` |
 | Visemas (español) | `tools\rhubarb\Rhubarb-Lip-Sync-1.14.0-Windows\rhubarb.exe -f json -o labios.json -r phonetic voz.wav` |
-| Timeline Servi | `python tools\verify\rhubarb_to_servi.py --in labios.json --out visemes_servi.json --fps 30` |
+| Timeline Servi | `python tools\verify\rhubarb_to_servi.py --in labios.json --out visemes_servi.json --fps 30 [--preset happy]` |
+| Voces del elenco (estado) | `node scripts\build-voice-cast.mjs --check` |
+| Muestras del elenco | `node scripts\build-voice-cast.mjs` |
+| Visemas de las muestras | `node scripts\build-voice-cast.mjs --lipsync` |
+| A/B de casting | `node scripts\build-voice-cast.mjs --ab` |
+| Métrica de voz | `python tools\verify\voice_metrics.py --selftest` |
 | Rostro sincronizado | `& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender\scripts\lipsync_probe.py -- --visemes visemes_servi.json` |
 | Regenerar AnimKit | `& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b -P blender\scripts\build_animation_kit.py -- --character electricista --qa` |
 | Imagen de referencia | `tools\open-generative-ai-data\bin\sd-cli.exe -m tools\open-generative-ai-data\models\DreamShaper_8_pruned.safetensors -p "<prompt de marca>" -o ref.png --steps 20` |

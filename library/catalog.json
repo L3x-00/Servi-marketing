@@ -990,12 +990,12 @@
         "attribution_required": false,
         "share_alike": false,
         "credit": "Quaternius (CC0)",
-        "notes": "Derivado de servi-cartoon-electricista (Worker de Modular Men, CC0). Ni el original ni la variante cartoon se modifican."
+        "notes": "Derivado de servi-cartoon-electricista (base CC0 del pack modular-men). Ni el original ni la variante cartoon se modifican."
       },
       "derived_from": "servi-cartoon-electricista",
       "files": {
         "source": "quaternius/modular-men/variants/Servi-Electricista-AnimKit.blend",
-        "sha256": "75d19d5fde10321670791e256e6709ac7bc7ac36ee5c177e2310bddd6a95a04e",
+        "sha256": "3ee2fae3116508b98cdd46d8d19190ba25cac3a690ba90445a181e75d7221e7a",
         "bytes": 10627327,
         "format": "blend",
         "generated_by": "blender/scripts/build_animation_kit.py --character electricista"
@@ -1118,10 +1118,11 @@
           "personaje"
         ],
         "campaigns": [
+          "p2-cartoon-electricista",
           "p3-gag-pilotos"
         ]
       },
-      "notes": "Variante AnimKit del electricista cartoon (FASE 4.7): expresiones faciales keyframables (presets blink, focus, happy, oops, proud, rest, surprise) con parpadeo e intercambio de boca, y 12 clips de actuación SRV_* como Acciones reutilizables por NLA. Las 24 acciones del pack Quaternius se conservan. El builder completa source/sha256/bytes al generar."
+      "notes": "Variante AnimKit de Rafa (Electricista, FASE 4.7 · 4.8): expresiones faciales keyframables (presets blink, focus, happy, oops, proud, rest, surprise) con parpadeo e intercambio de boca, y 12 clips de actuación SRV_* como Acciones reutilizables por NLA. Las 24 acciones del pack Quaternius se conservan. El builder completa source/sha256/bytes al generar."
     },
     {
       "id": "servi-anim-kit-gasfitero",
@@ -1149,7 +1150,7 @@
       "derived_from": "servi-cartoon-gasfitero",
       "files": {
         "source": "quaternius/modular-men/variants/Servi-Gasfitero-AnimKit.blend",
-        "sha256": "997f8d0ba02f20846674ce674ffe698399889b464b3d5b8bee57b0df679ad5ac",
+        "sha256": "4c5e7e83a97ded82f98496ca8bd02885781496cf99465fc6131cead34c61f26e",
         "bytes": 10664115,
         "format": "blend",
         "generated_by": "blender/scripts/build_animation_kit.py --character gasfitero"
