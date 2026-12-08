@@ -61,3 +61,28 @@ output/voiceovers/
 output/image-references/
 output/thumbnails/
 output/publication-packages/
+
+# Herramientas locales de producción IA
+/tools/Open-Generative-AI/
+/tools/open-generative-ai-data/
+/tools/piper/
+/tools/rhubarb/
+
+# Archivos generados durante las pruebas
+/storage/qa/local-ai/
+
+# Modelos de inteligencia artificial
+*.onnx
+*.safetensors
+*.gguf
+*.ckpt
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Cache de Python
+__pycache__/
+*.pyc
+*.pyo

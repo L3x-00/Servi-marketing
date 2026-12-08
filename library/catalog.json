@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-07",
   "count": 13,
   "items": [
     {
@@ -658,20 +658,100 @@
         "engine": "Blender 5.x / EEVEE"
       },
       "clips": [
-        {"name": "SRV_idle_breathe", "frames": 96, "peak": 22, "label": "Idle con respiración", "use": "esperas, fondos, loops de espera"},
-        {"name": "SRV_wave_welcome", "frames": 66, "peak": 18, "label": "Saludo de bienvenida", "use": "apertura, presentar al técnico"},
-        {"name": "SRV_thumbs_up", "frames": 42, "peak": 14, "label": "Pulgar arriba", "use": "cierre de trabajo bien hecho"},
-        {"name": "SRV_inspect_tool", "frames": 96, "peak": 28, "label": "Inspección de herramienta", "use": "beat de trabajo, pausa activa"},
-        {"name": "SRV_tap_fix", "frames": 36, "peak": 12, "label": "Golpecito técnico", "use": "gag: mantenimiento percusivo"},
-        {"name": "SRV_react_surprise", "frames": 30, "peak": 6, "label": "Reacción de sorpresa", "use": "respuesta a gag o encendido"},
-        {"name": "SRV_react_shrug", "frames": 54, "peak": 20, "label": "Encogido cómico", "use": "«no funcionó», pausa de risa"},
-        {"name": "SRV_celebrate_win", "frames": 54, "peak": 16, "label": "Celebración con salto", "use": "payoff del problema resuelto"},
-        {"name": "SRV_present_open", "frames": 48, "peak": 24, "label": "Presentar el resultado", "use": "mostrar el antes/después"},
-        {"name": "SRV_bow_thanks", "frames": 48, "peak": 22, "label": "Venia de gracias", "use": "cierre amable, agradecimiento"},
-        {"name": "SRV_look_around", "frames": 66, "peak": 24, "label": "Mirar alrededor", "use": "búsqueda, comedia de espera"},
-        {"name": "SRV_dust_hands", "frames": 42, "peak": 18, "label": "Limpiarse las manos", "use": "«listo para lo siguiente»"}
+        {
+          "name": "SRV_idle_breathe",
+          "frames": 96,
+          "peak": 22,
+          "label": "Idle con respiración",
+          "use": "esperas, fondos, loops de espera"
+        },
+        {
+          "name": "SRV_wave_welcome",
+          "frames": 66,
+          "peak": 18,
+          "label": "Saludo de bienvenida",
+          "use": "apertura, presentar al técnico"
+        },
+        {
+          "name": "SRV_thumbs_up",
+          "frames": 42,
+          "peak": 14,
+          "label": "Pulgar arriba",
+          "use": "cierre de trabajo bien hecho"
+        },
+        {
+          "name": "SRV_inspect_tool",
+          "frames": 96,
+          "peak": 28,
+          "label": "Inspección de herramienta",
+          "use": "beat de trabajo, pausa activa"
+        },
+        {
+          "name": "SRV_tap_fix",
+          "frames": 36,
+          "peak": 12,
+          "label": "Golpecito técnico",
+          "use": "gag: mantenimiento percusivo"
+        },
+        {
+          "name": "SRV_react_surprise",
+          "frames": 30,
+          "peak": 6,
+          "label": "Reacción de sorpresa",
+          "use": "respuesta a gag o encendido"
+        },
+        {
+          "name": "SRV_react_shrug",
+          "frames": 54,
+          "peak": 20,
+          "label": "Encogido cómico",
+          "use": "«no funcionó», pausa de risa"
+        },
+        {
+          "name": "SRV_celebrate_win",
+          "frames": 54,
+          "peak": 16,
+          "label": "Celebración con salto",
+          "use": "payoff del problema resuelto"
+        },
+        {
+          "name": "SRV_present_open",
+          "frames": 48,
+          "peak": 24,
+          "label": "Presentar el resultado",
+          "use": "mostrar el antes/después"
+        },
+        {
+          "name": "SRV_bow_thanks",
+          "frames": 48,
+          "peak": 22,
+          "label": "Venia de gracias",
+          "use": "cierre amable, agradecimiento"
+        },
+        {
+          "name": "SRV_look_around",
+          "frames": 66,
+          "peak": 24,
+          "label": "Mirar alrededor",
+          "use": "búsqueda, comedia de espera"
+        },
+        {
+          "name": "SRV_dust_hands",
+          "frames": 42,
+          "peak": 18,
+          "label": "Limpiarse las manos",
+          "use": "«listo para lo siguiente»"
+        }
       ],
-      "expressions": ["rest", "happy", "proud", "surprise", "focus", "oops", "blink"],
+      "expressions": [
+        "rest",
+        "happy",
+        "proud",
+        "surprise",
+        "focus",
+        "oops",
+        "blink"
+      ],
       "previews": "characters/electricista/animkit",
       "use": {
         "roles": [
@@ -695,7 +775,7 @@
         "url": "https://quaternius.com/packs/modularmen.html",
         "author": "Quaternius (base CC0) · refinamiento Servi",
         "project": "Servi-marketing FASE 4.6.4",
-        "downloaded_at": "2026-12-08"
+        "downloaded_at": "2026-12-07"
       },
       "license": {
         "name": "CC0 1.0",
@@ -710,17 +790,18 @@
       },
       "derived_from": "cc0-quaternius-modular-men",
       "files": {
-        "source_pending": "quaternius/modular-men/variants/Servi-Electricista-Cartoon.blend",
+        "source": "quaternius/modular-men/variants/Servi-Electricista-Cartoon.blend",
+        "sha256": "05ed96a19bad999692225b83450d82a816fb1de1c66042965ec9c3798345f975",
+        "bytes": 6562971,
         "format": "blend",
         "generated_by": "blender/scripts/build_cartoon_cast.py --character electricista"
       },
       "technical": {
-        "tris": null,
-        "materials": 11,
-        "textures": 0,
+        "tris": 84336,
+        "base_tris": 3088,
+        "materials": 38,
         "bones": 62,
-        "shape_keys": 0,
-        "height_m": 1.84,
+        "height_m": 1.861,
         "rigged": true,
         "faces": true,
         "hands": true,
@@ -738,7 +819,7 @@
           "p2-cartoon-electricista"
         ]
       },
-      "notes": "Variante cartoon del Worker (Modular Men, CC0): sombreado suave, subsurf selectivo, rostro cartoon superpuesto, manos redondeadas y materiales mate. El original queda intacto. El builder completa source/sha256/bytes al generar la variante y el índice queda verde tras library_index.py --verify. Pendiente de revisión visual (stills en storage/blender/characters/electricista/renders)."
+      "notes": "Variante cartoon del Worker de Modular Men. La revisión P2 aprobó escenario, iluminación, composición y dirección; la fase 4.6.4 refina el personaje (superficies, rostro, manos, vestuario y materiales mate)."
     }
   ]
 }

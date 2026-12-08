@@ -8,7 +8,7 @@
     "url": "https://quaternius.com/packs/modularmen.html",
     "author": "Quaternius (base CC0) · refinamiento Servi",
     "project": "Servi-marketing FASE 4.6.4",
-    "downloaded_at": "2026-12-08"
+    "downloaded_at": "2026-12-07"
   },
   "license": {
     "name": "CC0 1.0",
@@ -23,17 +23,18 @@
   },
   "derived_from": "cc0-quaternius-modular-men",
   "files": {
-    "source_pending": "quaternius/modular-men/variants/Servi-Electricista-Cartoon.blend",
+    "source": "quaternius/modular-men/variants/Servi-Electricista-Cartoon.blend",
+    "sha256": "05ed96a19bad999692225b83450d82a816fb1de1c66042965ec9c3798345f975",
+    "bytes": 6562971,
     "format": "blend",
     "generated_by": "blender/scripts/build_cartoon_cast.py --character electricista"
   },
   "technical": {
-    "tris": null,
-    "materials": 11,
-    "textures": 0,
+    "tris": 84336,
+    "base_tris": 3088,
+    "materials": 38,
     "bones": 62,
-    "shape_keys": 0,
-    "height_m": 1.84,
+    "height_m": 1.861,
     "rigged": true,
     "faces": true,
     "hands": true,
@@ -51,5 +52,5 @@
       "p2-cartoon-electricista"
     ]
   },
-  "notes": "Variante cartoon del Worker (Modular Men, CC0): sombreado suave, subsurf selectivo, rostro cartoon superpuesto, manos redondeadas y materiales mate. El original queda intacto. El builder completa source/sha256/bytes al generar la variante y el índice queda verde tras library_index.py --verify. Pendiente de revisión visual (stills en storage/blender/characters/electricista/renders)."
+  "notes": "Variante cartoon del Worker de Modular Men. La revisión P2 aprobó escenario, iluminación, composición y dirección; la fase 4.6.4 refina el personaje (superficies, rostro, manos, vestuario y materiales mate)."
 }
