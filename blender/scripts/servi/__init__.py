@@ -11,7 +11,9 @@ Módulos:
 - `character`  el gasfitero piloto: cuerpo, rostro, vestuario, herramientas.
 - `rig`        esqueleto, pesos analíticos y pruebas de deformación.
 - `studio`     luces, cámaras y ajustes de render EEVEE.
-- `qa`         métricas y validaciones propias (complementa blender-asset-qa).
+- `cartoon`    refinamiento cartoon de bases Quaternius (FASE 4.6.4).
+- `cast`       elenco Servi cartoon: fichas de derivación por oficio.
 """
 
-__all__ = ["paths", "meshkit", "materials", "character", "rig", "studio", "qa"]
+__all__ = ["paths", "meshkit", "materials", "character", "rig", "studio",
+           "cartoon", "cast"]
