@@ -89,10 +89,10 @@ de escucha: `docs/produccion/VOCES_ELENCO.md`.
 
 | Personaje | Personalidad | Voz | Licencia | F0 mediana | Estado |
 |---|---|---|---|---|---|
-| Rafa | Profesional, seguro, cercano, resolutivo. Explica simple y transmite confianza. | `es_MX-claude-high` | Apache-2.0 | 184 Hz | En uso desde P1; registro en revisión |
-| Mateo | Experimentado, paciente, metódico. Habla pausado, humor discreto. | `es_ES-davefx-medium` | CC0 1.0 | 117 Hz | Candidata (acento peninsular) |
-| Doris | Expresiva, práctica, espontánea. Encarna la duda cotidiana del cliente. | `es_ES-sharvard-medium` (speaker 1) | CC BY 3.0 · atribución | 203 Hz | Candidata (acento peninsular) |
-| Bruno | Curioso, entusiasta, algo improvisador, divertido sin ser torpe. | `es_MX-ald-medium` | Unlicense (dominio público) | 147 Hz | Candidata |
+| Rafa | Profesional, seguro, cercano, resolutivo. Explica simple y transmite confianza. | `es_MX-claude-high` | Apache-2.0 | 187 Hz | En uso desde P1; registro en revisión |
+| Mateo | Experimentado, paciente, metódico. Habla pausado, humor discreto. | `es_ES-davefx-medium` | CC0 1.0 | 118 Hz | Candidata (acento peninsular) |
+| Doris | Expresiva, práctica, espontánea. Encarna la duda cotidiana del cliente. | `es_ES-sharvard-medium` (speaker 1) | CC BY 3.0 · atribución | 207 Hz | Candidata (acento peninsular) |
+| Bruno | Curioso, entusiasta, algo improvisador, divertido sin ser torpe. | `es_MX-ald-medium` | Unlicense (dominio público) | 148 Hz | Candidata |
 
 Criterio de acento: el público es peruano y se prioriza español latino neutro.
 Las voces peninsulares (`davefx`, `sharvard`) se evalúan antes de aprobarse; si

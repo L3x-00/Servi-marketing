@@ -23,6 +23,10 @@ Uso:
     python tools/verify/voice_metrics.py --selftest
     python tools/verify/voice_metrics.py --json muestra.wav
 
+    # metricas por personaje sobre el manifiesto de muestras (agrupa tramas)
+    python tools/verify/voice_metrics.py --manifest storage/audio/voces/manifest.json \
+        --out storage/qa/elenco-voces/metricas-voz.json
+
 Salida por archivo:
     @@VOICE@@ ruta | f0=..Hz | sonora=..% | dur=..s | wpm=.. | rms=..dBFS
 """
@@ -130,15 +134,8 @@ def yin_pitch(seg, sr):
     return float(hz), quality
 
 
-def measure(path, text=None):
-    x, sr = load_wav(path)
-    if not len(x):
-        return {"file": path, "error": "vacio"}
-    dur = len(x) / sr
-    rms = float(np.sqrt(np.mean(x ** 2)))
-    db = 20.0 * math.log10(max(rms, 1e-9))
-    peak = float(np.max(np.abs(x)))
-
+def _pitch_stats(x, sr):
+    """Tramas sonoras de una senal: (lista de F0, tramas sonoras, tramas con energia)."""
     pitches = []
     sounding = 0
     free = 0
@@ -152,6 +149,29 @@ def measure(path, text=None):
         if hz is not None and q <= VOICED_MAX:
             pitches.append(hz)
             sounding += 1
+    return pitches, sounding, free
+
+
+def _pitch_summary(pitches):
+    if not pitches:
+        return {"f0_median_hz": None, "f0_p10_hz": None, "f0_p90_hz": None}
+    return {
+        "f0_median_hz": round(float(np.median(pitches)), 1),
+        "f0_p10_hz": round(float(np.percentile(pitches, 10)), 1),
+        "f0_p90_hz": round(float(np.percentile(pitches, 90)), 1),
+    }
+
+
+def measure(path, text=None):
+    x, sr = load_wav(path)
+    if not len(x):
+        return {"file": path, "error": "vacio"}
+    dur = len(x) / sr
+    rms = float(np.sqrt(np.mean(x ** 2)))
+    db = 20.0 * math.log10(max(rms, 1e-9))
+    peak = float(np.max(np.abs(x)))
+
+    pitches, sounding, free = _pitch_stats(x, sr)
 
     out = {
         "file": path,
@@ -160,17 +180,58 @@ def measure(path, text=None):
         "frames": free,
         "voiced_frames": sounding,
         "voiced_ratio": round(sounding / free, 3) if free else None,
-        "f0_median_hz": round(float(np.median(pitches)), 1) if pitches else None,
-        "f0_p10_hz": round(float(np.percentile(pitches, 10)), 1) if pitches else None,
-        "f0_p90_hz": round(float(np.percentile(pitches, 90)), 1) if pitches else None,
+    }
+    out.update(_pitch_summary(pitches))
+    out.update({
         "rms_dbfs": round(db, 1),
         "peak_dbfs": round(20.0 * math.log10(max(peak, 1e-9)), 1),
-    }
+    })
     if text:
         words = [w for w in text.replace("\n", " ").split(" ") if w.strip()]
         out["words"] = len(words)
         out["words_per_min"] = round(len(words) / dur * 60.0, 1) if dur > 0 else None
         out["chars_per_s"] = round(len(text) / dur, 1) if dur > 0 else None
+    return out
+
+
+def measure_group(items):
+    """Metricas agregadas de varias muestras (todas las tramas en un solo monton).
+
+    Se usa para describir el registro de un personaje con sus ocho situaciones:
+    la mediana sale de todas las tramas sonoras, no del promedio de medianas.
+    `items` es una lista de (ruta, texto o None, etiqueta).
+    """
+    pitches = []
+    sounding = 0
+    free = 0
+    total = 0.0
+    words = 0
+    per_sample = []
+    for path, text, label in items:
+        x, sr = load_wav(path)
+        if not len(x):
+            continue
+        p, s, f = _pitch_stats(x, sr)
+        pitches.extend(p)
+        sounding += s
+        free += f
+        total += len(x) / sr
+        w = len([t for t in (text or "").replace("\n", " ").split(" ") if t.strip()])
+        words += w
+        r = {"label": label, "duration_s": round(len(x) / sr, 3)}
+        r.update(_pitch_summary(p))
+        per_sample.append(r)
+
+    out = {
+        "samples": len(per_sample),
+        "duration_s": round(total, 3),
+        "frames": free,
+        "voiced_frames": sounding,
+        "voiced_ratio": round(sounding / free, 3) if free else None,
+    }
+    out.update(_pitch_summary(pitches))
+    out["words_per_min"] = round(words / total * 60.0, 1) if total > 0 else None
+    out["detail"] = per_sample
     return out
 
 
@@ -222,18 +283,104 @@ def selftest():
     return 0 if ok else 1
 
 
+def manifest_report(manifest_path, out_path=None, include_scenes=False):
+    """Metricas de todas las muestras de un manifiesto + resumen por personaje."""
+    import datetime
+
+    with open(manifest_path, encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    entries = manifest.get("entries", [])
+    if not entries:
+        print("@@ERROR@@ el manifiesto no tiene entradas:", manifest_path)
+        return 1
+
+    casting = {}
+    casting_file = manifest.get("casting")
+    if casting_file and os.path.isfile(casting_file):
+        with open(casting_file, encoding="utf-8") as fh:
+            casting = json.load(fh).get("voices", {})
+
+    rows = []
+    groups = {}
+    for e in entries:
+        path = e.get("file")
+        if not path or not os.path.isfile(path):
+            print("@@ERROR@@ no existe:", path)
+            continue
+        text = e.get("text")
+        r = measure(path, text)
+        r.update({
+            "character": e.get("character"),
+            "name": e.get("name"),
+            "voice": e.get("voice"),
+            "category": e.get("category"),
+            "sample": e.get("sample") or e.get("category"),
+        })
+        rows.append(r)
+        print("@@VOICE@@ %s | f0=%s Hz | sonora=%s%% | dur=%ss | wpm=%s"
+              % (path, r.get("f0_median_hz"),
+                 None if r["voiced_ratio"] is None else round(r["voiced_ratio"] * 100),
+                 r.get("duration_s"), r.get("words_per_min")))
+        # las tomas de dialogo no entran en el registro del personaje
+        if e.get("scene") and not include_scenes:
+            continue
+        groups.setdefault(e.get("character"), []).append(
+            (path, text, e.get("sample") or e.get("category")))
+
+    characters = {}
+    for cid, items in groups.items():
+        info = casting.get(cid) or {}
+        g = measure_group(items)
+        g["name"] = info.get("name")
+        g["voice"] = info.get("voice")
+        g["speaker"] = info.get("speaker")
+        lic = info.get("license") or {}
+        g["datasetLicense"] = lic.get("datasetLicense")
+        g["attribution"] = lic.get("attribution")
+        characters[cid] = g
+        print("@@GROUP@@ %-12s %-6s | f0=%s Hz (%s-%s) | wpm=%s | sonora=%s%% | %s muestras"
+              % (cid, g.get("name") or "?", g.get("f0_median_hz"),
+                 g.get("f0_p10_hz"), g.get("f0_p90_hz"), g.get("words_per_min"),
+                 None if g["voiced_ratio"] is None else round(g["voiced_ratio"] * 100),
+                 g["samples"]))
+
+    report = {
+        "generatedAt": datetime.datetime.now().isoformat(timespec="seconds"),
+        "tool": "tools/verify/voice_metrics.py --manifest",
+        "method": "F0 por YIN (cmndf 0.15), tramas de 40 ms con salto de 10 ms; "
+                  "el grupo agrupa todas las tramas sonoras de las muestras del personaje.",
+        "manifest": manifest_path,
+        "scenesIncluded": bool(include_scenes),
+        "characters": characters,
+        "entries": rows,
+    }
+    if out_path:
+        os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+        with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(report, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        print("@@OUT@@", out_path)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Metricas objetivas de voz (YIN).")
     ap.add_argument("files", nargs="*", help="WAV a medir")
     ap.add_argument("--text", help="texto original (para palabras por minuto)")
     ap.add_argument("--json", action="store_true", help="salida JSON completa")
     ap.add_argument("--selftest", action="store_true", help="validar el medidor")
+    ap.add_argument("--manifest", help="manifiesto de muestras (storage/audio/voces/manifest.json)")
+    ap.add_argument("--out", help="JSON de metricas por personaje (con --manifest)")
+    ap.add_argument("--include-scenes", action="store_true",
+                    help="incluir las tomas de dialogo en el registro del personaje")
     args = ap.parse_args()
 
     if args.selftest:
         sys.exit(selftest())
+    if args.manifest:
+        sys.exit(manifest_report(args.manifest, args.out, args.include_scenes))
     if not args.files:
-        ap.error("indica al menos un WAV o --selftest")
+        ap.error("indica al menos un WAV, --manifest o --selftest")
 
     results = []
     for path in args.files:

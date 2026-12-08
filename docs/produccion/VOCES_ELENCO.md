@@ -78,20 +78,31 @@ y su licencia antes de sintetizar.
 
 Medición propia con **YIN** (`tools/verify/voice_metrics.py`), validado antes de
 usarse: 8 tonos armónicos de 90 a 240 Hz dan error 0,00 % y el ruido sin período
-sale 0 % «sonoro» (`--selftest`). Se mide la mediana de las tramas sonoras de
-las 8 muestras de cada personaje.
+sale 0 % «sonoro» (`--selftest`). El grupo de cada personaje agrupa **todas las
+tramas sonoras** de sus ocho situaciones (no promedia medianas), que es el método
+canónico desde `--manifest`:
 
-| Personaje | Voz | F0 mediana | Mínimo p10 | Máximo p90 |
-|---|---|---|---|---|
-| Rafa | `es_MX-claude-high` | **184,2 Hz** | 137,4 Hz | 264,2 Hz |
-| Mateo | `es_ES-davefx-medium` | **116,6 Hz** | 87,2 Hz | 177,5 Hz |
-| Doris | `es_ES-sharvard-medium` (F) | **202,5 Hz** | 152,1 Hz | 267,4 Hz |
-| Bruno | `es_MX-ald-medium` | **147,1 Hz** | 125,4 Hz | 243,3 Hz |
+```powershell
+python tools/verify/voice_metrics.py --manifest storage\audio\voces\manifest.json `
+  --out storage\qa\elenco-voces\metricas-voz.json
+```
+
+| Personaje | Voz | F0 mediana | p10 | p90 | Ritmo | Voz sonora |
+|---|---|---|---|---|---|---|
+| Rafa | `es_MX-claude-high` | **186,8 Hz** | 146,0 Hz | 237,5 Hz | 145 ppm | 72 % |
+| Mateo | `es_ES-davefx-medium` | **117,5 Hz** | 98,1 Hz | 160,5 Hz | 169 ppm | 39 % |
+| Doris | `es_ES-sharvard-medium` (F) | **206,5 Hz** | 162,9 Hz | 249,7 Hz | 193 ppm | 78 % |
+| Bruno | `es_MX-ald-medium` | **148,4 Hz** | 129,4 Hz | 169,0 Hz | 156 ppm | 76 % |
+
+La primera medición de la fase (mediana de las medianas de cada muestra) dio
+184,2 / 116,6 / 202,5 / 147,1 Hz. Al agrupar las tramas —método más defendible—
+quedan las cifras de arriba: la diferencia es de 1 a 4 Hz y **no cambia ninguna
+conclusión**. Se conserva la primera cifra solo como referencia histórica.
 
 Referencia habitual en habla adulta: hombre ≈ 85–155 Hz, mujer ≈ 165–255 Hz.
 Con esa referencia, **Rafa y Doris caen en banda femenina y Mateo y Bruno en
-banda masculina**. La ficha de Rafa es un hombre con bigote: la voz de P1 mide
-180–212 Hz según la muestra, por encima de las otras dos voces masculinas del
+banda masculina**. La ficha de Rafa es un hombre con bigote y su voz se mueve
+entre 146 y 237 Hz (p10–p90), por encima de las otras dos voces masculinas del
 elenco. Esto **no** prueba cómo suena (el timbre no se mide con F0), pero sí
 justifica la comparación A/B antes de producir el anuncio.
 
@@ -165,7 +176,15 @@ node scripts/build-voice-cast.mjs --lipsync --solo-lipsync
 # 5. comparación de casting
 node scripts/build-voice-cast.mjs --ab
 
-# 6. rostro con la voz conduciendo la boca (Blender 5.2)
+# 6. métricas por personaje (YIN, agrupando tramas)
+python tools\verify\voice_metrics.py --manifest storage\audio\voces\manifest.json `
+  --out storage\qa\elenco-voces\metricas-voz.json
+
+# 7. página de escucha (HTML autocontenido, fuera de Git)
+node scripts/build-listening-page.mjs
+#    abrir: storage\qa\elenco-voces\escucha.html
+
+# 8. rostro con la voz conduciendo la boca (Blender 5.2)
 & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b `
   -P blender\scripts\lipsync_probe.py -- `
   --visemes storage\qa\elenco-voces\doris\labios\servicio.visemes.json `
@@ -185,6 +204,7 @@ Corrida del 2026-12-08:
 | Rostro Doris | 24 visemas · 115 frames · 5 stills |
 | Rostro Bruno | 44 visemas · 205 frames · 6 stills |
 | Métrica F0 | `--selftest` PASS (8/8 tonos, ruido 0 %) |
+| Página de escucha | 39 archivos referenciados, 0 faltantes (4 retratos, 32 muestras, 2 A/B, 1 escena) |
 
 Salidas (fuera de Git): `storage/audio/voces/` (muestras + `manifest.json`) y
 `storage/qa/elenco-voces/<id>/` (`labios/*.visemes.json`, `rostro/visema_*.png`,
@@ -223,7 +243,22 @@ Escuchar con auriculares, a volumen cómodo, sin música. Se puntúa 1–5 y se
 anota el motivo; con dos voces en disputa (Rafa) gana la que sostenga el
 personaje en el diálogo, no la que suene mejor aislada.
 
-**Lista mínima (15 archivos)**
+**Forma rápida: la página de escucha.** Reproduce las 32 muestras de los cuatro
+personajes, la escena de diálogo y los dos A/B en un solo archivo, con el texto
+de cada línea, la duración, la licencia, el F0 medido y una hoja de decisión que
+guarda el borrador en el navegador y lo exporta en Markdown.
+
+```powershell
+node scripts\build-listening-page.mjs
+start storage\qa\elenco-voces\escucha.html
+```
+
+La página lee `config/voces-elenco.json`, `config/locucion-voces-elenco.json` y
+`storage/audio/voces/manifest.json`: si cambia el casting o se re-sintetiza, se
+vuelve a correr y queda al día. El HTML se escribe en `storage/`, fuera de Git,
+y no se publica.
+
+**Lista mínima (15 archivos)**, si se escucha sin la página:
 
 | Personaje | Archivos |
 |---|---|
@@ -239,15 +274,16 @@ personaje en el diálogo, no la que suene mejor aislada.
 1. **Acento**: ¿suena natural para un cliente de Junín? Palabras testigo:
    «cerrado», «cocina», «zapato», «grifería», «gasfitero», «breaker». Las voces
    `es_ES` (Mateo, Doris) realizan /θ/ donde el español peruano usa /s/.
-2. **Registro y edad**: ¿la voz corresponde al personaje? Rafa (184 Hz) es el
-   punto a resolver.
+2. **Registro y edad**: ¿la voz corresponde al personaje? Rafa (187 Hz de
+   mediana, 146–237 Hz) es el punto a resolver.
 3. **Inteligibilidad**: «Servi» no lleva regla en el lexicón (se escribe igual
    para las cuatro voces); falta confirmar de oído que salga grave llana y no
    «Serví» ni deletreado.
 4. **Actuación**: ¿la sorpresa suena a sorpresa y el humor a humor, sin gritar?
 5. **Diálogo**: ¿se distinguen las dos voces sin mirar la imagen?
 
-**Decisión a registrar** (completar a mano y volver a correr `--ab` si cambia):
+**Decisión a registrar** (la exporta la página; si se hace a mano, completar y
+volver a correr `--ab` si cambia):
 
 | Personaje | Voz aprobada | Puntaje | Motivo | Fecha |
 |---|---|---|---|---|
@@ -268,9 +304,9 @@ Si cambia una voz, se edita `config/voces-elenco.json` (una línea), se corre
   tienen rango expresivo limitado; el grito o el susurro no existen.
 - **Acento peninsular** en Mateo y Doris: el vocabulario es nuestro, la
   fonética no. La decisión es auditiva, no técnica.
-- **Registro de Rafa**: 184 Hz de mediana. Si la escucha confirma que suena
-  femenina, la voz de Rafa pasa a `ald` y Bruno a `claude`; el sistema ya
-  soporta el cambio sin tocar código.
+- **Registro de Rafa**: 187 Hz de mediana (146–237 Hz). Si la escucha confirma
+  que suena femenina, la voz de Rafa pasa a `ald` y Bruno a `claude`; el sistema
+  ya soporta el cambio sin tocar código.
 - **Un solo modelo por personaje** en esta fase: sin mezcla de voces ni
   variación de speaker salvo Doris (`1` = F).
 - **Mapeo visemático aproximado** (Preston Blair → 3 estados de boca): la fase
@@ -287,7 +323,8 @@ Si cambia una voz, se edita `config/voces-elenco.json` (una línea), se corre
 | Modelos, config y licencias | Hecho: 4/4 |
 | Muestras de las nueve situaciones | Hecho: 36 + 1 escena |
 | Visemas y rostro por voz | Hecho: 36 timelines, 4 pruebas |
-| Métrica objetiva | Hecho (`voice_metrics.py`, con selftest) |
+| Métrica objetiva | Hecho (`voice_metrics.py --manifest`, con selftest) |
+| Página de escucha | Hecho (`scripts/build-listening-page.mjs` → `storage/qa/elenco-voces/escucha.html`) |
 | Bigote al hablar | Corregido (Rafa y Mateo) |
 | **Escucha y aprobación** | **Pendiente (humano)** |
 | Punto 3, anuncio «Se fue la luz» | No iniciado: espera voces aprobadas |
