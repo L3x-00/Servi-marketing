@@ -54,6 +54,7 @@ canónicos.
 | `produccion/CANDIDATOS_BASE_3D.md` | Informe comparativo de personajes base y recomendación. |
 | `produccion/P2_CARTOON_PILOTO.md` | Piloto cartoon P2: electricista, sala modular y línea reutilizable. |
 | `produccion/P2C_CARTOON_REFINADO.md` | FASE 4.6.4: refinamiento cartoon del elenco y biblioteca de personajes Servi. |
+| `produccion/ANIMACION_COMEDIA.md` | FASE 4.7: sistema de animación y comedia: lenguaje de actuación, kit de clips, expresiones faciales, pilotos P3 y QA. |
 
 ## Otras carpetas del sistema
 
