@@ -4,7 +4,13 @@ Abre el Worker de Modular Men (1,83 m, ya a escala real), lo recolorea a la
 paleta de Servi y construye una sala de estar con el pack House Interior. El
 pack de muebles viene al doble de escala: se usa ESC = 0.5.
 
-    & $bl -b -P blender\scripts\p2\build_scene.py -- --out storage\blender\p2\p2_scene.blend
+FASE 4.6.4: `--worker` permite abrir la variante cartoon del electricista en
+lugar del original (el rig, los huesos y los nombres de materiales no cambian,
+así que poses y recoloreo siguen funcionando igual), y `--soft` agranda las
+fuentes de luz para sombras suaves.
+
+    & $bl -b -P blender\\scripts\\p2\\build_scene.py -- --out storage\\blender\\p2\\p2_scene.blend
+    & $bl -b -P blender\\scripts\\p2\\build_scene.py -- --out ... --worker "D:\\servi-marketing\\storage\\library\\quaternius\\modular-men\\variants\\Servi-Electricista-Cartoon.blend" --soft
 """
 
 import bpy
@@ -38,6 +44,12 @@ def arg(name, default=None):
         if a == name and i + 1 < len(argv):
             return argv[i + 1]
     return default
+
+
+def flag(name):
+    argv = sys.argv
+    argv = argv[argv.index("--") + 1:] if "--" in argv else []
+    return name in argv
 
 
 def flat(name, color, rough=0.75, emit=None):
@@ -118,13 +130,17 @@ def tint(prefix, color, rough=0.8):
 def main():
     out = arg("--out", r"D:\servi-marketing\storage\blender\p2\p2_scene.blend")
     preview = arg("--preview")
-    bpy.ops.wm.open_mainfile(filepath=WORKER)
+    # FASE 4.6.4: por defecto el original; la variante cartoon se pasa con
+    # --worker (build_cartoon_cast.py la genera sin tocar el original).
+    worker = arg("--worker", WORKER)
+    bpy.ops.wm.open_mainfile(filepath=worker)
 
     sc = bpy.context.scene
     sc.unit_settings.system = "METRIC"
     sc.render.fps = 24
 
     # --- personaje: colores de Servi sin tocar la malla ---------------------
+    # (idempotente: sobre la variante cartoon aplica los mismos valores)
     vest = bpy.data.materials["Worker_Vest"]
     vest.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*ORANGE, 1)
     vest.diffuse_color = (*ORANGE, 1)
@@ -320,6 +336,18 @@ def main():
     world.node_tree.nodes["Background"].inputs[0].default_value = (0.22, 0.22, 0.26, 1)
     world.node_tree.nodes["Background"].inputs[1].default_value = 0.9
     sc.world = world
+
+    # --- sombras suaves (FASE 4.6.4, --soft) -------------------------------
+    # Fuentes más grandes = penumbra amplia, lectura cartoon. No cambia la
+    # energía, solo el tamaño angular de cada fuente.
+    if flag("--soft"):
+        sun_d.angle = math.radians(14)
+        win_d.size = 2.9
+        win_d.size_y = 2.1
+        ceiling_d.size = 5.6
+        rim_d.size = 3.9
+        bulb_d.shadow_soft_size = 0.16
+        print("@@SOFT@@", "sombras suaves activadas")
 
     os.makedirs(os.path.dirname(out), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=out)
