@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-08",
-  "count": 13,
+  "count": 20,
   "items": [
     {
       "id": "bls-einar",
@@ -612,6 +612,364 @@
       "notes": "Personaje modular con casco y chaleco naranja. Rig de 62 huesos: piernas IK (LowerLeg.L/R -> Foot.L/R, pole PT.L/R), brazos FK con dedos, cadena Hips/Abdomen/Torso/Chest. Trae 23 clips (Idle, Walk, Interact, Wave...). En el piloto solo se recolorea ropa y se anade destornillador; no se modela anatomia, cara, pelo ni esqueleto."
     },
     {
+      "id": "cc0-quaternius-modular-women",
+      "name": "Quaternius Modular Women (Casual)",
+      "kind": "character",
+      "status": "approved",
+      "source": {
+        "platform": "Quaternius",
+        "url": "https://quaternius.com/packs/ultimatemodularwomen.html",
+        "author": "Quaternius",
+        "project": "Ultimate Modular Women",
+        "downloaded_at": "2026-12-08"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "CC0 1.0 confirmado en la pagina del pack y en el License.txt del ZIP descargado (el archivo repite el encabezado «Ultimate Modular Males», error de copia del autor; los modelos descargados son el pack femenino). Uso comercial sin atribucion; se conserva el credito por cortesia."
+      },
+      "files": {
+        "source": "quaternius/modular-women/Individual Characters/Blends/Casual.blend",
+        "sha256": "204d82f2f481116cbb4433e69075b52e99f49b0df60ac04b44462f5704f3ee9f",
+        "bytes": 5321436,
+        "format": "blend"
+      },
+      "technical": {
+        "tris": 2100,
+        "materials": 4,
+        "textures": 0,
+        "bones": 62,
+        "shape_keys": 0,
+        "height_m": 1.809,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "animations": 24,
+        "engine": "Blender 5.x / glTF / FBX"
+      },
+      "previews": "quaternius-modular-women",
+      "use": {
+        "roles": [
+          "personaje",
+          "clienta",
+          "civil"
+        ],
+        "campaigns": []
+      },
+      "notes": "Base civil femenina. Rig de 62 huesos identico al Modular Men (Root, cadena Hips/Abdomen/Torso/Chest, brazos FK con dedos 1-4, piernas IK con pole PT.L/R), por lo que el AnimKit, las expresiones y el lip-sync funcionan sin retargeting. El pack tambien incluye una carpeta «Humanoid Rigs» de 51 huesos (Hand en vez de Wrist) que NO se usa: no es compatible con el kit. El rostro no trae materiales de ojos/cejas/boca separados, asi que la variante Servi usa el kit geometrico superpuesto."
+    },
+    {
+      "id": "servi-anim-kit-bruno",
+      "name": "Servi Cliente (Bruno) AnimKit",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "derivado local (Quaternius CC0)",
+        "url": "https://quaternius.com/packs/modularmen.html",
+        "author": "Quaternius (base CC0) · kit de animación Servi",
+        "project": "Servi-marketing FASE 4.7",
+        "downloaded_at": "2026-12-08"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "Derivado de servi-cartoon-bruno (base CC0 del pack modular-men). Ni el original ni la variante cartoon se modifican."
+      },
+      "derived_from": "servi-cartoon-bruno",
+      "files": {
+        "source": "quaternius/modular-men/variants/Servi-Bruno-AnimKit.blend",
+        "sha256": "e04fe0f0a70b61ea8dfff36e09872ce5105e5630cd9f4fed29f18d5e4da40e5e",
+        "bytes": 10484499,
+        "format": "blend",
+        "generated_by": "blender/scripts/build_animation_kit.py --character bruno"
+      },
+      "technical": {
+        "tris": 50816,
+        "base_tris": 4470,
+        "materials": 12,
+        "bones": 62,
+        "height_m": 1.877,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "expressions": 7,
+        "clips_servi": 12,
+        "animations": 36,
+        "engine": "Blender 5.x / EEVEE"
+      },
+      "clips": [
+        {
+          "name": "SRV_idle_breathe",
+          "frames": 96,
+          "peak": 22,
+          "label": "Idle con respiración",
+          "use": "esperas, fondos, loops de espera"
+        },
+        {
+          "name": "SRV_wave_welcome",
+          "frames": 66,
+          "peak": 18,
+          "label": "Saludo de bienvenida",
+          "use": "apertura, presentar al técnico"
+        },
+        {
+          "name": "SRV_thumbs_up",
+          "frames": 42,
+          "peak": 14,
+          "label": "Pulgar arriba",
+          "use": "cierre de trabajo bien hecho"
+        },
+        {
+          "name": "SRV_inspect_tool",
+          "frames": 96,
+          "peak": 28,
+          "label": "Inspección de herramienta",
+          "use": "beat de trabajo, pausa activa"
+        },
+        {
+          "name": "SRV_tap_fix",
+          "frames": 36,
+          "peak": 12,
+          "label": "Golpecito técnico",
+          "use": "gag: mantenimiento percusivo"
+        },
+        {
+          "name": "SRV_react_surprise",
+          "frames": 30,
+          "peak": 6,
+          "label": "Reacción de sorpresa",
+          "use": "respuesta a gag o encendido"
+        },
+        {
+          "name": "SRV_react_shrug",
+          "frames": 54,
+          "peak": 20,
+          "label": "Encogido cómico",
+          "use": "«no funcionó», pausa de risa"
+        },
+        {
+          "name": "SRV_celebrate_win",
+          "frames": 54,
+          "peak": 16,
+          "label": "Celebración con salto",
+          "use": "payoff del problema resuelto"
+        },
+        {
+          "name": "SRV_present_open",
+          "frames": 48,
+          "peak": 24,
+          "label": "Presentar el resultado",
+          "use": "mostrar el antes/después"
+        },
+        {
+          "name": "SRV_bow_thanks",
+          "frames": 48,
+          "peak": 22,
+          "label": "Venia de gracias",
+          "use": "cierre amable, agradecimiento"
+        },
+        {
+          "name": "SRV_look_around",
+          "frames": 66,
+          "peak": 24,
+          "label": "Mirar alrededor",
+          "use": "búsqueda, comedia de espera"
+        },
+        {
+          "name": "SRV_dust_hands",
+          "frames": 42,
+          "peak": 18,
+          "label": "Limpiarse las manos",
+          "use": "«listo para lo siguiente»"
+        }
+      ],
+      "expressions": [
+        "blink",
+        "focus",
+        "happy",
+        "oops",
+        "proud",
+        "rest",
+        "surprise"
+      ],
+      "previews": "characters/bruno/animkit",
+      "use": {
+        "roles": [
+          "animacion",
+          "cliente",
+          "personaje"
+        ],
+        "campaigns": []
+      },
+      "notes": "Variante AnimKit de Bruno (Cliente (Bruno), FASE 4.7 · 4.8): expresiones faciales keyframables (presets blink, focus, happy, oops, proud, rest, surprise) con parpadeo e intercambio de boca, y 12 clips de actuación SRV_* como Acciones reutilizables por NLA. Las 24 acciones del pack Quaternius se conservan. El builder completa source/sha256/bytes al generar."
+    },
+    {
+      "id": "servi-anim-kit-doris",
+      "name": "Servi Clienta (Doris) AnimKit",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "derivado local (Quaternius CC0)",
+        "url": "https://quaternius.com/packs/ultimatemodularwomen.html",
+        "author": "Quaternius (base CC0) · kit de animación Servi",
+        "project": "Servi-marketing FASE 4.7",
+        "downloaded_at": "2026-12-08"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "Derivado de servi-cartoon-doris (base CC0 del pack modular-women). Ni el original ni la variante cartoon se modifican."
+      },
+      "derived_from": "servi-cartoon-doris",
+      "files": {
+        "source": "quaternius/modular-women/variants/Servi-Doris-AnimKit.blend",
+        "sha256": "6c048177a3e71ac359e9186fc9eae565d0763aa5a6582645f7f907813a4027da",
+        "bytes": 10154217,
+        "format": "blend",
+        "generated_by": "blender/scripts/build_animation_kit.py --character doris"
+      },
+      "technical": {
+        "tris": 47704,
+        "base_tris": 5215,
+        "materials": 10,
+        "bones": 62,
+        "height_m": 1.871,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "expressions": 7,
+        "clips_servi": 12,
+        "animations": 36,
+        "engine": "Blender 5.x / EEVEE"
+      },
+      "clips": [
+        {
+          "name": "SRV_idle_breathe",
+          "frames": 96,
+          "peak": 22,
+          "label": "Idle con respiración",
+          "use": "esperas, fondos, loops de espera"
+        },
+        {
+          "name": "SRV_wave_welcome",
+          "frames": 66,
+          "peak": 18,
+          "label": "Saludo de bienvenida",
+          "use": "apertura, presentar al técnico"
+        },
+        {
+          "name": "SRV_thumbs_up",
+          "frames": 42,
+          "peak": 14,
+          "label": "Pulgar arriba",
+          "use": "cierre de trabajo bien hecho"
+        },
+        {
+          "name": "SRV_inspect_tool",
+          "frames": 96,
+          "peak": 28,
+          "label": "Inspección de herramienta",
+          "use": "beat de trabajo, pausa activa"
+        },
+        {
+          "name": "SRV_tap_fix",
+          "frames": 36,
+          "peak": 12,
+          "label": "Golpecito técnico",
+          "use": "gag: mantenimiento percusivo"
+        },
+        {
+          "name": "SRV_react_surprise",
+          "frames": 30,
+          "peak": 6,
+          "label": "Reacción de sorpresa",
+          "use": "respuesta a gag o encendido"
+        },
+        {
+          "name": "SRV_react_shrug",
+          "frames": 54,
+          "peak": 20,
+          "label": "Encogido cómico",
+          "use": "«no funcionó», pausa de risa"
+        },
+        {
+          "name": "SRV_celebrate_win",
+          "frames": 54,
+          "peak": 16,
+          "label": "Celebración con salto",
+          "use": "payoff del problema resuelto"
+        },
+        {
+          "name": "SRV_present_open",
+          "frames": 48,
+          "peak": 24,
+          "label": "Presentar el resultado",
+          "use": "mostrar el antes/después"
+        },
+        {
+          "name": "SRV_bow_thanks",
+          "frames": 48,
+          "peak": 22,
+          "label": "Venia de gracias",
+          "use": "cierre amable, agradecimiento"
+        },
+        {
+          "name": "SRV_look_around",
+          "frames": 66,
+          "peak": 24,
+          "label": "Mirar alrededor",
+          "use": "búsqueda, comedia de espera"
+        },
+        {
+          "name": "SRV_dust_hands",
+          "frames": 42,
+          "peak": 18,
+          "label": "Limpiarse las manos",
+          "use": "«listo para lo siguiente»"
+        }
+      ],
+      "expressions": [
+        "blink",
+        "focus",
+        "happy",
+        "oops",
+        "proud",
+        "rest",
+        "surprise"
+      ],
+      "previews": "characters/doris/animkit",
+      "use": {
+        "roles": [
+          "animacion",
+          "clienta",
+          "personaje"
+        ],
+        "campaigns": []
+      },
+      "notes": "Variante AnimKit de Doris (Clienta (Doris), FASE 4.7 · 4.8): expresiones faciales keyframables (presets blink, focus, happy, oops, proud, rest, surprise) con parpadeo e intercambio de boca, y 12 clips de actuación SRV_* como Acciones reutilizables por NLA. Las 24 acciones del pack Quaternius se conservan. El builder completa source/sha256/bytes al generar."
+    },
+    {
       "id": "servi-anim-kit-electricista",
       "name": "Servi Electricista AnimKit",
       "kind": "character",
@@ -766,6 +1124,266 @@
       "notes": "Variante AnimKit del electricista cartoon (FASE 4.7): expresiones faciales keyframables (presets blink, focus, happy, oops, proud, rest, surprise) con parpadeo e intercambio de boca, y 12 clips de actuación SRV_* como Acciones reutilizables por NLA. Las 24 acciones del pack Quaternius se conservan. El builder completa source/sha256/bytes al generar."
     },
     {
+      "id": "servi-anim-kit-gasfitero",
+      "name": "Servi Gasfitero (Mateo 3D) AnimKit",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "derivado local (Quaternius CC0)",
+        "url": "https://quaternius.com/packs/modularmen.html",
+        "author": "Quaternius (base CC0) · kit de animación Servi",
+        "project": "Servi-marketing FASE 4.7",
+        "downloaded_at": "2026-12-08"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "Derivado de servi-cartoon-gasfitero (base CC0 del pack modular-men). Ni el original ni la variante cartoon se modifican."
+      },
+      "derived_from": "servi-cartoon-gasfitero",
+      "files": {
+        "source": "quaternius/modular-men/variants/Servi-Gasfitero-AnimKit.blend",
+        "sha256": "997f8d0ba02f20846674ce674ffe698399889b464b3d5b8bee57b0df679ad5ac",
+        "bytes": 10664115,
+        "format": "blend",
+        "generated_by": "blender/scripts/build_animation_kit.py --character gasfitero"
+      },
+      "technical": {
+        "tris": 55704,
+        "base_tris": 3728,
+        "materials": 13,
+        "bones": 62,
+        "height_m": 1.877,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "expressions": 7,
+        "clips_servi": 12,
+        "animations": 36,
+        "engine": "Blender 5.x / EEVEE"
+      },
+      "clips": [
+        {
+          "name": "SRV_idle_breathe",
+          "frames": 96,
+          "peak": 22,
+          "label": "Idle con respiración",
+          "use": "esperas, fondos, loops de espera"
+        },
+        {
+          "name": "SRV_wave_welcome",
+          "frames": 66,
+          "peak": 18,
+          "label": "Saludo de bienvenida",
+          "use": "apertura, presentar al técnico"
+        },
+        {
+          "name": "SRV_thumbs_up",
+          "frames": 42,
+          "peak": 14,
+          "label": "Pulgar arriba",
+          "use": "cierre de trabajo bien hecho"
+        },
+        {
+          "name": "SRV_inspect_tool",
+          "frames": 96,
+          "peak": 28,
+          "label": "Inspección de herramienta",
+          "use": "beat de trabajo, pausa activa"
+        },
+        {
+          "name": "SRV_tap_fix",
+          "frames": 36,
+          "peak": 12,
+          "label": "Golpecito técnico",
+          "use": "gag: mantenimiento percusivo"
+        },
+        {
+          "name": "SRV_react_surprise",
+          "frames": 30,
+          "peak": 6,
+          "label": "Reacción de sorpresa",
+          "use": "respuesta a gag o encendido"
+        },
+        {
+          "name": "SRV_react_shrug",
+          "frames": 54,
+          "peak": 20,
+          "label": "Encogido cómico",
+          "use": "«no funcionó», pausa de risa"
+        },
+        {
+          "name": "SRV_celebrate_win",
+          "frames": 54,
+          "peak": 16,
+          "label": "Celebración con salto",
+          "use": "payoff del problema resuelto"
+        },
+        {
+          "name": "SRV_present_open",
+          "frames": 48,
+          "peak": 24,
+          "label": "Presentar el resultado",
+          "use": "mostrar el antes/después"
+        },
+        {
+          "name": "SRV_bow_thanks",
+          "frames": 48,
+          "peak": 22,
+          "label": "Venia de gracias",
+          "use": "cierre amable, agradecimiento"
+        },
+        {
+          "name": "SRV_look_around",
+          "frames": 66,
+          "peak": 24,
+          "label": "Mirar alrededor",
+          "use": "búsqueda, comedia de espera"
+        },
+        {
+          "name": "SRV_dust_hands",
+          "frames": 42,
+          "peak": 18,
+          "label": "Limpiarse las manos",
+          "use": "«listo para lo siguiente»"
+        }
+      ],
+      "expressions": [
+        "blink",
+        "focus",
+        "happy",
+        "oops",
+        "proud",
+        "rest",
+        "surprise"
+      ],
+      "previews": "characters/gasfitero/animkit",
+      "use": {
+        "roles": [
+          "animacion",
+          "gasfitero",
+          "personaje"
+        ],
+        "campaigns": []
+      },
+      "notes": "Variante AnimKit de Mateo (Gasfitero (Mateo 3D), FASE 4.7 · 4.8): expresiones faciales keyframables (presets blink, focus, happy, oops, proud, rest, surprise) con parpadeo e intercambio de boca, y 12 clips de actuación SRV_* como Acciones reutilizables por NLA. Las 24 acciones del pack Quaternius se conservan. El builder completa source/sha256/bytes al generar."
+    },
+    {
+      "id": "servi-cartoon-bruno",
+      "name": "Servi Cliente (Bruno) Cartoon",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "derivado local (Quaternius CC0)",
+        "url": "https://quaternius.com/packs/modularmen.html",
+        "author": "Quaternius (base CC0) · refinamiento Servi",
+        "project": "Servi-marketing FASE 4.6.4 · 4.8",
+        "downloaded_at": "2026-12-08"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "Derivado del pack modular-men (CC0). El original no se modifica."
+      },
+      "derived_from": "cc0-quaternius-modular-men",
+      "files": {
+        "source": "quaternius/modular-men/variants/Servi-Bruno-Cartoon.blend",
+        "sha256": "08a9efff24648ed80b9795e211f79344d5ec38d2b14a049c418e58bcd0917cc2",
+        "bytes": 6503006,
+        "format": "blend",
+        "generated_by": "blender/scripts/build_cartoon_cast.py --character bruno"
+      },
+      "technical": {
+        "tris": 49308,
+        "base_tris": 3682,
+        "materials": 46,
+        "bones": 62,
+        "height_m": 1.877,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "animations": 24,
+        "engine": "Blender 5.x / EEVEE"
+      },
+      "previews": "characters/bruno/renders",
+      "use": {
+        "roles": [
+          "personaje",
+          "cliente"
+        ],
+        "campaigns": []
+      },
+      "notes": "Cliente civil sobre Modular Men `Casual_2` (CC0), mismo rig de 62 huesos que el electricista. Rostro extraído del pack. Pendiente de revisión artística antes de producción."
+    },
+    {
+      "id": "servi-cartoon-doris",
+      "name": "Servi Clienta (Doris) Cartoon",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "derivado local (Quaternius CC0)",
+        "url": "https://quaternius.com/packs/ultimatemodularwomen.html",
+        "author": "Quaternius (base CC0) · refinamiento Servi",
+        "project": "Servi-marketing FASE 4.6.4 · 4.8",
+        "downloaded_at": "2026-12-08"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "Derivado del pack modular-women (CC0). El original no se modifica."
+      },
+      "derived_from": "cc0-quaternius-modular-women",
+      "files": {
+        "source": "quaternius/modular-women/variants/Servi-Doris-Cartoon.blend",
+        "sha256": "aa7a8fd11fe7ee325734cc5cf5be27f7ddd7c5b11d4e7b0c3942e94e36e22c14",
+        "bytes": 6182822,
+        "format": "blend",
+        "generated_by": "blender/scripts/build_cartoon_cast.py --character doris"
+      },
+      "technical": {
+        "tris": 45940,
+        "base_tris": 4411,
+        "materials": 15,
+        "bones": 62,
+        "height_m": 1.871,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "animations": 24,
+        "engine": "Blender 5.x / EEVEE"
+      },
+      "previews": "characters/doris/renders",
+      "use": {
+        "roles": [
+          "personaje",
+          "clienta"
+        ],
+        "campaigns": []
+      },
+      "notes": "Clienta civil sobre Ultimate Modular Women (CC0), rig de 62 huesos compatible con AnimKit. Ojos y cejas se extraen del pack (materiales `Brown` y `Hair_Brown`); la boca se añade como `SRVC_Smile` porque el pack no la modela. Pendiente de revisión artística antes de producción."
+    },
+    {
       "id": "servi-cartoon-electricista",
       "name": "Servi Electricista Cartoon",
       "kind": "character",
@@ -820,6 +1438,60 @@
         ]
       },
       "notes": "Variante cartoon del Worker de Modular Men. La revisión P2 aprobó escenario, iluminación, composición y dirección; la fase 4.6.4 refina el personaje (superficies, rostro, manos, vestuario y materiales mate)."
+    },
+    {
+      "id": "servi-cartoon-gasfitero",
+      "name": "Servi Gasfitero (Mateo 3D) Cartoon",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "derivado local (Quaternius CC0)",
+        "url": "https://quaternius.com/packs/modularmen.html",
+        "author": "Quaternius (base CC0) · refinamiento Servi",
+        "project": "Servi-marketing FASE 4.6.4 · 4.8",
+        "downloaded_at": "2026-12-08"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "Derivado del pack modular-men (CC0). El original no se modifica."
+      },
+      "derived_from": "cc0-quaternius-modular-men",
+      "files": {
+        "source": "quaternius/modular-men/variants/Servi-Gasfitero-Cartoon.blend",
+        "sha256": "1d3adb9d93d4975ceec1feb50cbdf4eef6fea9103b5a0cc4bdcdee331cfdb9a0",
+        "bytes": 6682798,
+        "format": "blend",
+        "generated_by": "blender/scripts/build_cartoon_cast.py --character gasfitero"
+      },
+      "technical": {
+        "tris": 52312,
+        "base_tris": 2920,
+        "materials": 38,
+        "bones": 62,
+        "height_m": 1.877,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "animations": 24,
+        "engine": "Blender 5.x / EEVEE"
+      },
+      "previews": "characters/gasfitero/renders",
+      "use": {
+        "roles": [
+          "personaje",
+          "gasfitero"
+        ],
+        "campaigns": []
+      },
+      "notes": "Borrador 3D de Mateo (PERSONAJES.md 01): casco recolorado en azul acero a falta de gorra en el pack; su firma final (gorra + llave) requiere una prenda propia. Requiere revisión de arte antes de producir."
     }
   ]
 }

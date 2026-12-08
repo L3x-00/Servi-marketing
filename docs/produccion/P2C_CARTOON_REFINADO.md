@@ -27,6 +27,8 @@ pack original.
 | Builder: deriva variantes, rinde stills de control y registra manifiesto + catálogo | `blender/scripts/build_cartoon_cast.py` | Nuevo |
 | P2 con personaje refinado y sombras suaves: `--worker` y `--soft` | `blender/scripts/p2/build_scene.py` | Extendido |
 | Manifiesto de la variante electricista | `library/items/servi-cartoon-electricista.json` | Nuevo |
+| Manifiesto del pack femenino (FASE 4.8) | `library/items/cc0-quaternius-modular-women.json` | Nuevo |
+| Biblia del elenco narrativo (FASE 4.8) | `docs/produccion/ELENCO_NARRATIVO.md` | Nuevo |
 | Documentación de la fase (este archivo) | `docs/produccion/P2C_CARTOON_REFINADO.md` | Nuevo |
 
 ## El refinamiento, pieza por pieza
@@ -107,22 +109,49 @@ revisión de arte, nunca para campaña).
 | id | Base | Paleta | Estado |
 |---|---|---|---|
 | `electricista` | Modular Men `Worker` | Chaleco naranja + casco crema (aprobado P2) | **En producción** (`--all`) |
-| `gasfitero` | `Worker` | Polo azul acero + casco azul (ficha 01 Mateo, `PERSONAJES.md`) | Borrador (`manual`) |
+| `gasfitero` | `Worker` | Polo azul acero + casco azul (ficha 01 Mateo, `PERSONAJES.md`) | Construido, revisión pendiente (`manual`) |
 | `tecnico` | `Worker` | Chaleco verde azulado + casco grafito | Borrador (`manual`) |
+| `doris` | Modular Women `Casual` | Prenda ciruela + remera crema, sin uniforme | Construido, revisión pendiente (`manual`) |
+| `bruno` | Modular Men `Casual_2` | Polo oliva + pantalón gris azulado | Construido, revisión pendiente (`manual`) |
 
-- Rosa, Camila y Lucía (`PERSONAJES.md`) requieren una base femenina: los 53
-  personajes del pack Animated Characters quedan como reserva para cuando se
-  apruebe la selección. El builder acepta cualquier base cambiando `base` en
-  la ficha.
+Geometría del pack y decisiones de rostro por personaje:
+
+- **Pack por ficha**: el builder resuelve `pack` (`modular-men` por defecto,
+  `modular-women` para Doris) contra `Individual Characters/Blends` y, como
+  respaldo, `Humanoid Rigs/Individual Characters/Blends`. La salida también
+  sigue al pack.
+- **Doris** usa **Ultimate Modular Women** (`Casual`, rig de 62 huesos idéntico
+  al Modular Men) para no recolorear al Worker masculino. El pack no modela
+  boca y no usa nombres convencionales de material: los ojos son `Brown` y las
+  cejas `Hair_Brown` (el pelo es `Hair_Blond`). `face.materials` mapea esos
+  nombres y `add_smile` crea la boca animable.
+- **Pelo separado**: en las bases civiles el peinado viene como conchas dentro
+  de la malla de la cabeza. `cartoon.split_hair` lo saca a `<Cabeza>_Hair`
+  antes de suavizar, porque Catmull-Clark encoge la concha abierta y hunde los
+  mechones en la cara. El pelo acompaña el escalado de cabeza (mismo factor).
+- **Vestuario oculto**: `Casual_2` trae el pantalón con `hide_render`; el
+  refinamiento vuelve visible todo el personaje (`@@SHOW@@`).
+- **Boca abierta acotada**: `SRVE_MouthOpen` se deriva del ancho de la sonrisa
+  pero al 26 % (antes 42 %) y con altura 0,52 × radio: en rostros pequeños el
+  tamaño anterior tapaba media cara.
+- **Stills de control a 48 muestras** (antes 24): el ruido de sombra del pelo
+  sobre la frente no dejaba evaluar la cara.
+
+- Rosa, Camila y Lucía (`PERSONAJES.md`) requieren una base femenina: el pack
+  Ultimate Modular Women ya la aporta; faltan sus fichas, vestuario y firma.
+  Los 53 personajes del pack Animated Characters siguen como reserva (su rig de
+  23 huesos no es compatible con el AnimKit).
 - La firma de cada personaje (gorra + llave, mandil + martillo…) **sobrevive**
   a cualquier versión, como exige `PERSONAJES.md`. El casco recolorado del
   gasfitero es un sustituto declarado; la gorra de Mateo requiere prenda propia.
 - El naranja de marca sigue reservado a acentos; la única excepción es el
   chaleco de seguridad del electricista, aprobado en P2 (es ropa de trabajo).
 
-**Añadir un oficio**: 1) ficha en `servi/cast.py` (id, base, paleta, face);
-2) fila en la tabla de este documento; 3) `--character <id> --qa`; 4) revisión
-de arte; 5) aprobar cambiando `build` a `default`.
+**Añadir un oficio o un civil**: 1) ficha en `servi/cast.py` (id, `pack`,
+base, paleta, face; `hair` si el peinado viene como conchas dentro de la
+cabeza); 2) fila en la tabla de este documento y ficha en
+`docs/produccion/ELENCO_NARRATIVO.md`; 3) `--character <id> --qa`;
+4) revisión de arte; 5) aprobar cambiando `build` a `default`.
 
 ## Cómo se reconstruye
 
@@ -167,7 +196,7 @@ que cambia.
   solo donde aporta) está pensada para quedar en el rango de decenas de miles
   de tris — muy por debajo de cualquier apuro en EEVEE. Si una malla se pasa,
   bajar un nivel en `cartoon.TREATMENT` y regenerar.
-- Los stills de control (5 renders 540 × 960 a 24 muestras) toman pocos
+- Los stills de control (5–6 renders 540 × 960 a 48 muestras) toman pocos
   minutos; la secuencia completa de P2 no cambia su costo (15–25 min).
 
 ## Control de calidad

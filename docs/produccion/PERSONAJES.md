@@ -91,6 +91,35 @@ Los nombres son **internos**: sirven para hablar de los personajes en el equipo.
 - **Paleta**: piel `#E3AE85 / #CC9166 / #A97146`; delantal `#F2E2CE`; polo `#EFC2B4 / #DCA396 / #B87C6F`.
 - **Objeto**: secador de mano.
 
+## Elenco cartoon 3D de FASE 4.8 (referencia cruzada)
+
+Desde la FASE 4.8 la producción audiovisual narrativa usa un elenco cartoon 3D
+construido en Blender sobre packs CC0 de Quaternius. **No reemplaza** a los seis
+personajes SVG de P1/P1-E: son dos líneas paralelas con el mismo criterio
+narrativo.
+
+| P1 / P1-E | FASE 4.8 | id del builder | Diferencia |
+|---|---|---|---|
+| `gasfiteria` — Mateo (gasfitería **y electricidad**) | Mateo, solo gasfitería | `gasfitero` | El mismo nombre cubre en P1 dos oficios; en 4.8 el electricista es Rafa |
+| — | Rafa, electricista | `electricista` | Personaje master del sistema 3D |
+| — | Doris, clienta civil | `doris` | No tiene equivalente en P1 |
+| — | Bruno, cliente civil | `bruno` | No tiene equivalente en P1 |
+| `gastronomia`, `carpinteria`, `diseno`, `mecanica`, `belleza` | — | — | Siguen solo en SVG; sus fichas 3D requieren vestuario y firma propios |
+
+Reglas de convivencia entre líneas:
+
+1. **Paleta y firma mandan en las dos.** Un cambio de vestuario se documenta acá
+   y en `ELENCO_NARRATIVO.md` antes de tocar código.
+2. **Mismos nombres internos**: Mateo es Mateo en ambas líneas; Rafa, Doris y
+   Bruno existen solo en 4.8.
+3. **La gorra de Mateo** es su firma en P1 (SVG). En 4.8 el casco azul es un
+   sustituto declarado hasta modelar la prenda.
+4. **Ningún personaje se presenta como proveedor real** en ninguna de las dos
+   líneas.
+
+Detalle completo del elenco 3D, personalidades, voces propuestas y límites:
+`docs/produccion/ELENCO_NARRATIVO.md`.
+
 ## Reglas de continuidad
 
 1. **Una sola paleta de pieles y ropas por personaje.** Si se cambia el vestuario, se actualiza la ficha y el token en `Character.tsx`.

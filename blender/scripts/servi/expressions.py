@@ -133,14 +133,18 @@ def _build_lid(arm, side, eye_ob):
 
 
 def _build_mouth_open(arm, smile_ob):
-    """Boca abierta (O de sorpresa / esfuerzo), bajo la línea de sonrisa."""
+    """Boca abierta (O de sorpresa / esfuerzo), bajo la línea de sonrisa.
+
+    Se deriva del ancho de la sonrisa, pero acotada: una elipse tan alta como
+    ancha llenaba media cara en los rostros pequeños del elenco civil.
+    """
     c = smile_ob.matrix_world.translation.copy()
     span = max(smile_ob.dimensions.x, 0.06)
     depth = max(smile_ob.dimensions.y, 0.004)
-    rx = 0.42 * span
-    rz = 0.85 * rx
+    rx = 0.26 * span
+    rz = 0.52 * rx
     ob = mk.ellipsoid(MOUTH_OPEN, (c.x, c.y - 0.5 * depth - 0.0012,
-                                  c.z - 0.009 - rz * 0.4),
+                                  c.z - 0.30 * rz - 0.002),
                       (rx, 0.0035, rz), segs=20, rings=12,
                       material=M.pbr("SRVE_MouthOpenMat", "#331B16", rough=0.50))
     mk.subsurf(ob, 1)

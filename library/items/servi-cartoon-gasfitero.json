@@ -1,0 +1,54 @@
+{
+  "id": "servi-cartoon-gasfitero",
+  "name": "Servi Gasfitero (Mateo 3D) Cartoon",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "derivado local (Quaternius CC0)",
+    "url": "https://quaternius.com/packs/modularmen.html",
+    "author": "Quaternius (base CC0) · refinamiento Servi",
+    "project": "Servi-marketing FASE 4.6.4 · 4.8",
+    "downloaded_at": "2026-12-08"
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": false,
+    "share_alike": false,
+    "credit": "Quaternius (CC0)",
+    "notes": "Derivado del pack modular-men (CC0). El original no se modifica."
+  },
+  "derived_from": "cc0-quaternius-modular-men",
+  "files": {
+    "source": "quaternius/modular-men/variants/Servi-Gasfitero-Cartoon.blend",
+    "sha256": "1d3adb9d93d4975ceec1feb50cbdf4eef6fea9103b5a0cc4bdcdee331cfdb9a0",
+    "bytes": 6682798,
+    "format": "blend",
+    "generated_by": "blender/scripts/build_cartoon_cast.py --character gasfitero"
+  },
+  "technical": {
+    "tris": 52312,
+    "base_tris": 2920,
+    "materials": 38,
+    "bones": 62,
+    "height_m": 1.877,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "animations": 24,
+    "engine": "Blender 5.x / EEVEE"
+  },
+  "previews": "characters/gasfitero/renders",
+  "use": {
+    "roles": [
+      "personaje",
+      "gasfitero"
+    ],
+    "campaigns": []
+  },
+  "notes": "Borrador 3D de Mateo (PERSONAJES.md 01): casco recolorado en azul acero a falta de gorra en el pack; su firma final (gorra + llave) requiere una prenda propia. Requiere revisión de arte antes de producir."
+}

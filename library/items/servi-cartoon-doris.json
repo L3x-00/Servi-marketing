@@ -1,0 +1,54 @@
+{
+  "id": "servi-cartoon-doris",
+  "name": "Servi Clienta (Doris) Cartoon",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "derivado local (Quaternius CC0)",
+    "url": "https://quaternius.com/packs/ultimatemodularwomen.html",
+    "author": "Quaternius (base CC0) · refinamiento Servi",
+    "project": "Servi-marketing FASE 4.6.4 · 4.8",
+    "downloaded_at": "2026-12-08"
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": false,
+    "share_alike": false,
+    "credit": "Quaternius (CC0)",
+    "notes": "Derivado del pack modular-women (CC0). El original no se modifica."
+  },
+  "derived_from": "cc0-quaternius-modular-women",
+  "files": {
+    "source": "quaternius/modular-women/variants/Servi-Doris-Cartoon.blend",
+    "sha256": "aa7a8fd11fe7ee325734cc5cf5be27f7ddd7c5b11d4e7b0c3942e94e36e22c14",
+    "bytes": 6182822,
+    "format": "blend",
+    "generated_by": "blender/scripts/build_cartoon_cast.py --character doris"
+  },
+  "technical": {
+    "tris": 45940,
+    "base_tris": 4411,
+    "materials": 15,
+    "bones": 62,
+    "height_m": 1.871,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "animations": 24,
+    "engine": "Blender 5.x / EEVEE"
+  },
+  "previews": "characters/doris/renders",
+  "use": {
+    "roles": [
+      "personaje",
+      "clienta"
+    ],
+    "campaigns": []
+  },
+  "notes": "Clienta civil sobre Ultimate Modular Women (CC0), rig de 62 huesos compatible con AnimKit. Ojos y cejas se extraen del pack (materiales `Brown` y `Hair_Brown`); la boca se añade como `SRVC_Smile` porque el pack no la modela. Pendiente de revisión artística antes de producción."
+}

@@ -75,17 +75,19 @@ def find_armature():
 
 
 def find_cartoon_variant(spec):
-    """Ruta de la variante cartoon (FASE 4.6.4) de este personaje."""
-    cands = [
-        os.path.join(REPO, "storage", "library", "quaternius", "modular-men",
-                     "variants", spec["blend_out"]),
-        os.path.join(r"D:\servi-marketing\storage\library\quaternius",
-                     "modular-men", "variants", spec["blend_out"]),
+    """Ruta de la variante cartoon (FASE 4.6.4 · 4.8) de este personaje."""
+    pack = spec.get("pack", "modular-men")
+    roots = [
+        os.path.join(REPO, "storage", "library", "quaternius", pack,
+                     "variants"),
+        os.path.join(r"D:\servi-marketing\storage\library\quaternius", pack,
+                     "variants"),
     ]
-    for c in cands:
-        if os.path.isfile(c):
-            return c
-    return cands[0]
+    for root in roots:
+        cand = os.path.join(root, spec["blend_out"])
+        if os.path.isfile(cand):
+            return cand
+    return os.path.join(roots[0], spec["blend_out"])
 
 
 def height_m():
@@ -122,7 +124,7 @@ def qa_stills(arm, ex, spec):
     S.aim(cam_face, (head_pos.x, head_pos.y, head_pos.z),
           azimuth=6, elevation=2, coverage=0.46)
 
-    S.render_setup(engine="BLENDER_EEVEE", samples=24, res=(540, 960),
+    S.render_setup(engine="BLENDER_EEVEE", samples=48, res=(540, 960),
                    view="AgX")
 
     # --- hoja de expresiones (cuerpo en reposo) ---------------------------
@@ -169,6 +171,12 @@ def _sha256(path, chunk=1 << 20):
 
 def register(spec, blend_path, arm, ex, clips, report):
     mid = "servi-anim-kit-" + spec["id"]
+    pack = spec.get("pack", "modular-men")
+    pack_url = {
+        "modular-men": "https://quaternius.com/packs/modularmen.html",
+        "modular-women":
+            "https://quaternius.com/packs/ultimatemodularwomen.html",
+    }.get(pack, "https://quaternius.com/")
     rel = os.path.relpath(
         blend_path, os.path.join(REPO, "storage", "library")).replace(os.sep, "/")
     today = date.today().isoformat()
@@ -179,7 +187,7 @@ def register(spec, blend_path, arm, ex, clips, report):
         "status": "preview",
         "source": {
             "platform": "derivado local (Quaternius CC0)",
-            "url": "https://quaternius.com/packs/modularmen.html",
+            "url": pack_url,
             "author": "Quaternius (base CC0) · kit de animación Servi",
             "project": "Servi-marketing FASE 4.7",
             "downloaded_at": today,
@@ -193,9 +201,9 @@ def register(spec, blend_path, arm, ex, clips, report):
             "attribution_required": False,
             "share_alike": False,
             "credit": "Quaternius (CC0)",
-            "notes": ("Derivado de servi-cartoon-%s (Worker de Modular Men, "
-                      "CC0). Ni el original ni la variante cartoon se "
-                      "modifican." % spec["id"]),
+            "notes": ("Derivado de servi-cartoon-%s (base CC0 del pack %s). "
+                      "Ni el original ni la variante cartoon se "
+                      "modifican." % (spec["id"], pack)),
         },
         "derived_from": "servi-cartoon-" + spec["id"],
         "files": {
@@ -227,15 +235,16 @@ def register(spec, blend_path, arm, ex, clips, report):
         "previews": "characters/%s/animkit" % spec["id"],
         "use": {
             "roles": sorted(set(list(spec.get("roles", [])) + ["animacion"])),
-            "campaigns": ["p3-gag-pilotos"],
+            "campaigns": sorted(set(spec.get("campaigns", []))),
         },
-        "notes": ("Variante AnimKit del electricista cartoon (FASE 4.7): "
+        "notes": ("Variante AnimKit de %s (%s, FASE 4.7 · 4.8): "
                   "expresiones faciales keyframables (presets %s) con "
                   "parpadeo e intercambio de boca, y %d clips de actuación "
                   "SRV_* como Acciones reutilizables por NLA. Las %d "
                   "acciones del pack Quaternius se conservan. El builder "
                   "completa source/sha256/bytes al generar." %
-                  (", ".join(ex.presets()) if ex.ok else "—",
+                  (spec.get("name") or spec["label"], spec["label"],
+                   ", ".join(ex.presets()) if ex.ok else "—",
                    len(clips), report.get("pack_actions", 0))),
     }
     ipath = os.path.join(REPO, "library", "items", mid + ".json")
@@ -300,8 +309,9 @@ def build_one(spec, opts):
           "(pack %d + kit %d)" % (pack_actions, len(clips)))
 
     # 4 · guardar SOLO la variante AnimKit (regla de storage/, fuera de Git)
+    pack = spec.get("pack", "modular-men")
     out = opts.get("out") or os.path.join(
-        REPO, "storage", "library", "quaternius", "modular-men", "variants",
+        REPO, "storage", "library", "quaternius", pack, "variants",
         spec["blend_out"].replace("-Cartoon", "-AnimKit"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=out)

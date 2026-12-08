@@ -361,7 +361,7 @@ class HeadSurface:
     """
 
     def __init__(self, head_objs, helmet_words=("helmet", "hardhat", "casco")):
-        from mathutils.bvhtree import BVH
+        from mathutils.bvhtree import BVHTree
         deps = bpy.context.evaluated_depsgraph_get()
         self.targets = []
         for ob in head_objs:
@@ -373,7 +373,7 @@ class HeadSurface:
                 me.calc_loop_triangles()
                 verts = [v.co.copy() for v in me.vertices]
                 tris = [tuple(t.vertices) for t in me.loop_triangles]
-                tree = BVH.FromPolygons(verts, tris) if tris else None
+                tree = BVHTree.FromPolygons(verts, tris) if tris else None
             finally:
                 ev.to_mesh_clear()
             is_helmet = any(w in ob.name.lower() for w in helmet_words)
@@ -703,7 +703,7 @@ def _smile(frame, surf, mat, coll, scale=1.0):
     for i, w in enumerate((0.75, 1.0, 1.08, 1.0, 0.75)):
         t = -1.0 + 2.0 * i / 4
         x = t * span
-        z = z0 + lift * (1.0 - t * t)
+        z = z0 + lift * (t * t)
         p, n = surf.hit_or(x, z)
         pts.append(tuple(p + n * 0.0016))
         radii.append((r * w, r * w))
@@ -833,7 +833,12 @@ FACE_PART_NAMES = ("SRVC_Eye_L", "SRVC_Eye_R", "SRVC_Brow_L", "SRVC_Brow_R",
                    "SRVC_Smile")
 
 
-def _face_material_kind(mat_name):
+def _face_material_kind(mat_name, extra=None):
+    key = (mat_name or "").split(".")[0]
+    if extra:
+        kind = extra.get(key) or extra.get(mat_name)
+        if kind:
+            return kind
     for kind, rx in FACE_MAT_RX:
         if rx.search(mat_name or ""):
             return kind
@@ -909,13 +914,17 @@ def _drop_faces(ob, drop=None, keep=None):
     return len(kill)
 
 
-def extract_face_parts(arm=None, coll=None):
+def extract_face_parts(arm=None, coll=None, materials=None):
     """Separa ojos, cejas y boca del pack en objetos `SRVC_*` animables.
 
     No crea geometría nueva ni materiales nuevos: duplica las islas exactas de
     la malla original (pesos y modificadores incluidos) y las retira de la
     cabeza. El resultado en reposo es idéntico al aprobado; solo pasa a poder
     keyframearse como sistema de expresiones.
+
+    `materials` permite mapear por personaje los nombres del pack cuando no
+    siguen la convención (`{"Brown": "eye", "Hair_Brown": "brow"}`), como en
+    Ultimate Modular Women.
     """
     existing = {n: bpy.data.objects.get(n) for n in FACE_PART_NAMES}
     if all(existing.values()):
@@ -931,7 +940,8 @@ def extract_face_parts(arm=None, coll=None):
         depth = max(back - front, 1e-6)
         width = max(max(xs) - min(xs), 1e-6)
         for mi, slot in enumerate(ob.material_slots):
-            kind = _face_material_kind(slot.material.name if slot.material else "")
+            kind = _face_material_kind(
+                slot.material.name if slot.material else "", materials)
             if kind is None:
                 continue
             islands = _material_islands(ob.data, mi)
@@ -994,6 +1004,87 @@ def extract_face_parts(arm=None, coll=None):
           ", ".join(sorted(created)))
     return {n: bpy.data.objects.get(n) for n in FACE_PART_NAMES
             if bpy.data.objects.get(n)}
+
+
+def split_hair(materials):
+    """Saca el pelo a su propio objeto antes de suavizar la cabeza.
+
+    Los packs de Quaternius modelan el peinado como conchas sueltas dentro de
+    la malla de la cabeza. Catmull-Clark sobre una concha abierta la encoge y
+    la hunde en la cara (mechones atravesando la mejilla). Al separarlas en su
+    propia malla, el cráneo se suaviza y el peinado conserva la forma original.
+
+    `materials` son prefijos de material de la ficha (`["Hair", "Hair_Blond"]`).
+    Devuelve los objetos nuevos.
+    """
+    wanted = {m.split(".")[0] for m in (materials or [])}
+    out = []
+    for ob in [o for o in bpy.context.scene.objects if o.type == "MESH"]:
+        slots = {i for i, s in enumerate(ob.material_slots)
+                 if s.material and s.material.name.split(".")[0] in wanted}
+        if not slots:
+            continue
+        faces = {p.index for p in ob.data.polygons if p.material_index in slots}
+        if not faces:
+            continue
+        target = (ob.users_collection[0] if ob.users_collection
+                  else bpy.context.scene.collection)
+        dup = ob.copy()
+        dup.data = ob.data.copy()
+        dup.name = ob.name + "_Hair"
+        dup.data.name = dup.name + "_mesh"
+        target.objects.link(dup)
+        _drop_faces(dup, keep=faces)
+        _drop_faces(ob, drop=faces)
+        dup["srvx_hair"] = 1
+        out.append(dup)
+
+    if out:
+        bpy.context.view_layer.update()
+        print("@@HAIR@@", ", ".join(o.name for o in out))
+    return out
+
+
+def eye_hints_from_parts():
+    """Centro y separación de los ojos ya extraídos, para anclar el rostro."""
+    left = bpy.data.objects.get("SRVC_Eye_L")
+    right = bpy.data.objects.get("SRVC_Eye_R")
+    if left is None or right is None:
+        return None
+    centers = []
+    for ob in (left, right):
+        pts = [ob.matrix_world @ Vector(c) for c in ob.bound_box]
+        mn = Vector((min(p.x for p in pts), min(p.y for p in pts),
+                     min(p.z for p in pts)))
+        mx = Vector((max(p.x for p in pts), max(p.y for p in pts),
+                     max(p.z for p in pts)))
+        centers.append((mn + mx) * 0.5)
+    z = (centers[0].z + centers[1].z) / 2.0
+    dx = (abs(centers[0].x) + abs(centers[1].x)) / 2.0
+    return {"z": z, "dx": max(dx, 0.02)}
+
+
+def add_smile(arm, head_objs, coll=None, scale=1.0, dz=0.0):
+    """Crea la boca animable cuando el pack no modela ninguna.
+
+    Ultimate Modular Women no trae boca (ni material de boca). Se añade una
+    línea curva sobre la superficie del rostro, con el material del sistema de
+    expresiones, para que `SRVC_Smile` exista y pueda animarse.
+    """
+    smile = bpy.data.objects.get("SRVC_Smile")
+    if smile is not None:
+        return smile
+    surf = HeadSurface(head_objs)
+    frame = face_frame(arm, head_objs, surf, eye_hints_from_parts())
+    if frame is None:
+        return None
+    lib = _kit_materials(_sample_skin(head_objs))
+    smile = _smile(frame, surf, lib["mouth"], coll, scale=scale)
+    if dz:
+        smile.location.z += dz
+    attach_to_bone(smile, arm, "Head")
+    print("@@FACE@@", "boca añadida sobre el rostro del pack")
+    return smile
 
 
 # --------------------------------------------------------------------------- #
@@ -1103,16 +1194,31 @@ def refine(arm, spec, opts=None):
         if k in opts:
             face_opts[k] = opts[k]
 
+    # 0 · piezas visibles: algunas bases del pack traen mallas ocultas
+    # (Casual_2 oculta el pantalón). El derivado es un personaje completo.
+    for ob in bpy.context.scene.objects:
+        if ob.type == "MESH" and ob.hide_render:
+            ob.hide_render = False
+            print("@@SHOW@@", ob.name)
+
+    # 0b · pelo a su propia malla (los packs lo modelan como conchas dentro de
+    # la cabeza; con subdivisión se hundiría en la cara)
+    hair = split_hair(spec.get("hair")) if spec.get("hair") else []
+    hair_names = {ob.name for ob in hair}
+
     regions = classify(arm)
     meshes = [ob for ob in bpy.context.scene.objects if ob.type == "MESH"]
     by = {}
     for ob in meshes:
-        by.setdefault(regions.get(ob.name, "prop"), []).append(ob)
+        reg = "prop" if ob.name in hair_names else regions.get(ob.name, "prop")
+        by.setdefault(reg, []).append(ob)
     for reg in sorted(by):
         print("@@REGION@@", reg, len(by[reg]),
               ", ".join(o.name for o in by[reg])[:110])
 
     report = {"regions": {k: [o.name for o in v] for k, v in by.items()}}
+    if hair:
+        report["hair"] = sorted(hair_names)
 
     # 1 · sombreado suave global (adiós facetado low poly)
     for ob in meshes:
@@ -1122,8 +1228,9 @@ def refine(arm, spec, opts=None):
     for ob in by.get("head", []) + by.get("hand", []):
         relax(ob, factor=0.30, iterations=2)
 
-    # 3 · proporciones: cabeza levemente mayor (lectura cartoon)
-    scale_region_around_bone(arm, by.get("head", []), "Head",
+    # 3 · proporciones: cabeza levemente mayor (lectura cartoon). El pelo
+    # acompaña el mismo factor para no dejar el cráneo fuera del peinado.
+    scale_region_around_bone(arm, by.get("head", []) + hair, "Head",
                              float(face_opts.get("head_scale", 1.06)))
 
     # 4 · manos: puntas de dedos redondeadas
@@ -1132,8 +1239,13 @@ def refine(arm, spec, opts=None):
     # 5 · mejillas y mentón amables
     soften_face(arm, by.get("head", []))
 
-    # 6 · modificadores selectivos, siempre antes del Armature
-    for reg, tr in TREATMENT.items():
+    # 6 · modificadores selectivos, siempre antes del Armature. La ficha puede
+    # ajustar el tratamiento (p. ej. menos subdivisión en cabezas con pelo
+    # modelado como conchas separadas, donde Catmull-Clark las hunde en la cara).
+    treatment = dict(TREATMENT)
+    for reg, tr in (spec.get("treatment") or {}).items():
+        treatment[reg] = dict(treatment.get(reg, {}), **tr)
+    for reg, tr in treatment.items():
         for ob in by.get(reg, []):
             if tr.get("bevel"):
                 add_bevel(ob, tr["bevel"])
@@ -1141,21 +1253,30 @@ def refine(arm, spec, opts=None):
                 add_subsurf(ob, tr["subsurf"])
     for ob in meshes:
         reg = regions.get(ob.name, "prop")
-        if reg not in TREATMENT or not TREATMENT[reg].get("subsurf"):
+        if reg not in treatment or not treatment[reg].get("subsurf"):
             weighted_normals(ob)
 
     # 7 · rostro animable. Por defecto se extraen los rasgos originales del
     # pack (ojos, cejas, boca) tal cual: la apariencia aprobada no cambia.
     # `face_style="overlay"` conserva el kit cartoon superpuesto de 4.6.4.
+    style = opts.get("face_style") or spec.get("face_style") or "original"
     if opts.get("face", True) and by.get("head"):
-        if opts.get("face_style", "original") == "overlay":
+        if style == "overlay":
             report["hidden_originals"] = hide_originals(
                 by["head"], keep_eyes=opts.get("keep_eyes", False))
             _obs, frame = face_kit(arm, by["head"], face_opts)
             if frame:
                 report["face_frame"] = {k: round(v, 4) for k, v in frame.items()}
         else:
-            parts = extract_face_parts(arm)
+            fmats = face_opts.get("materials") or {}
+            parts = extract_face_parts(arm, materials=fmats)
+            if not bpy.data.objects.get("SRVC_Smile"):
+                # El pack no modela boca (Ultimate Modular Women): se añade una
+                # línea curva con el material de expresiones para que el
+                # lip-sync y las sonrisas tengan dónde actuar.
+                if add_smile(arm, by["head"],
+                             scale=float(face_opts.get("smile", 1.0))):
+                    parts = extract_face_parts(arm, materials=fmats)
             report["face_parts"] = sorted(parts)
 
     # 8 · materiales mate + paleta del personaje

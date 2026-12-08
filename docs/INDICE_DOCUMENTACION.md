@@ -55,6 +55,7 @@ canónicos.
 | `produccion/P2_CARTOON_PILOTO.md` | Piloto cartoon P2: electricista, sala modular y línea reutilizable. |
 | `produccion/P2C_CARTOON_REFINADO.md` | FASE 4.6.4: refinamiento cartoon del elenco y biblioteca de personajes Servi. |
 | `produccion/ANIMACION_COMEDIA.md` | FASE 4.7: sistema de animación y comedia: lenguaje de actuación, kit de clips, expresiones faciales, pilotos P3 y QA. |
+| `produccion/ELENCO_NARRATIVO.md` | FASE 4.8: biblia del elenco cartoon 3D (Rafa, Mateo, Doris, Bruno), identidad visual, personalidades, casting vocal propuesto, construcción, licencias y límites. |
 | `produccion/HOJA_PERSONAJE.md` | Hoja de personaje del electricista: origen (un solo modelo), veinte vistas, técnica de render y composición, comandos y límites. |
 | `produccion/IA_LOCAL_INTEGRACION.md` | Verificación de integración de las herramientas de IA local: cadena voz → visemas → Blender → video, suite de pruebas, licencias y comandos de OpenCode. |
 | `produccion/VOZ_DAVEFX_MODEL_CARD.md` | Evidencia versionada de la voz `es_ES-davefx-medium`: model card, cadena CC0 `rdh` → `davefx` y SHA-256 de la copia local. |

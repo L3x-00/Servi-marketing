@@ -1,0 +1,54 @@
+{
+  "id": "servi-cartoon-bruno",
+  "name": "Servi Cliente (Bruno) Cartoon",
+  "kind": "character",
+  "status": "preview",
+  "source": {
+    "platform": "derivado local (Quaternius CC0)",
+    "url": "https://quaternius.com/packs/modularmen.html",
+    "author": "Quaternius (base CC0) · refinamiento Servi",
+    "project": "Servi-marketing FASE 4.6.4 · 4.8",
+    "downloaded_at": "2026-12-08"
+  },
+  "license": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "commercial": true,
+    "modification": true,
+    "redistribution": true,
+    "attribution_required": false,
+    "share_alike": false,
+    "credit": "Quaternius (CC0)",
+    "notes": "Derivado del pack modular-men (CC0). El original no se modifica."
+  },
+  "derived_from": "cc0-quaternius-modular-men",
+  "files": {
+    "source": "quaternius/modular-men/variants/Servi-Bruno-Cartoon.blend",
+    "sha256": "08a9efff24648ed80b9795e211f79344d5ec38d2b14a049c418e58bcd0917cc2",
+    "bytes": 6503006,
+    "format": "blend",
+    "generated_by": "blender/scripts/build_cartoon_cast.py --character bruno"
+  },
+  "technical": {
+    "tris": 49308,
+    "base_tris": 3682,
+    "materials": 46,
+    "bones": 62,
+    "height_m": 1.877,
+    "rigged": true,
+    "faces": true,
+    "hands": true,
+    "clothing": true,
+    "animations": 24,
+    "engine": "Blender 5.x / EEVEE"
+  },
+  "previews": "characters/bruno/renders",
+  "use": {
+    "roles": [
+      "personaje",
+      "cliente"
+    ],
+    "campaigns": []
+  },
+  "notes": "Cliente civil sobre Modular Men `Casual_2` (CC0), mismo rig de 62 huesos que el electricista. Rostro extraído del pack. Pendiente de revisión artística antes de producción."
+}

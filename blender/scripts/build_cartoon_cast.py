@@ -1,14 +1,19 @@
-"""Construye las variantes cartoon del elenco Servi (FASE 4.6.4).
+"""Construye las variantes cartoon del elenco Servi (FASE 4.6.4 · 4.8).
 
-Abre la base CC0 de Quaternius (Worker de Modular Men), aplica el refinamiento
-cartoon (`servi.cartoon.refine`) y guarda SOLO la variante derivada. El
-original nunca se escribe. Después registra la variante en
-`library/items/servi-cartoon-<id>.json` y en `library/catalog.json`.
+Abre la base CC0 de Quaternius del pack indicado en la ficha (`pack`, por
+defecto Modular Men), aplica el refinamiento cartoon (`servi.cartoon.refine`)
+y guarda SOLO la variante derivada. El original nunca se escribe. Después
+registra la variante en `library/items/servi-cartoon-<id>.json` y en
+`library/catalog.json`.
 
     & $bl = "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe"
 
     # electricista (personaje del piloto P2) + stills de revisión
     & $bl -b -P blender\\scripts\\build_cartoon_cast.py -- --character electricista --qa
+
+    # elenco civil (Doris y Bruno), uno por uno
+    & $bl -b -P blender\\scripts\\build_cartoon_cast.py -- --character doris --qa
+    & $bl -b -P blender\\scripts\\build_cartoon_cast.py -- --character bruno --qa
 
     # todo el elenco con luz verde (build = default)
     & $bl -b -P blender\\scripts\\build_cartoon_cast.py -- --all
@@ -17,7 +22,8 @@ original nunca se escribe. Después registra la variante en
     & $bl -b -P blender\\scripts\\build_cartoon_cast.py -- --character electricista --qa --eye-scale 1.15 --head-scale 1.08
 
 Interruptores: --no-face (sin rostro cartoon), --keep-eyes (no ocultar los
-ojos del pack), --quaternius <ruta> (raíz alternativa del pack).
+ojos del pack), --face-style original|overlay, --quaternius <ruta> (raíz
+alternativa de los packs).
 
 Al terminar: python blender\\scripts\\library_index.py --verify --write
 """
@@ -56,8 +62,8 @@ def flag(name):
 
 
 def find_quaternius():
-    """Raíz del pack: primero storage/library (manifiestos y docs), luego la
-    ruta que usa p2/build_scene.py. Se puede forzar con --quaternius."""
+    """Raíz de los packs: primero storage/library (manifiestos y docs), luego
+    la ruta que usa p2/build_scene.py. Se puede forzar con --quaternius."""
     cands = [
         os.path.join(REPO, "storage", "library", "quaternius"),
         os.path.join(REPO, "library", "quaternius"),
@@ -68,6 +74,30 @@ def find_quaternius():
         if os.path.isdir(os.path.join(c, "modular-men")):
             return c
     return cands[0]
+
+
+# Aquí viven las bases de cada pack. Modular Men y Modular Women comparten
+# layout; `Humanoid Rigs` es la variante de 51 huesos (no se usa para el
+# AnimKit, pero se deja como último recurso para bases que solo existan ahí).
+BASE_DIRS = (
+    os.path.join("Individual Characters", "Blends"),
+    os.path.join("Humanoid Rigs", "Individual Characters", "Blends"),
+)
+
+PACK_URLS = {
+    "modular-men": "https://quaternius.com/packs/modularmen.html",
+    "modular-women": "https://quaternius.com/packs/ultimatemodularwomen.html",
+}
+
+
+def resolve_base(qroot, spec):
+    """Ruta real de la base según el pack de la ficha."""
+    pack = spec.get("pack", "modular-men")
+    for rel in BASE_DIRS:
+        cand = os.path.join(qroot, pack, rel, spec["base"] + ".blend")
+        if os.path.isfile(cand):
+            return cand
+    return None
 
 
 def find_armature():
@@ -311,7 +341,7 @@ def qa_stills(arm, spec):
     S.aim(cam_face, (head_pos.x, head_pos.y, head_pos.z),
           azimuth=6, elevation=2, coverage=0.46)
 
-    S.render_setup(engine="BLENDER_EEVEE", samples=24, res=(540, 960),
+    S.render_setup(engine="BLENDER_EEVEE", samples=48, res=(540, 960),
                    view="AgX")
     rig = MiniRig(arm)
 
@@ -357,6 +387,7 @@ def _sha256(path, chunk=1 << 20):
 
 def register(spec, blend_path, report):
     mid = "servi-cartoon-" + spec["id"]
+    pack = spec.get("pack", "modular-men")
     rel = os.path.relpath(
         blend_path, os.path.join(REPO, "storage", "library")).replace(os.sep, "/")
     today = date.today().isoformat()
@@ -367,9 +398,9 @@ def register(spec, blend_path, report):
         "status": "preview",
         "source": {
             "platform": "derivado local (Quaternius CC0)",
-            "url": "https://quaternius.com/packs/modularmen.html",
+            "url": PACK_URLS.get(pack, "https://quaternius.com/"),
             "author": "Quaternius (base CC0) · refinamiento Servi",
-            "project": "Servi-marketing FASE 4.6.4",
+            "project": "Servi-marketing FASE 4.6.4 · 4.8",
             "downloaded_at": today,
         },
         "license": {
@@ -381,9 +412,10 @@ def register(spec, blend_path, report):
             "attribution_required": False,
             "share_alike": False,
             "credit": "Quaternius (CC0)",
-            "notes": "Derivado del Worker de Modular Men (CC0). El original no se modifica.",
+            "notes": "Derivado del pack %s (CC0). El original no se modifica."
+                     % pack,
         },
-        "derived_from": "cc0-quaternius-modular-men",
+        "derived_from": "cc0-quaternius-" + pack,
         "files": {
             "source": rel,
             "sha256": _sha256(blend_path),
@@ -434,10 +466,10 @@ def register(spec, blend_path, report):
 # construcción
 # --------------------------------------------------------------------------- #
 def build_one(qroot, spec, opts):
-    base = os.path.join(qroot, "modular-men", "Individual Characters",
-                        "Blends", spec["base"] + ".blend")
-    if not os.path.isfile(base):
-        print("@@ERROR@@", "no existe la base:", base)
+    pack = spec.get("pack", "modular-men")
+    base = resolve_base(qroot, spec)
+    if base is None:
+        print("@@ERROR@@", "no existe la base:", pack, "/", spec["base"])
         print("@@ERROR@@", "usa --quaternius <ruta> si el pack vive en otra carpeta")
         return False
     print("@@BUILD@@", spec["id"], "<-", base)
@@ -453,9 +485,10 @@ def build_one(qroot, spec, opts):
     _print_stats(report)
 
     # La variante vive SIEMPRE en la ruta canónica de storage (regla de
-    # AGENTS.md y de los manifiestos), aunque la base se lea de otra carpeta.
+    # AGENTS.md y de los manifiestos), dentro del pack del personaje, aunque
+    # la base se lea de otra carpeta.
     out_dir = os.path.join(REPO, "storage", "library", "quaternius",
-                           "modular-men", "variants")
+                           pack, "variants")
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, spec["blend_out"])
     bpy.ops.wm.save_as_mainfile(filepath=out)
@@ -474,6 +507,9 @@ def main():
         "face": not flag("--no-face"),
         "keep_eyes": flag("--keep-eyes"),
     }
+    style = arg("--face-style")
+    if style:
+        opts["face_style"] = style
     for k in ("eye-scale", "head-scale", "smile"):
         v = arg("--" + k)
         if v is not None:
