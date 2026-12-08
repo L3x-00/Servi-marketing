@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "updated": "2026-12-08",
-  "count": 12,
+  "count": 13,
   "items": [
     {
       "id": "bls-einar",
@@ -185,7 +185,7 @@
         ],
         "campaigns": []
       },
-      "notes": "Topologia de produccion con bucles de parpado, boca, nariz y oreja. Es una BASE para esculpir: sin rig, sin texturas, sin shape keys ni ropa. Trae variante estilizada (silueta redondeada, apta para publicidad) y realista (musculatura marcada). Incluye craneo, mandibula, ojo, mano y pie como piezas independientes. Los cuerpos llevan modificadores MULTIRES y mascaras de brazo/pierna."
+      "notes": "Topologia de produccion con bucles de parpadeo, boca, nariz y oreja. Es una BASE para esculpir: sin rig, sin texturas, sin shape keys ni ropa. Trae variante estilizada (silueta redondeada, apta para publicidad) y realista (musculatura marcada). Incluye craneo, mandibula, ojo, mano y pie como piezas independientes. Los cuerpos llevan modificadores MULTIRES y mascaras de brazo/pierna."
     },
     {
       "id": "bls-jay",
@@ -363,7 +363,7 @@
       },
       "files": {
         "source": "characters/bls-victoria/source/victoria.blend",
-        "sha256": "852dc7bea686db2d59302679609bd0c438ef88936f3684dd193a74b3b292cd6b",
+        "sha256": "852dc7bea686db2d59302679609bd0c438ef88936f3684dd19a74b3b292cd6b",
         "bytes": 11090748,
         "format": "blend"
       },
@@ -415,7 +415,7 @@
       },
       "files": {
         "source": "characters/cc0-mpfb2/source/base.obj",
-        "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+        "sha256": "8e761e662b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
         "bytes": 1749303,
         "format": "obj"
       },
@@ -610,6 +610,80 @@
         ]
       },
       "notes": "Personaje modular con casco y chaleco naranja. Rig de 62 huesos: piernas IK (LowerLeg.L/R -> Foot.L/R, pole PT.L/R), brazos FK con dedos, cadena Hips/Abdomen/Torso/Chest. Trae 23 clips (Idle, Walk, Interact, Wave...). En el piloto solo se recolorea ropa y se anade destornillador; no se modela anatomia, cara, pelo ni esqueleto."
+    },
+    {
+      "id": "servi-anim-kit-electricista",
+      "name": "Servi Electricista AnimKit",
+      "kind": "character",
+      "status": "preview",
+      "source": {
+        "platform": "derivado local (Quaternius CC0)",
+        "url": "https://quaternius.com/packs/modularmen.html",
+        "author": "Quaternius (base CC0) · kit de animación Servi",
+        "project": "Servi-marketing FASE 4.7",
+        "downloaded_at": "2026-12-08"
+      },
+      "license": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "commercial": true,
+        "modification": true,
+        "redistribution": true,
+        "attribution_required": false,
+        "share_alike": false,
+        "credit": "Quaternius (CC0)",
+        "notes": "Derivado de servi-cartoon-electricista (Worker de Modular Men, CC0). Ni el original de Quaternius ni la variante cartoon de la FASE 4.6.4 se modifican."
+      },
+      "derived_from": "servi-cartoon-electricista",
+      "files": {
+        "source_pending": "quaternius/modular-men/variants/Servi-Electricista-AnimKit.blend",
+        "format": "blend",
+        "generated_by": "blender/scripts/build_animation_kit.py --character electricista"
+      },
+      "technical": {
+        "tris": null,
+        "base_tris": null,
+        "materials": 13,
+        "textures": 0,
+        "bones": 62,
+        "shape_keys": 0,
+        "height_m": 1.84,
+        "rigged": true,
+        "faces": true,
+        "hands": true,
+        "clothing": true,
+        "expressions": 7,
+        "clips_servi": 12,
+        "animations": 36,
+        "engine": "Blender 5.x / EEVEE"
+      },
+      "clips": [
+        {"name": "SRV_idle_breathe", "frames": 96, "peak": 22, "label": "Idle con respiración", "use": "esperas, fondos, loops de espera"},
+        {"name": "SRV_wave_welcome", "frames": 66, "peak": 18, "label": "Saludo de bienvenida", "use": "apertura, presentar al técnico"},
+        {"name": "SRV_thumbs_up", "frames": 42, "peak": 14, "label": "Pulgar arriba", "use": "cierre de trabajo bien hecho"},
+        {"name": "SRV_inspect_tool", "frames": 96, "peak": 28, "label": "Inspección de herramienta", "use": "beat de trabajo, pausa activa"},
+        {"name": "SRV_tap_fix", "frames": 36, "peak": 12, "label": "Golpecito técnico", "use": "gag: mantenimiento percusivo"},
+        {"name": "SRV_react_surprise", "frames": 30, "peak": 6, "label": "Reacción de sorpresa", "use": "respuesta a gag o encendido"},
+        {"name": "SRV_react_shrug", "frames": 54, "peak": 20, "label": "Encogido cómico", "use": "«no funcionó», pausa de risa"},
+        {"name": "SRV_celebrate_win", "frames": 54, "peak": 16, "label": "Celebración con salto", "use": "payoff del problema resuelto"},
+        {"name": "SRV_present_open", "frames": 48, "peak": 24, "label": "Presentar el resultado", "use": "mostrar el antes/después"},
+        {"name": "SRV_bow_thanks", "frames": 48, "peak": 22, "label": "Venia de gracias", "use": "cierre amable, agradecimiento"},
+        {"name": "SRV_look_around", "frames": 66, "peak": 24, "label": "Mirar alrededor", "use": "búsqueda, comedia de espera"},
+        {"name": "SRV_dust_hands", "frames": 42, "peak": 18, "label": "Limpiarse las manos", "use": "«listo para lo siguiente»"}
+      ],
+      "expressions": ["rest", "happy", "proud", "surprise", "focus", "oops", "blink"],
+      "previews": "characters/electricista/animkit",
+      "use": {
+        "roles": [
+          "personaje",
+          "electricista",
+          "animacion"
+        ],
+        "campaigns": [
+          "p3-gag-pilotos"
+        ]
+      },
+      "notes": "Variante AnimKit del electricista cartoon (FASE 4.7): expresiones faciales keyframables (7 presets: rest, happy, proud, surprise, focus, oops, blink) con parpadeo por intercambio de párpado y boca abierta, y 12 clips de actuación SRV_* guardados como Acciones reutilizables por NLA (animakit.nla_strip). Las 24 acciones del pack Quaternius se conservan intactas (36 acciones totales). El builder completa source/sha256/bytes al generar y library_index.py --verify queda verde. Pendiente de revisión visual (stills en storage/blender/characters/electricista/renders/animkit)."
     },
     {
       "id": "servi-cartoon-electricista",
