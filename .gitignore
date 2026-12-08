@@ -62,11 +62,21 @@ output/image-references/
 output/thumbnails/
 output/publication-packages/
 
-# Herramientas locales de producci�n IA
+# Herramientas locales de producción IA: modelos, dependencias y binarios nunca
+# entran a Git; en tools/ solo se versionan los scripts de tools/verify
 /tools/Open-Generative-AI/
 /tools/open-generative-ai-data/
 /tools/piper/
 /tools/rhubarb/
+
+# Motor de imagen local (stable-diffusion.cpp): el nombre de carpeta varía según
+# la distribución; los ejecutables y librerías nunca se versionan
+/tools/sd/
+/tools/sd-cpp/
+/tools/sd.cpp/
+/tools/stable-diffusion.cpp/
+*.exe
+*.dll
 
 # Archivos generados durante las pruebas
 /storage/qa/local-ai/
@@ -76,11 +86,6 @@ output/publication-packages/
 *.safetensors
 *.gguf
 *.ckpt
-
-# Credenciales
-.env
-.env.*
-!.env.example
 
 # Cache de Python
 __pycache__/
